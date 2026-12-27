@@ -25,11 +25,13 @@ Default runtime data stays under `$DSH_HOME/agentops/`:
 
 ## Installation
 
-Use the DSH Web profile:
+Use the DSH Web profile with the prebuilt GitHub Release tarball:
 
 ```sh
-dsh plugin --profile web add @agentops/dsh-bundle
+dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.1.0/agentops-dsh-bundle-0.1.0.tgz
 ```
+
+After the registry release is published, install from npm with `dsh plugin --profile web add @agentops/dsh-bundle`.
 
 The optional browser layer is separate:
 

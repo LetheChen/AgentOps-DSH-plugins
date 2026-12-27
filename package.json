@@ -74,7 +74,8 @@
     "test": "pnpm run test:node && pnpm run test:spec",
     "check": "pnpm run typecheck && pnpm run test",
     "publish:npm:dry": "node scripts/publish-workspace.mjs --dry-run",
-    "publish:npm": "pnpm run check && node scripts/publish-workspace.mjs"
+    "publish:npm": "pnpm run check && node scripts/publish-workspace.mjs",
+    "release:tarball": "node scripts/build-release-tarball.mjs"
   },
   "dependencies": {
     "@agentops/dsh-capability": "workspace:*",

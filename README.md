@@ -29,7 +29,13 @@ This is an independent community project, not an official DeepSeek AI release. I
 
 ## Installation
 
-Install the bundle into the DSH Web profile:
+Install the prebuilt release tarball into the DSH Web profile:
+
+```sh
+dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.1.0/agentops-dsh-bundle-0.1.0.tgz
+```
+
+Once the registry release is published, the same bundle installs from npm:
 
 ```sh
 dsh plugin --profile web add @agentops/dsh-bundle

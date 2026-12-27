@@ -11,6 +11,7 @@ Initial standalone AgentOps community plugin release for DeepSeek Harness.
 - Standalone packages for contracts, workspace layout, host, DAG workflows, knowledge, tasks, evaluation, capabilities, vault, deployment, log collection, channel gateway, database queries, security, workflow catalogue, workflow compilation, Web panels, and an optional browser bundle.
 - English and Chinese package metadata, plugin detail documents, and community listing authorization.
 - Hierarchical sidebar navigation: top-level groups open an overview card grid and inject their child pages while active.
+- GitHub Release tarball builder (`pnpm run release:tarball`) that bundles internal workspace packages and runtime dependencies into `dist/agentops-dsh-bundle-0.1.0.tgz` for tarball installs.
 - Tests for bootstrap seeding, knowledge synchronization, bundle manifests, generated Agent personas, client panels, and individual packages.
 
 ### Compatibility
