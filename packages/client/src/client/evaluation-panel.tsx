@@ -2,7 +2,7 @@
  * AgentOps execution-evaluation panel: evidence-backed scores, pinned bindings,
  * source-outbox jobs, and knowledge revision review.
  *
- * @module @agentops/dsh-client/evaluation-panel
+ * @module @agentops-dsh/dsh-client/evaluation-panel
  */
 
 import {

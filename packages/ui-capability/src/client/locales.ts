@@ -1,7 +1,7 @@
 /**
  * Capability-center dictionaries.
  *
- * @module @agentops/dsh-ui-capability/client
+ * @module @agentops-dsh/dsh-ui-capability/client
  */
 
 /** Dictionary namespace owned by this panel. */

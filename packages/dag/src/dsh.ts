@@ -5,7 +5,7 @@
  * subagent per `agent` node through `ctx.subagents`; definitions come from
  * workflow YAML or the configured workflow catalog.
  *
- * @module @agentops/dsh-dag/dsh
+ * @module @agentops-dsh/dsh-dag/dsh
  */
 
 import type { Context } from '@deepseek-ai/cordis'

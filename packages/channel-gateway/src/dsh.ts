@@ -1,7 +1,7 @@
 /**
  * Root Cordis plugin for inbound Feishu and WeCom bot conversations.
  *
- * @module @agentops/dsh-channel-gateway/dsh
+ * @module @agentops-dsh/dsh-channel-gateway/dsh
  */
 
 import type { Context } from '@deepseek-ai/cordis'

@@ -1,12 +1,12 @@
 /**
  * Browser-side task API over the shared `/api` RPC channel.
  *
- * The task surface is mounted by `@agentops/dsh-task/mount-rpc`: the physical
+ * The task surface is mounted by `@agentops-dsh/dsh-task/mount-rpc`: the physical
  * request is an authenticated RPC envelope, and the payload carries the HTTP
  * method, query and body that the host router expects. Panels call this module
  * instead of `fetch` so the `/api` method allowlist never constrains them.
  *
- * @module @agentops/dsh-client/task-rpc-api
+ * @module @agentops-dsh/dsh-client/task-rpc-api
  */
 
 

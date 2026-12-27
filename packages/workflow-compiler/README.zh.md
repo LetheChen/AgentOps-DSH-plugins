@@ -3,7 +3,7 @@ description: "把已校验的 AgentOps 工作流定义编译成 PTC 运行时执
 kind: "package-library"
 ---
 
-# @agentops/dsh-workflow-compiler
+# @agentops-dsh/dsh-workflow-compiler
 
 [English](README.md) | 中文
 
@@ -30,8 +30,8 @@ DSH 以 JavaScript 脚本执行工作流，而 AgentOps 以 YAML 存储工作流
 编译一份已被 `parseWorkflowDefinition` 接受的：
 
 ```ts
-import { compileWorkflow } from '@agentops/dsh-workflow-compiler'
-import type { WorkflowDefinition } from '@agentops/dsh-contracts'
+import { compileWorkflow } from '@agentops-dsh/dsh-workflow-compiler'
+import type { WorkflowDefinition } from '@agentops-dsh/dsh-contracts'
 
 declare const definition: WorkflowDefinition
 

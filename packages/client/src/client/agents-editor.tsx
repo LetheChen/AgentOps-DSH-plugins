@@ -1,7 +1,7 @@
 ﻿/**
  * Create and edit Agent definitions through the five-section Agent form.
  *
- * @module @agentops/dsh-client/agents-editor
+ * @module @agentops-dsh/dsh-client/agents-editor
  */
 
 import {

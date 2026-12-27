@@ -1,7 +1,7 @@
 /**
  * WeCom encrypted callback handling and application-message delivery.
  *
- * @module @agentops/dsh-channel-gateway/wecom
+ * @module @agentops-dsh/dsh-channel-gateway/wecom
  */
 
 import { createDecipheriv, createHash, timingSafeEqual } from 'node:crypto'

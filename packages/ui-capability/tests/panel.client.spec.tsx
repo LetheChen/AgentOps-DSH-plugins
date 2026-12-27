@@ -37,7 +37,7 @@ const tool = {
   capabilityTransport: 'cli',
   authorizationCapabilityId: 'database',
   requiresCapabilityInstance: true,
-  handlerModule: '@agentops/dsh-db',
+  handlerModule: '@agentops-dsh/dsh-db',
   handlerFunction: 'sql_query',
   allowedDomains: ['smart_ops'],
   allowedAgents: [],
@@ -151,7 +151,7 @@ describe('capability panel', () => {
     expect(screen.getByText('可运行')).toBeTruthy()
     expect(screen.getByText('致远 OA REST')).toBeTruthy()
     expect(screen.getAllByText('仅登记接口')).toHaveLength(2)
-    expect(screen.getByText('@agentops/dsh-db')).toBeTruthy()
+    expect(screen.getByText('@agentops-dsh/dsh-db')).toBeTruthy()
     fireEvent.change(screen.getByRole('combobox', { name: '按能力筛选' }), { target: { value: 'database' } })
     await waitFor(() => {
       expect(screen.queryByText('致远 OA REST')).toBeNull()

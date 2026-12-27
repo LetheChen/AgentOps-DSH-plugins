@@ -13,7 +13,7 @@ export const zh = {
   'page.loadFailed': '无法加载评估中心',
   'page.evaluateFailed': '操作未完成：{message}',
   'page.evaluateDone': '评估已完成',
-  'page.routeMissing': '评估服务未加载，请确认当前 profile 已包含 @agentops/dsh-evaluation',
+  'page.routeMissing': '评估服务未加载，请确认当前 profile 已包含 @agentops-dsh/dsh-evaluation',
   'page.routeMissingHint': '页面和菜单已经注册，但当前运行实例没有挂载评估 API。重新以包含评估插件的 AgentOps profile 启动后再试。',
   'page.responseInvalid': '评估服务返回了无法识别的响应',
   'page.overview': '概览',

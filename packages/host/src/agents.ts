@@ -5,7 +5,7 @@
  * shared contracts package, serialized from the parsed value, and published
  * with a same-directory temporary file before the target is replaced.
  *
- * @module @agentops/dsh-host/agents
+ * @module @agentops-dsh/dsh-host/agents
  */
 
 import {
@@ -28,7 +28,7 @@ import {
   serializeAgentDefinition,
   type AgentDefinition,
   type ValidationIssue,
-} from '@agentops/dsh-contracts'
+} from '@agentops-dsh/dsh-contracts'
 
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/dsh-client-connection'

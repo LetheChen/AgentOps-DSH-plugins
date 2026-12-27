@@ -1,4 +1,4 @@
-/** Browser requests for the AgentOps evaluation panel. @module @agentops/dsh-client/evaluation-api */
+/** Browser requests for the AgentOps evaluation panel. @module @agentops-dsh/dsh-client/evaluation-api */
 
 /** One row in the evaluation overview. */
 export interface EvaluationOverview {

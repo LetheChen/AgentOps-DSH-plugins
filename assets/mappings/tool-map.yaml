@@ -14,7 +14,7 @@ tools:
     description: "只读发现当前可委派的 Agent preset；list 查看扁平目录，read 查看职责、输入、输出和依赖就绪状态。"
     allowed_domains: [manager]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-host/tools", tool: "agent_preset_catalog" }
+    mapped: { plugin: "@agentops-dsh/dsh-host/tools", tool: "agent_preset_catalog" }
     used_by: [manager]
     note: "读取 DSH preset registry 的只读投影，不维护第二份路由目录"
   subagent:
@@ -77,7 +77,7 @@ tools:
     description: "物理删除当前会话可视化看板中的历史卡片。 - surface_id：删除指定卡片 - all=true：清空当前会话整块看板 必须显式传入 confirm=true。session 由当前运行自动推导，模型不能指定其他会话。"
     allowed_domains: [manager]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-host/tools", tool: "board_cleanup" }
+    mapped: { plugin: "@agentops-dsh/dsh-host/tools", tool: "board_cleanup" }
     used_by: [manager]
   classify_intent:
     display_name: "意图识别"
@@ -116,7 +116,7 @@ tools:
     description: "返回某数据库连接的表结构（可用 schema / 表清单 / 禁止访问的列）。 数据来源是 config/db_whitelist.yaml（白名单即 schema 授权），不连数据库。 当你要写 SQL 查询但不确定有哪些表/字段时，先调本工具看表结构。 常见场景：用户问业务数据 → describe_database('mysql:audit_reader') 看表 → 写 SELECT。"
     allowed_domains: [manager, smart_query, smart_analysis]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-db/tools", tool: "describe_database" }
+    mapped: { plugin: "@agentops-dsh/dsh-db/tools", tool: "describe_database" }
     used_by: [manager]
   dispatch:
     display_name: "任务派发"
@@ -235,14 +235,14 @@ tools:
     description: "查询任务列表（只读），供 agent 查看任务列表与当前版本号。 支持按 project_id / status 过滤。"
     allowed_domains: [manager, task_planner]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-task/tools-v1", tool: "task_list" }
+    mapped: { plugin: "@agentops-dsh/dsh-task/tools-v1", tool: "task_list" }
     used_by: [task_planner]
   log_list_tasks:
     display_name: "列出日志采集任务"
     description: "列出当前部署已配置的日志采集任务，用于在运行巡检前发现 log_task_id。"
     allowed_domains: [smart_ops]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-log-collection/tools", tool: "log_list_tasks" }
+    mapped: { plugin: "@agentops-dsh/dsh-log-collection/tools", tool: "log_list_tasks" }
     used_by: [log_analyst, log_puller]
     note: "替代旧 config/patrol.yaml 的发现方式"
   log_query:
@@ -250,7 +250,7 @@ tools:
     description: "读取日志采集任务最近一次采集新增的区间（按级别过滤），不返回全天内容。"
     allowed_domains: [smart_ops]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-log-collection/tools", tool: "log_read_delta" }
+    mapped: { plugin: "@agentops-dsh/dsh-log-collection/tools", tool: "log_read_delta" }
     used_by: [log_analyst, smart_ops, proposal_planner]
     note: "映射到 log_read_delta：只读 deltaStart..deltaEnd"
   mark_draft_ingested:
@@ -298,7 +298,7 @@ tools:
     description: "查询致远 OA 协同事项列表。box：pending 待办（默认）/ done 已办。按发起时间区间与业务范围关键词过滤；查询对象锁定为 OA 实例绑定的身份（人员编码来自实例配置或 token 绑定，不接受入参）。只查协同事项，不含公文。返回事项标题、发起时间、状态、单据编号 object_id 与 OA 深链。注意：OA 不返回总数；不提供审批意见与当前办理人。"
     allowed_domains: [oa_query, manager]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-capability/oa-tools", tool: "oa_affair_query" }
+    mapped: { plugin: "@agentops-dsh/dsh-capability/oa-tools", tool: "oa_affair_query" }
     used_by: [manager, oa_assistant]
     note: "已接入：走能力中心的通用 token 认证 + 通用 REST 传输"
   oa_form_extract:
@@ -330,119 +330,119 @@ tools:
     description: ""
     allowed_domains: []
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-host/tools", tool: "present_content" }
+    mapped: { plugin: "@agentops-dsh/dsh-host/tools", tool: "present_content" }
     used_by: [manager, oa_assistant, smart_analysis, smart_query, system_ops]
   deployment_instance_draft:
     display_name: "托管实例草案"
     description: "校验构建实例与部署实例草案，不写数据库。"
     allowed_domains: [smart_ops]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-deployment/hosting-tools", tool: "deployment_instance_draft" }
+    mapped: { plugin: "@agentops-dsh/dsh-deployment/hosting-tools", tool: "deployment_instance_draft" }
     used_by: [hosting_operator]
   deployment_instance_create:
     display_name: "创建托管实例"
     description: "以 disabled 状态创建构建实例与部署实例，并绑定 preset。"
     allowed_domains: [smart_ops]
     requires_human_approval: true
-    mapped: { plugin: "@agentops/dsh-deployment/hosting-tools", tool: "deployment_instance_create" }
+    mapped: { plugin: "@agentops-dsh/dsh-deployment/hosting-tools", tool: "deployment_instance_create" }
     used_by: [hosting_operator]
   deployment_instance_bind:
     display_name: "绑定托管实例"
     description: "把构建实例、部署实例与已有 SSH 实例绑定到对应 preset。"
     allowed_domains: [smart_ops]
     requires_human_approval: true
-    mapped: { plugin: "@agentops/dsh-deployment/hosting-tools", tool: "deployment_instance_bind" }
+    mapped: { plugin: "@agentops-dsh/dsh-deployment/hosting-tools", tool: "deployment_instance_bind" }
     used_by: [hosting_operator]
   deployment_instance_verify:
     display_name: "校验托管实例"
     description: "对托管实例执行只读预检；全部通过后才允许启用。"
     allowed_domains: [smart_ops]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-deployment/hosting-tools", tool: "deployment_instance_verify" }
+    mapped: { plugin: "@agentops-dsh/dsh-deployment/hosting-tools", tool: "deployment_instance_verify" }
     used_by: [hosting_operator]
   artifact_build:
     display_name: "本地构建产物"
     description: "按已授权的 artifact-build 实例执行本地构建、校验输出并写 release manifest；不持有生产 SSH 凭证。"
     allowed_domains: [smart_ops]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-deployment/tools", tool: "artifact_build" }
+    mapped: { plugin: "@agentops-dsh/dsh-deployment/tools", tool: "artifact_build" }
     used_by: [build_operator]
   deployment_plan:
     display_name: "生产部署预检"
     description: "只读校验部署实例、artifact manifest、SSH host key 与远端前置条件，不改变生产。"
     allowed_domains: [smart_ops]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-deployment/tools", tool: "deployment_plan" }
+    mapped: { plugin: "@agentops-dsh/dsh-deployment/tools", tool: "deployment_plan" }
     used_by: [deploy_operator]
   deployment_release:
     display_name: "生产部署发布"
     description: "审批后备份当前运行镜像、上传并校验 artifact、执行发布命令并检查健康。"
     allowed_domains: [smart_ops]
     requires_human_approval: true
-    mapped: { plugin: "@agentops/dsh-deployment/tools", tool: "deployment_release" }
+    mapped: { plugin: "@agentops-dsh/dsh-deployment/tools", tool: "deployment_release" }
     used_by: [deploy_operator]
   deployment_status:
     display_name: "生产部署状态"
     description: "读取发布 journal、当前镜像与上一个健康备份。"
     allowed_domains: [smart_ops]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-deployment/tools", tool: "deployment_status" }
+    mapped: { plugin: "@agentops-dsh/dsh-deployment/tools", tool: "deployment_status" }
     used_by: [deploy_operator]
   deployment_rollback:
     display_name: "生产部署回滚"
     description: "审批后回滚到已记录健康的应用镜像；不恢复数据库。"
     allowed_domains: [smart_ops]
     requires_human_approval: true
-    mapped: { plugin: "@agentops/dsh-deployment/tools", tool: "deployment_rollback" }
+    mapped: { plugin: "@agentops-dsh/dsh-deployment/tools", tool: "deployment_rollback" }
     used_by: [deploy_operator]
   pull_logs:
     display_name: "远程日志拉取"
     description: "按日志采集任务配置从绑定 SSH 实例只读拉取 active 日志文件到租户任务目录。"
     allowed_domains: [smart_ops]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-log-collection/tools", tool: "pull_logs" }
+    mapped: { plugin: "@agentops-dsh/dsh-log-collection/tools", tool: "pull_logs" }
     used_by: [log_puller]
   query_kb:
     display_name: "知识库查询（通用版）"
     description: "通用知识库查询工具。两个个人助理 agent（content_curator / proposal_planner） 查询历史笔记、实体/概念页、对比页时调用。按 domain 路由到 config/knowledge/<domain>/， 支持 5 种 category（patterns/cases/entities/concepts/comparisons）和关键词搜索。 同时返回 index.md 导航摘要 + log.md 最近 10 条操作记录。 与视频生产专用版 query_knowledge 解耦（向后兼容，不动视频生产域）。"
     allowed_domains: [content_curator, proposal_planner, smart_query]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-knowledge/tools", tool: "knowledge_search" }
+    mapped: { plugin: "@agentops-dsh/dsh-knowledge/tools", tool: "knowledge_search" }
     used_by: [proposal_planner, smart_query, system_ops]
   knowledge_wiki_categories:
     display_name: "Wiki 分类目录查询"
     description: "查询 Agent 自动维护的 Wiki 二级分类目录。归档前先复用已有目录；没有匹配时才在固定知识域内新建最多两级目录。禁止新建顶级知识域。"
     allowed_domains: [personal_assistant, video_production, smart_query]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-knowledge/tools", tool: "knowledge_wiki_categories" }
+    mapped: { plugin: "@agentops-dsh/dsh-knowledge/tools", tool: "knowledge_wiki_categories" }
     used_by: [proposal_planner, video_creator, smart_query]
   knowledge_wiki_draft:
     display_name: "Wiki 草稿"
     description: "创建 LLM Wiki 草稿并自动分类。传入固定 targetSpaceId 和复用/新建的 categoryPath。"
     allowed_domains: [personal_assistant, video_production, smart_query]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-knowledge/tools", tool: "knowledge_wiki_draft" }
+    mapped: { plugin: "@agentops-dsh/dsh-knowledge/tools", tool: "knowledge_wiki_draft" }
     used_by: [proposal_planner, video_creator, smart_query]
   knowledge_wiki_check:
     display_name: "Wiki 草稿检查"
     description: "检查 Wiki 草稿的重复、敏感信息、来源和分类关联。"
     allowed_domains: [personal_assistant, video_production, smart_query]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-knowledge/tools", tool: "knowledge_wiki_check" }
+    mapped: { plugin: "@agentops-dsh/dsh-knowledge/tools", tool: "knowledge_wiki_check" }
     used_by: [proposal_planner, video_creator, smart_query]
   knowledge_wiki_publish:
     display_name: "Wiki 发布"
     description: "把检查通过的草稿发布到固定知识域和二级分类目录，并写入检索与记忆星云。"
     allowed_domains: [personal_assistant, video_production, smart_query]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-knowledge/tools", tool: "knowledge_wiki_publish" }
+    mapped: { plugin: "@agentops-dsh/dsh-knowledge/tools", tool: "knowledge_wiki_publish" }
     used_by: [proposal_planner, video_creator, smart_query]
   query_knowledge:
     display_name: "query_knowledge"
     description: "按类别和章节查询视频生产知识库的详细规则。支持按 scene_type 匹配图像 prompt 模板。"
     allowed_domains: [video_production]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-knowledge/tools", tool: "knowledge_search" }
+    mapped: { plugin: "@agentops-dsh/dsh-knowledge/tools", tool: "knowledge_search" }
     used_by: [video_creator]
   read_file:
     display_name: "读取文件"
@@ -511,7 +511,7 @@ tools:
     description: "执行只读 SQL 查询"
     allowed_domains: [smart_query, smart_analysis]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-db/tools", tool: "sql_query" }
+    mapped: { plugin: "@agentops-dsh/dsh-db/tools", tool: "sql_query" }
     used_by: [manager, smart_query, coding_agent, oa_assistant, proposal_planner, smart_analysis, smart_approval, smart_form, smart_ops, task_planner]
   ssh_exec:
     display_name: "SSH 命令执行"
@@ -542,14 +542,14 @@ tools:
     description: "把用户输入或外部来源捕获为 Candidate，进入待分析、待 Gate 的准入区。捕获不会创建正式 Task；只有用户通过 Gate 后才能创建 Task。"
     allowed_domains: [task_planner, task_management]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-task/tools-v1", tool: "candidate_create" }
+    mapped: { plugin: "@agentops-dsh/dsh-task/tools-v1", tool: "candidate_create" }
     used_by: [task_planner]
   task_advance_stage:
     display_name: "推进任务状态"
     description: "推进任务到下一个状态（idea→backlog→discussing→reviewing→closed）。 带乐观锁 if_version，冲突自动重试一次。 reviewing→closed 是用户决策态（requires_user=True），agent 不可自动关闭，必须等用户审批。 非法转移返回 400 + 合法目标列表。"
     allowed_domains: [manager, task_planner]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-task/tools-v1", tool: "task_advance" }
+    mapped: { plugin: "@agentops-dsh/dsh-task/tools-v1", tool: "task_advance" }
     used_by: [task_planner, task_conductor, task_decomposer, task_dispatcher]
   task_approval:
     display_name: "发起任务评审"
@@ -580,49 +580,49 @@ tools:
     description: "认领一个待执行任务并绑定当前会话线程。"
     allowed_domains: [manager, task_planner, coding_agent]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-task/tools-v1", tool: "task_claim" }
+    mapped: { plugin: "@agentops-dsh/dsh-task/tools-v1", tool: "task_claim" }
     used_by: [coding_agent, task_inbox]
   task_get:
     display_name: "读取任务"
     description: "读取任务详情、允许状态转移与当前版本。"
     allowed_domains: [task_management, coding_agent]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-task/tools-v1", tool: "task_get" }
+    mapped: { plugin: "@agentops-dsh/dsh-task/tools-v1", tool: "task_get" }
     used_by: [coding_agent, task_planner, task_decomposer, task_dispatcher]
   task_advance:
     display_name: "推进任务状态"
     description: "按状态机推进任务，写入乐观锁、事件与审计。"
     allowed_domains: [task_management, coding_agent]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-task/tools-v1", tool: "task_advance" }
+    mapped: { plugin: "@agentops-dsh/dsh-task/tools-v1", tool: "task_advance" }
     used_by: [coding_agent, task_planner, task_conductor, task_decomposer, task_dispatcher]
   task_comment:
     display_name: "任务评论"
     description: "写入讨论、报告或评审评论。"
     allowed_domains: [task_management, coding_agent]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-task/tools-v1", tool: "task_comment" }
+    mapped: { plugin: "@agentops-dsh/dsh-task/tools-v1", tool: "task_comment" }
     used_by: [coding_agent]
   task_report_submit:
     display_name: "提交任务报告"
     description: "提交正式 Markdown 报告、产物引用和验收自检。"
     allowed_domains: [task_management, coding_agent]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-task/tools-v1", tool: "task_report_submit" }
+    mapped: { plugin: "@agentops-dsh/dsh-task/tools-v1", tool: "task_report_submit" }
     used_by: [coding_agent]
   task_validate:
     display_name: "任务验收"
     description: "提交质量验收结果并受状态机门禁约束。"
     allowed_domains: [task_management, quality_inspector]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-task/tools-v1", tool: "task_validate" }
+    mapped: { plugin: "@agentops-dsh/dsh-task/tools-v1", tool: "task_validate" }
     used_by: [coding_agent, quality_inspector]
   task_rollback:
     display_name: "任务回退"
     description: "按目标阶段执行受控回退。"
     allowed_domains: [task_management, quality_inspector]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-task/tools-v1", tool: "task_rollback" }
+    mapped: { plugin: "@agentops-dsh/dsh-task/tools-v1", tool: "task_rollback" }
     used_by: [coding_agent, quality_inspector]
   task_close:
     display_name: "关闭任务"
@@ -685,7 +685,7 @@ tools:
     description: "只读查询任务详情：标题/描述/风险/状态/子任务清单/前置依赖。 供 task_decomposer（estimate 因子评估）等 agent 获取任务上下文。"
     allowed_domains: [task_management]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-task/tools-v1", tool: "task_get" }
+    mapped: { plugin: "@agentops-dsh/dsh-task/tools-v1", tool: "task_get" }
     used_by: [task_decomposer, task_dispatcher]
   task_dispatch_execute:
     display_name: "执行派发"
@@ -724,35 +724,35 @@ tools:
     description: "把一段对话、群消息或连接器抓取写入收件箱。只落记录，不建任务；bot 与 agent 通道的采集停在 captured，等待用户分诊。"
     allowed_domains: [task_management]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-task/tools-v1", tool: "idea_capture" }
+    mapped: { plugin: "@agentops-dsh/dsh-task/tools-v1", tool: "idea_capture" }
     used_by: [task_inbox]
   idea_list:
     display_name: "查询收件箱"
     description: "按状态、通道或业务类型列出收件箱记录，只读。"
     allowed_domains: [task_management]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-task/tools-v1", tool: "idea_list" }
+    mapped: { plugin: "@agentops-dsh/dsh-task/tools-v1", tool: "idea_list" }
     used_by: [task_inbox]
   idea_triage:
     display_name: "分诊收件箱记录"
     description: "把一条收件箱记录分类、标记就绪、忽略或归档。只有用户或 task_inbox 能标记就绪；bot 与 agent 采集仍需用户确认。"
     allowed_domains: [task_management]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-task/tools-v1", tool: "idea_triage" }
+    mapped: { plugin: "@agentops-dsh/dsh-task/tools-v1", tool: "idea_triage" }
     used_by: [task_inbox]
   task_claim_ready:
     display_name: "认领就绪任务"
     description: "调度前把任务绑定到当前线程，避免两个调度会话重复领取同一任务。"
     allowed_domains: [task_management]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-task/tools-v1", tool: "task_claim" }
+    mapped: { plugin: "@agentops-dsh/dsh-task/tools-v1", tool: "task_claim" }
     used_by: [task_inbox]
   task_execute_ready:
     display_name: "启动任务执行"
     description: "为就绪任务建立执行绑定；带幂等键，重试返回同一运行；同一任务只允许一个活跃运行。"
     allowed_domains: [task_management]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-task/tools-v1", tool: "task_execute" }
+    mapped: { plugin: "@agentops-dsh/dsh-task/tools-v1", tool: "task_execute" }
     used_by: [task_inbox]
   task_relations_complete:
     display_name: "关系风险补全"
@@ -798,7 +798,7 @@ tools:
     description: "列出 DSH 当前工作流目录中的工作流、输入声明、节点数与校验状态；创建工作流前用于查重，落盘后用于确认可发现。"
     allowed_domains: [manager]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-dag/tools", tool: "dag_catalog" }
+    mapped: { plugin: "@agentops-dsh/dsh-dag/tools", tool: "dag_catalog" }
     used_by: [manager]
     note: "SupAgent 工作流创建治理工具"
   dag_validate:
@@ -806,7 +806,7 @@ tools:
     description: "校验 AgentOps-DSH 工作流 YAML 的解析、节点引用、依赖拓扑、输入声明和表达式；只校验，不执行。"
     allowed_domains: [manager]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-dag/tools", tool: "dag_validate" }
+    mapped: { plugin: "@agentops-dsh/dsh-dag/tools", tool: "dag_validate" }
     used_by: [manager]
     note: "生产工作流落盘前必须通过"
   trigger_workflow:
@@ -838,7 +838,7 @@ tools:
     description: "发送企业微信群机器人消息。Webhook URL 从能力中心绑定的企业微信实例加密凭证读取。"
     allowed_domains: [smart_ops]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-capability/tools", tool: "wecom_notify" }
+    mapped: { plugin: "@agentops-dsh/dsh-capability/tools", tool: "wecom_notify" }
     used_by: [log_analyst, coding_agent, log_puller, proposal_planner, task_conductor, task_decomposer, task_dispatcher, task_monitor, task_planner]
     note: "能力中心实例解析，URL 不出现在工具参数中"
   feishu_docs_list:
@@ -846,7 +846,7 @@ tools:
     description: "列出能力中心绑定的飞书云空间目录，可递归读取子文件夹并返回文档 token、类型与链接。"
     allowed_domains: [oa_query]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-capability/feishu-tools", tool: "feishu_docs_list" }
+    mapped: { plugin: "@agentops-dsh/dsh-capability/feishu-tools", tool: "feishu_docs_list" }
     used_by: [oa_assistant]
     note: "凭证与 API 地址来自能力中心实例，不向模型暴露 App ID/App Secret"
   feishu_docs_read:
@@ -854,7 +854,7 @@ tools:
     description: "按文档 token、docx URL 或 wiki URL 读取飞书云文档正文（Markdown）。"
     allowed_domains: [oa_query]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-capability/feishu-tools", tool: "feishu_docs_read" }
+    mapped: { plugin: "@agentops-dsh/dsh-capability/feishu-tools", tool: "feishu_docs_read" }
     used_by: [oa_assistant]
     note: "只读；电子表格读取暂未接入"
   web_login_fill:
@@ -862,7 +862,7 @@ tools:
     description: "用账号托管实例的加密凭证填写当前 Web 登录页；账号和密码不进入模型参数。"
     allowed_domains: [oa_query, smart_form, manager, system_ops]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-capability/account-tools", tool: "web_login_fill" }
+    mapped: { plugin: "@agentops-dsh/dsh-capability/account-tools", tool: "web_login_fill" }
     used_by: [manager, oa_assistant, system_ops]
     note: "需要当前 Session 的 Chrome DevTools MCP；只填写，不提交登录"
   feishu_notify:
@@ -870,7 +870,7 @@ tools:
     description: "发送飞书群机器人消息。Webhook URL 从能力中心绑定的飞书机器人实例加密凭证读取。"
     allowed_domains: [smart_ops]
     requires_human_approval: false
-    mapped: { plugin: "@agentops/dsh-capability/tools", tool: "feishu_notify" }
+    mapped: { plugin: "@agentops-dsh/dsh-capability/tools", tool: "feishu_notify" }
     used_by: [log_analyst]
     note: "能力中心实例解析，URL 不出现在工具参数中"
   write_file:

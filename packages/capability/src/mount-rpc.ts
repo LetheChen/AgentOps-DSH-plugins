@@ -4,7 +4,7 @@
  * The browser bridge is one exact `POST` route that forwards the logical
  * capability path, method, query and body to the same router used by tests.
  *
- * @module @agentops/dsh-capability/mount-rpc
+ * @module @agentops-dsh/dsh-capability/mount-rpc
  */
 
 import type { Context } from '@deepseek-ai/cordis'

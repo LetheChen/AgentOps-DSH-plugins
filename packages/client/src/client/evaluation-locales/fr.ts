@@ -14,7 +14,7 @@ export const fr: Record<EvaluationKey, string> = {
   'page.loadFailed': 'Impossible de charger le centre d’évaluation',
   'page.evaluateFailed': 'Opération non terminée : {message}',
   'page.evaluateDone': 'Évaluation terminée',
-  'page.routeMissing': 'Le service d’évaluation n’est pas chargé. Vérifiez que le profil actif inclut @agentops/dsh-evaluation',
+  'page.routeMissing': 'Le service d’évaluation n’est pas chargé. Vérifiez que le profil actif inclut @agentops-dsh/dsh-evaluation',
   'page.routeMissingHint': 'La page et le menu sont enregistrés, mais cette instance en cours d’exécution ne monte aucune API d’évaluation. Redémarrez avec un profil AgentOps incluant le plugin d’évaluation.',
   'page.responseInvalid': 'Le service d’évaluation a renvoyé une réponse non reconnue',
   'page.overview': 'Vue d’ensemble',

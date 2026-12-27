@@ -1,5 +1,5 @@
 {
-  "name": "@agentops/dsh-knowledge",
+  "name": "@agentops-dsh/dsh-knowledge",
   "description": "AgentOps independent knowledge core: spaces, documents, versions, chunks, citations, lexical retrieval and SQLite persistence.",
   "version": "0.1.0",
   "private": false,

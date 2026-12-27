@@ -4,7 +4,7 @@
  * The bridge owns only Agents it creates or resumes. A live Agent already in
  * `ctx.agents` is reused and must not be resumed again.
  *
- * @module @agentops/dsh-channel-gateway/session
+ * @module @agentops-dsh/dsh-channel-gateway/session
  */
 
 import { Service, type Context } from '@deepseek-ai/cordis'
@@ -17,7 +17,7 @@ import type {} from '@deepseek-ai/dsh-workspace'
 import { createUserMessage, type UserMessage } from '@deepseek-ai/dsh-llm'
 import { SessionId } from '@deepseek-ai/dsh-session'
 
-import type { ChannelInbound, ChannelSession } from '@agentops/dsh-capability'
+import type { ChannelInbound, ChannelSession } from '@agentops-dsh/dsh-capability'
 import './source.ts'
 
 /** Inputs for creating or resuming the Agent behind one channel session. */

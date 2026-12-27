@@ -3,7 +3,7 @@ description: "The AgentOps security domain: users, roles, sessions, API tokens, 
 kind: "package-reference"
 ---
 
-# @agentops/dsh-security
+# @agentops-dsh/dsh-security
 
 English | [中文](README.zh.md)
 

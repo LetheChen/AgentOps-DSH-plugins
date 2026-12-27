@@ -3,7 +3,7 @@ description: "AgentOps 知识库：LLM Wiki 草稿、发布、版本、BM25 检�
 kind: "package-reference"
 ---
 
-# @agentops/dsh-knowledge
+# @agentops-dsh/dsh-knowledge
 
 [English](README.md) | 中文
 

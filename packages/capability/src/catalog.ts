@@ -4,7 +4,7 @@
  * These rows describe product capabilities. Connector instances and secrets
  * remain deployment data and are never seeded here.
  *
- * @module @agentops/dsh-capability/catalog
+ * @module @agentops-dsh/dsh-capability/catalog
  */
 
 import type { CapabilityDefinition, CapabilityToolView, CapabilityTransport } from './types.ts'
@@ -368,14 +368,14 @@ export const BUILTIN_CAPABILITY_TOOLS: readonly CapabilityToolView[] = [
   {
     toolId: 'sql_query', displayName: 'SQL 查询', description: '对已授权数据源执行单条只读 SELECT，校验表白名单并自动限制返回行数。',
     capabilityId: 'database', capabilityTransport: 'cli', authorizationCapabilityId: 'database',
-    requiresCapabilityInstance: true, handlerModule: '@agentops/dsh-db', handlerFunction: 'sql_query',
+    requiresCapabilityInstance: true, handlerModule: '@agentops-dsh/dsh-db', handlerFunction: 'sql_query',
     allowedDomains: ['smart_ops', 'smart_query'], allowedAgents: [], deniedAgents: [],
     runtimeAvailable: true, runtimeNote: '', declarationKind: 'runtime_tool',
   },
   {
     toolId: 'describe_database', displayName: '数据库结构', description: '读取已授权数据源的表和字段结构，避免模型凭记忆猜字段。',
     capabilityId: 'database', capabilityTransport: 'cli', authorizationCapabilityId: 'database',
-    requiresCapabilityInstance: true, handlerModule: '@agentops/dsh-db', handlerFunction: 'describe_database',
+    requiresCapabilityInstance: true, handlerModule: '@agentops-dsh/dsh-db', handlerFunction: 'describe_database',
     allowedDomains: ['smart_ops', 'smart_query'], allowedAgents: [], deniedAgents: [],
     runtimeAvailable: true, runtimeNote: '', declarationKind: 'runtime_tool',
   },
@@ -389,7 +389,7 @@ export const BUILTIN_CAPABILITY_TOOLS: readonly CapabilityToolView[] = [
   {
     toolId: 'log_query', displayName: '日志查询', description: '扫描本地或远程日志源，提取错误、时间和级别。',
     capabilityId: 'ssh', capabilityTransport: 'cli', authorizationCapabilityId: 'ssh',
-    requiresCapabilityInstance: true, handlerModule: '@agentops/dsh-log', handlerFunction: 'log_query',
+    requiresCapabilityInstance: true, handlerModule: '@agentops-dsh/dsh-log', handlerFunction: 'log_query',
     allowedDomains: ['smart_ops'], allowedAgents: [], deniedAgents: [],
     runtimeAvailable: false, runtimeNote: '当前 DSH 仓库尚未提供 log_query handler，接口保留为待接线。', declarationKind: 'runtime_tool',
   },
@@ -403,14 +403,14 @@ export const BUILTIN_CAPABILITY_TOOLS: readonly CapabilityToolView[] = [
   {
     toolId: 'oa_rest', displayName: '致远 OA 事项查询', description: '通过能力实例的 token 认证查询协同待办与已办事项。',
     capabilityId: 'oa', capabilityTransport: 'rest', authorizationCapabilityId: 'oa',
-    requiresCapabilityInstance: true, handlerModule: '@agentops/dsh-capability/oa-tools', handlerFunction: 'oa_affair_query',
+    requiresCapabilityInstance: true, handlerModule: '@agentops-dsh/dsh-capability/oa-tools', handlerFunction: 'oa_affair_query',
     allowedDomains: ['oa_query', 'smart_ops'], allowedAgents: [], deniedAgents: [],
     runtimeAvailable: true, runtimeNote: '', declarationKind: 'runtime_tool',
   },
   {
     toolId: 'oa_affair_detail', displayName: '致远 OA 事项详情', description: '按 object_id 查询流程状态、审批完成时间和业务表单字段。',
     capabilityId: 'oa', capabilityTransport: 'rest', authorizationCapabilityId: 'oa',
-    requiresCapabilityInstance: true, handlerModule: '@agentops/dsh-capability/oa-tools', handlerFunction: 'oa_affair_detail',
+    requiresCapabilityInstance: true, handlerModule: '@agentops-dsh/dsh-capability/oa-tools', handlerFunction: 'oa_affair_detail',
     allowedDomains: ['oa_query', 'smart_ops'], allowedAgents: [], deniedAgents: [],
     runtimeAvailable: true, runtimeNote: '', declarationKind: 'runtime_tool',
   },
@@ -433,14 +433,14 @@ export const BUILTIN_CAPABILITY_TOOLS: readonly CapabilityToolView[] = [
   {
     toolId: 'feishu_docs_list', displayName: '飞书云文档目录', description: '列出能力实例绑定的飞书云空间目录，可递归返回子文件夹与文档 token。',
     capabilityId: 'feishu-docs', capabilityTransport: 'rest', authorizationCapabilityId: 'feishu-docs',
-    requiresCapabilityInstance: true, handlerModule: '@agentops/dsh-capability/feishu-tools', handlerFunction: 'feishu_docs_list',
+    requiresCapabilityInstance: true, handlerModule: '@agentops-dsh/dsh-capability/feishu-tools', handlerFunction: 'feishu_docs_list',
     allowedDomains: ['oa_query'], allowedAgents: [], deniedAgents: [],
     runtimeAvailable: true, runtimeNote: '', declarationKind: 'runtime_tool',
   },
   {
     toolId: 'feishu_docs_read', displayName: '飞书云文档读取', description: '按 token、docx URL 或 wiki URL 读取飞书云文档正文。',
     capabilityId: 'feishu-docs', capabilityTransport: 'rest', authorizationCapabilityId: 'feishu-docs',
-    requiresCapabilityInstance: true, handlerModule: '@agentops/dsh-capability/feishu-tools', handlerFunction: 'feishu_docs_read',
+    requiresCapabilityInstance: true, handlerModule: '@agentops-dsh/dsh-capability/feishu-tools', handlerFunction: 'feishu_docs_read',
     allowedDomains: ['oa_query'], allowedAgents: [], deniedAgents: [],
     runtimeAvailable: true, runtimeNote: '', declarationKind: 'runtime_tool',
   },
@@ -496,7 +496,7 @@ export const BUILTIN_CAPABILITY_TOOLS: readonly CapabilityToolView[] = [
   {
     toolId: 'wecom_notify', displayName: '企业微信通知', description: '向企业微信群机器人推送文本或 Markdown 告警。',
     capabilityId: 'wecom', capabilityTransport: 'webhook', authorizationCapabilityId: 'wecom',
-    requiresCapabilityInstance: true, handlerModule: '@agentops/dsh-host', handlerFunction: 'wecom_notify',
+    requiresCapabilityInstance: true, handlerModule: '@agentops-dsh/dsh-host', handlerFunction: 'wecom_notify',
     allowedDomains: ['smart_ops'], allowedAgents: [], deniedAgents: [],
     runtimeAvailable: false, runtimeNote: '当前 DSH 仓库尚未提供 wecom_notify handler，接口保留为待接线。', declarationKind: 'runtime_tool',
   },
@@ -510,35 +510,35 @@ export const BUILTIN_CAPABILITY_TOOLS: readonly CapabilityToolView[] = [
   {
     toolId: 'artifact_build', displayName: 'Artifact Build', description: 'Build a local release artifact and write its release manifest.',
     capabilityId: 'artifact-build', capabilityTransport: 'cli', authorizationCapabilityId: 'artifact-build',
-    requiresCapabilityInstance: true, handlerModule: '@agentops/dsh-deployment', handlerFunction: 'artifact_build',
+    requiresCapabilityInstance: true, handlerModule: '@agentops-dsh/dsh-deployment', handlerFunction: 'artifact_build',
     allowedDomains: ['smart_ops'], allowedAgents: [], deniedAgents: [],
     runtimeAvailable: true, runtimeNote: '', declarationKind: 'runtime_tool',
   },
   {
     toolId: 'deployment_plan', displayName: 'Deployment Plan', description: 'Verify a deployment instance and artifact without mutating production.',
     capabilityId: 'deployment', capabilityTransport: 'cli', authorizationCapabilityId: 'deployment',
-    requiresCapabilityInstance: true, handlerModule: '@agentops/dsh-deployment', handlerFunction: 'deployment_plan',
+    requiresCapabilityInstance: true, handlerModule: '@agentops-dsh/dsh-deployment', handlerFunction: 'deployment_plan',
     allowedDomains: ['smart_ops'], allowedAgents: [], deniedAgents: [],
     runtimeAvailable: true, runtimeNote: '', declarationKind: 'runtime_tool',
   },
   {
     toolId: 'deployment_release', displayName: 'Deployment Release', description: 'Back up the current image, upload a verified artifact, execute the release, and check health.',
     capabilityId: 'deployment', capabilityTransport: 'cli', authorizationCapabilityId: 'deployment',
-    requiresCapabilityInstance: true, handlerModule: '@agentops/dsh-deployment', handlerFunction: 'deployment_release',
+    requiresCapabilityInstance: true, handlerModule: '@agentops-dsh/dsh-deployment', handlerFunction: 'deployment_release',
     allowedDomains: ['smart_ops'], allowedAgents: [], deniedAgents: [],
     runtimeAvailable: true, runtimeNote: '', declarationKind: 'runtime_tool',
   },
   {
     toolId: 'deployment_status', displayName: 'Deployment Status', description: 'Read the durable deployment journal and live image id.',
     capabilityId: 'deployment', capabilityTransport: 'cli', authorizationCapabilityId: 'deployment',
-    requiresCapabilityInstance: true, handlerModule: '@agentops/dsh-deployment', handlerFunction: 'deployment_status',
+    requiresCapabilityInstance: true, handlerModule: '@agentops-dsh/dsh-deployment', handlerFunction: 'deployment_status',
     allowedDomains: ['smart_ops'], allowedAgents: [], deniedAgents: [],
     runtimeAvailable: true, runtimeNote: '', declarationKind: 'runtime_tool',
   },
   {
     toolId: 'deployment_rollback', displayName: 'Deployment Rollback', description: 'Roll back a recorded healthy application image without restoring the database.',
     capabilityId: 'deployment', capabilityTransport: 'cli', authorizationCapabilityId: 'deployment',
-    requiresCapabilityInstance: true, handlerModule: '@agentops/dsh-deployment', handlerFunction: 'deployment_rollback',
+    requiresCapabilityInstance: true, handlerModule: '@agentops-dsh/dsh-deployment', handlerFunction: 'deployment_rollback',
     allowedDomains: ['smart_ops'], allowedAgents: [], deniedAgents: [],
     runtimeAvailable: true, runtimeNote: '', declarationKind: 'runtime_tool',
   },

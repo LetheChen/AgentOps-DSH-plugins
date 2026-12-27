@@ -6,7 +6,7 @@ import { test } from 'node:test'
 
 import { Context } from '@deepseek-ai/cordis'
 import { ConnectionAuthentication, HostConnectionService } from '@deepseek-ai/dsh-client-connection'
-import { WorkflowCatalogService } from '@agentops/dsh-workflow-catalog'
+import { WorkflowCatalogService } from '@agentops-dsh/dsh-workflow-catalog'
 
 import { apply } from '../src/dsh.ts'
 import { SqliteRunStore } from '../src/run-store.ts'

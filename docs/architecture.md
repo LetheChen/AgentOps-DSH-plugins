@@ -2,9 +2,9 @@
 
 ## Composition
 
-`@agentops/dsh-bundle` is an out-of-tree DSH bundle for the `web` profile. Its `dsh.bundle.patch` list applies three layers in order:
+`@agentops-dsh/dsh-bundle` is an out-of-tree DSH bundle for the `web` profile. Its `dsh.bundle.patch` list applies three layers in order:
 
-1. `cordis.patch.yml` inserts the AgentOps services, including `@agentops/dsh-bundle/bootstrap`.
+1. `cordis.patch.yml` inserts the AgentOps services, including `@agentops-dsh/dsh-bundle/bootstrap`.
 2. `presets/agentops-tools.patch.yml` contributes the shared AgentOps Agent preset and model-visible tools.
 3. `presets/agents.generated.patch.yml` contributes one hidden Agent preset per packaged Agent definition, with `manager` as the user-facing default.
 
@@ -18,7 +18,7 @@ The bootstrap row runs before capabilities that consume seeded files:
 - It loads `assets/knowledge-base/` and synchronizes the corpus into the knowledge SQLite database using content hashes.
 - It provides the `agentOpsBootstrap` Cordis service. Rows that read seeded knowledge, workflows, Agents, evaluation standards, or skills declare `inject: [agentOpsBootstrap]`.
 
-If a profile overrides `@agentops/dsh-knowledge` row `dbPath`, the same `knowledgeDbPath` should be configured on `agentops-bootstrap`, or both should use `AGENTOPS_KNOWLEDGE_DB`.
+If a profile overrides `@agentops-dsh/dsh-knowledge` row `dbPath`, the same `knowledgeDbPath` should be configured on `agentops-bootstrap`, or both should use `AGENTOPS_KNOWLEDGE_DB`.
 
 ## Package map
 
@@ -45,4 +45,4 @@ The public repository contains generic operational guides, sanitized example dat
 
 The workspace targets DSH `0.3.0-rc.5` and declares `engines.dsh` as `>=0.3.0-rc.5 <0.4.0`. Package tests exercise each domain, client tests exercise the Web panels, and root tests verify bundle manifests, bootstrap seeding, knowledge synchronization, and generated Agent persona consistency.
 
-Publishing order is computed from the workspace dependency graph by `scripts/publish-workspace.mjs`: component packages are published first, then `@agentops/dsh-bundle`.
+Publishing order is computed from the workspace dependency graph by `scripts/publish-workspace.mjs`: component packages are published first, then `@agentops-dsh/dsh-bundle`.

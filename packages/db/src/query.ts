@@ -5,7 +5,7 @@
  * through `pg`. All three are read-only from the caller's point of view: the
  * guard already rejected writes, and SQLite connections are opened read-only.
  *
- * @module @agentops/dsh-db/query
+ * @module @agentops-dsh/dsh-db/query
  */
 
 import { DatabaseSync } from 'node:sqlite'

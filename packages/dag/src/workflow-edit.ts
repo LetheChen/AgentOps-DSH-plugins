@@ -6,11 +6,11 @@
  * never serializes the whole document. The caller validates the candidate
  * again before exposing it to the editor.
  *
- * @module @agentops/dsh-workflow-edit
+ * @module @agentops-dsh/dsh-workflow-edit
  */
 
-import { dataEdges, loadWorkflowDefinition, loadWorkflowGraph } from '@agentops/dsh-contracts'
-import type { AwaitCommandConfig, ValidationIssue, WorkflowDefinition, WorkflowNode } from '@agentops/dsh-contracts'
+import { dataEdges, loadWorkflowDefinition, loadWorkflowGraph } from '@agentops-dsh/dsh-contracts'
+import type { AwaitCommandConfig, ValidationIssue, WorkflowDefinition, WorkflowNode } from '@agentops-dsh/dsh-contracts'
 import {
   isMap,
   isScalar,

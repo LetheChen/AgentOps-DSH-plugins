@@ -7,7 +7,7 @@
  * check and degrades visibly on failure. Image bytes are content-addressed and
  * served only after raster-format verification.
  *
- * @module @agentops/dsh-host/surfaces
+ * @module @agentops-dsh/dsh-host/surfaces
  */
 
 import { createHash } from 'node:crypto'

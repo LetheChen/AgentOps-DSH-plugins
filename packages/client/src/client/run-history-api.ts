@@ -4,7 +4,7 @@
  * Responses are parsed here because browser fetch results are untrusted wire
  * data. Invalid responses fail before the panel receives them.
  *
- * @module @agentops/dsh-client/run-history-api
+ * @module @agentops-dsh/dsh-client/run-history-api
  */
 
 /** Terminal or active state of one DAG run. */

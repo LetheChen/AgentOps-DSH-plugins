@@ -7,7 +7,7 @@
  * `DeploymentService.plan` call; release and rollback stay on the deploy
  * operator preset.
  *
- * @module @agentops/dsh-deployment/hosting
+ * @module @agentops-dsh/dsh-deployment/hosting
  */
 
 import { parseArtifactBuildConfig, parseDeploymentConfig } from './config.ts'

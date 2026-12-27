@@ -12,58 +12,58 @@ importers:
 
   .:
     dependencies:
-      '@agentops/dsh-capability':
+      '@agentops-dsh/dsh-capability':
         specifier: workspace:*
         version: link:packages/capability
-      '@agentops/dsh-channel-gateway':
+      '@agentops-dsh/dsh-channel-gateway':
         specifier: workspace:*
         version: link:packages/channel-gateway
-      '@agentops/dsh-client':
+      '@agentops-dsh/dsh-client':
         specifier: workspace:*
         version: link:packages/client
-      '@agentops/dsh-contracts':
+      '@agentops-dsh/dsh-contracts':
         specifier: workspace:*
         version: link:packages/contracts
-      '@agentops/dsh-dag':
+      '@agentops-dsh/dsh-dag':
         specifier: workspace:*
         version: link:packages/dag
-      '@agentops/dsh-db':
+      '@agentops-dsh/dsh-db':
         specifier: workspace:*
         version: link:packages/db
-      '@agentops/dsh-deployment':
+      '@agentops-dsh/dsh-deployment':
         specifier: workspace:*
         version: link:packages/deployment
-      '@agentops/dsh-evaluation':
+      '@agentops-dsh/dsh-evaluation':
         specifier: workspace:*
         version: link:packages/evaluation
-      '@agentops/dsh-host':
+      '@agentops-dsh/dsh-host':
         specifier: workspace:*
         version: link:packages/host
-      '@agentops/dsh-knowledge':
+      '@agentops-dsh/dsh-knowledge':
         specifier: workspace:*
         version: link:packages/knowledge
-      '@agentops/dsh-log-collection':
+      '@agentops-dsh/dsh-log-collection':
         specifier: workspace:*
         version: link:packages/log-collection
-      '@agentops/dsh-security':
+      '@agentops-dsh/dsh-security':
         specifier: workspace:*
         version: link:packages/security
-      '@agentops/dsh-task':
+      '@agentops-dsh/dsh-task':
         specifier: workspace:*
         version: link:packages/task
-      '@agentops/dsh-ui-capability':
+      '@agentops-dsh/dsh-ui-capability':
         specifier: workspace:*
         version: link:packages/ui-capability
-      '@agentops/dsh-vault':
+      '@agentops-dsh/dsh-vault':
         specifier: workspace:*
         version: link:packages/vault
-      '@agentops/dsh-workflow-catalog':
+      '@agentops-dsh/dsh-workflow-catalog':
         specifier: workspace:*
         version: link:packages/workflow-catalog
-      '@agentops/dsh-workflow-compiler':
+      '@agentops-dsh/dsh-workflow-compiler':
         specifier: workspace:*
         version: link:packages/workflow-compiler
-      '@agentops/dsh-workspace-layout':
+      '@agentops-dsh/dsh-workspace-layout':
         specifier: workspace:*
         version: link:packages/workspace-layout
     devDependencies:
@@ -200,7 +200,7 @@ importers:
         specifier: ^1.17.0
         version: 1.17.0
     devDependencies:
-      '@agentops/dsh-vault':
+      '@agentops-dsh/dsh-vault':
         specifier: workspace:*
         version: link:../vault
       '@deepseek-ai/cordis':
@@ -233,7 +233,7 @@ importers:
 
   packages/channel-gateway:
     dependencies:
-      '@agentops/dsh-capability':
+      '@agentops-dsh/dsh-capability':
         specifier: workspace:*
         version: link:../capability
       '@larksuiteoapi/node-sdk':
@@ -310,7 +310,7 @@ importers:
         specifier: ^0.187.0
         version: 0.187.0
     devDependencies:
-      '@agentops/dsh-contracts':
+      '@agentops-dsh/dsh-contracts':
         specifier: workspace:*
         version: link:../contracts
       '@deepseek-ai/cordis':
@@ -386,10 +386,10 @@ importers:
 
   packages/dag:
     dependencies:
-      '@agentops/dsh-contracts':
+      '@agentops-dsh/dsh-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@agentops/dsh-workflow-catalog':
+      '@agentops-dsh/dsh-workflow-catalog':
         specifier: workspace:*
         version: link:../workflow-catalog
       yaml:
@@ -454,10 +454,10 @@ importers:
         specifier: ^8.23.1
         version: 8.23.1
     devDependencies:
-      '@agentops/dsh-capability':
+      '@agentops-dsh/dsh-capability':
         specifier: workspace:*
         version: link:../capability
-      '@agentops/dsh-vault':
+      '@agentops-dsh/dsh-vault':
         specifier: workspace:*
         version: link:../vault
       '@deepseek-ai/cordis':
@@ -490,7 +490,7 @@ importers:
 
   packages/deployment:
     dependencies:
-      '@agentops/dsh-capability':
+      '@agentops-dsh/dsh-capability':
         specifier: workspace:*
         version: link:../capability
       ssh2:
@@ -536,10 +536,10 @@ importers:
 
   packages/evaluation:
     dependencies:
-      '@agentops/dsh-dag':
+      '@agentops-dsh/dsh-dag':
         specifier: workspace:*
         version: link:../dag
-      '@agentops/dsh-knowledge':
+      '@agentops-dsh/dsh-knowledge':
         specifier: workspace:*
         version: link:../knowledge
       yaml:
@@ -570,7 +570,7 @@ importers:
 
   packages/host:
     dependencies:
-      '@agentops/dsh-contracts':
+      '@agentops-dsh/dsh-contracts':
         specifier: workspace:*
         version: link:../contracts
       ajv:
@@ -689,7 +689,7 @@ importers:
 
   packages/log-collection:
     dependencies:
-      '@agentops/dsh-capability':
+      '@agentops-dsh/dsh-capability':
         specifier: workspace:*
         version: link:../capability
       ssh2:
@@ -841,10 +841,10 @@ importers:
 
   packages/workflow-catalog:
     dependencies:
-      '@agentops/dsh-contracts':
+      '@agentops-dsh/dsh-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@agentops/dsh-workflow-compiler':
+      '@agentops-dsh/dsh-workflow-compiler':
         specifier: workspace:*
         version: link:../workflow-compiler
     devDependencies:
@@ -860,7 +860,7 @@ importers:
 
   packages/workflow-compiler:
     dependencies:
-      '@agentops/dsh-contracts':
+      '@agentops-dsh/dsh-contracts':
         specifier: workspace:*
         version: link:../contracts
     devDependencies:
@@ -873,7 +873,7 @@ importers:
 
   packages/workspace-layout:
     dependencies:
-      '@agentops/dsh-contracts':
+      '@agentops-dsh/dsh-contracts':
         specifier: workspace:*
         version: link:../contracts
     devDependencies:

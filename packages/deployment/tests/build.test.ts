@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto'
 import { join } from 'node:path'
 import test from 'node:test'
 
-import { CapabilityStore } from '@agentops/dsh-capability'
+import { CapabilityStore } from '@agentops-dsh/dsh-capability'
 import type { MasterKey } from '../../vault/src/crypto.ts'
 
 import { ArtifactBuildService } from '../src/build.ts'

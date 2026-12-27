@@ -6,7 +6,7 @@
  * `collect.ts`; `createSystemTool` adapts it into a model-facing tool. DSH itself
  * owns runtime, model-provider, and model-credential settings.
  *
- * @module @agentops/dsh-host/dsh
+ * @module @agentops-dsh/dsh-host/dsh
  */
 
 import type { Context } from '@deepseek-ai/cordis'

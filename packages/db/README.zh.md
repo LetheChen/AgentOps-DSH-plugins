@@ -3,7 +3,7 @@ description: "AgentOps 只读查询服务：在审计库之上的白名单 SQL �
 kind: "package-reference"
 ---
 
-# @agentops/dsh-db
+# @agentops-dsh/dsh-db
 
 [English](README.md) | 中文
 

@@ -6,7 +6,7 @@
  * load so edits under `$DSH_HOME/agentops/knowledge-base` become searchable
  * without a separate repository script.
  *
- * @module @agentops/dsh-bundle/bootstrap
+ * @module @agentops-dsh/dsh-bundle/bootstrap
  */
 
 import { copyFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs'
@@ -18,8 +18,8 @@ import {
   SqliteKnowledgeRepository,
   loadCorpus,
   syncCorpus,
-} from '@agentops/dsh-knowledge'
-import type { CorpusSyncReport } from '@agentops/dsh-knowledge'
+} from '@agentops-dsh/dsh-knowledge'
+import type { CorpusSyncReport } from '@agentops-dsh/dsh-knowledge'
 import { resolveDshHome } from '@deepseek-ai/dsh-home-paths'
 
 declare module '@deepseek-ai/cordis' {
@@ -56,7 +56,7 @@ export interface KnowledgeSyncOptions {
 }
 
 export interface BootstrapConfig {
-  /** Knowledge database path shared with `@agentops/dsh-knowledge`. */
+  /** Knowledge database path shared with `@agentops-dsh/dsh-knowledge`. */
   readonly knowledgeDbPath?: string
 }
 

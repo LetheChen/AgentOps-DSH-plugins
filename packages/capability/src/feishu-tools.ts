@@ -5,7 +5,7 @@
  * use the sealed App Secret to mint a tenant token. No credential, API host or
  * instance id is accepted from model arguments.
  *
- * @module @agentops/dsh-capability/feishu-tools
+ * @module @agentops-dsh/dsh-capability/feishu-tools
  */
 
 import type { Context } from '@deepseek-ai/cordis'
@@ -408,7 +408,7 @@ function createReadTool(ctx: Context, config: ResolvedFeishuDocsToolsConfig): To
 export function apply(ctx: Context, config: FeishuDocsToolsConfig): void {
   const agentPreset = config.agentPreset?.trim() ?? ''
   if (agentPreset === '') {
-    throw new Error('@agentops/dsh-capability/feishu-tools requires config.agentPreset; add it to the preset plugin row')
+    throw new Error('@agentops-dsh/dsh-capability/feishu-tools requires config.agentPreset; add it to the preset plugin row')
   }
   const allow = config.only === undefined ? undefined : new Set(config.only)
   for (const tool of [createListTool(ctx, { ...config, agentPreset }), createReadTool(ctx, { ...config, agentPreset })]) {

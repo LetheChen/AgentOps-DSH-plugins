@@ -3,7 +3,7 @@ description: "AgentOps 执行评估：标准自有评分规则、条件路径、
 kind: "package-reference"
 ---
 
-# @agentops/dsh-evaluation
+# @agentops-dsh/dsh-evaluation
 
 [English](README.md) | 中文
 

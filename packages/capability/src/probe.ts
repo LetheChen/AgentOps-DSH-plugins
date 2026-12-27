@@ -8,7 +8,7 @@
  * page. Capability kinds without a bridged probe return an explicit unsupported
  * result.
  *
- * @module @agentops/dsh-capability/probe
+ * @module @agentops-dsh/dsh-capability/probe
  */
 
 import { createHash } from 'node:crypto'

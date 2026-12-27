@@ -1,4 +1,4 @@
-/** Compare-and-swap revision publication for AgentOps knowledge documents. @module @agentops/dsh-knowledge/revision */
+/** Compare-and-swap revision publication for AgentOps knowledge documents. @module @agentops-dsh/dsh-knowledge/revision */
 
 import type {} from '@deepseek-ai/cordis'
 

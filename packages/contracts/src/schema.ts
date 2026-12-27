@@ -10,7 +10,7 @@
  * with its producer while the graph still drew an edge. Here `scheduleDependencies`
  * is the only scheduling input and `dataEdges` is the only data-flow input.
  *
- * @module @agentops/dsh-contracts/schema
+ * @module @agentops-dsh/dsh-contracts/schema
  */
 
 import { YAMLException, dump, load } from 'js-yaml'

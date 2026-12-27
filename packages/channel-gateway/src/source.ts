@@ -1,6 +1,6 @@
 /** Message-source vocabulary for inbound channel conversations. */
 
-import type { ChannelPlatform } from '@agentops/dsh-capability'
+import type { ChannelPlatform } from '@agentops-dsh/dsh-capability'
 import type { ContextSnapshotSection } from '@deepseek-ai/dsh-llm'
 
 declare module '@deepseek-ai/dsh-llm' {

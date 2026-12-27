@@ -5,7 +5,7 @@
  * × Agent ACL. The dispatcher only matches task shape against declared global
  * capabilities and records the reason.
  *
- * @module @agentops/dsh-task/agent-dispatch
+ * @module @agentops-dsh/dsh-task/agent-dispatch
  */
 
 import type { TaskRecord } from './service.ts'

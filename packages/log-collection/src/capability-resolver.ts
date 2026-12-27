@@ -1,6 +1,6 @@
 /**
  * Capability-center adapter for SSH log collection.
- * @module @agentops/dsh-log-collection/capability-resolver
+ * @module @agentops-dsh/dsh-log-collection/capability-resolver
  */
 
 import {

@@ -4,11 +4,11 @@
  * The platform authenticates the SDK connection with the app id and secret, so
  * no public callback URL or Encryption Key is required in this mode.
  *
- * @module @agentops/dsh-channel-gateway/feishu-ws
+ * @module @agentops-dsh/dsh-channel-gateway/feishu-ws
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type { CapabilityStore } from '@agentops/dsh-capability'
+import type { CapabilityStore } from '@agentops-dsh/dsh-capability'
 import type { EventHandles } from '@larksuiteoapi/node-sdk'
 
 import { parseFeishuCredentials } from './credentials.ts'

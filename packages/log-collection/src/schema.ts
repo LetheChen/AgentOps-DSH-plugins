@@ -1,6 +1,6 @@
 /**
  * Minimal log collection control schema.
- * @module @agentops/dsh-log-collection/schema
+ * @module @agentops-dsh/dsh-log-collection/schema
  */
 
 import type { DatabaseSync } from 'node:sqlite'

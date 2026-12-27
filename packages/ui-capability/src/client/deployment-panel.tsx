@@ -1,7 +1,7 @@
 /**
  * Business deployment configuration panel.
  *
- * @module @agentops/dsh-ui-capability/client
+ * @module @agentops-dsh/dsh-ui-capability/client
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'

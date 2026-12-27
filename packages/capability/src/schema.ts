@@ -6,7 +6,7 @@
  * the outbox. Mutations that span those tables use the same connection and
  * transaction.
  *
- * @module @agentops/dsh-capability/schema
+ * @module @agentops-dsh/dsh-capability/schema
  */
 
 import type { DatabaseSync } from 'node:sqlite'

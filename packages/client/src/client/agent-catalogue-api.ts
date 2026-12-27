@@ -4,7 +4,7 @@
  * Catalogue and mutation responses cross the host wire boundary, so every
  * value consumed by the UI is parsed here instead of being trusted.
  *
- * @module @agentops/dsh-client/agent-catalogue-api
+ * @module @agentops-dsh/dsh-client/agent-catalogue-api
  */
 
 /** Harness identifiers accepted by the Agent definition parser. */

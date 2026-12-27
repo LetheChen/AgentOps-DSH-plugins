@@ -1,7 +1,7 @@
 /**
  * Monitor aggregation tests.
  *
- * @module @agentops/dsh-security/monitor-test
+ * @module @agentops-dsh/dsh-security/monitor-test
  */
 
 import { test } from 'node:test'

@@ -3,7 +3,7 @@ description: "The AgentOps task domain: a fourteen-state lifecycle, gated transi
 kind: "package-reference"
 ---
 
-# @agentops/dsh-task
+# @agentops-dsh/dsh-task
 
 English | [中文](README.zh.md)
 
@@ -77,7 +77,7 @@ None; this package neither constructs nor sends model requests.
 
 - **One store only** — the three-table legacy store and its five endpoints were deleted; `TaskService` is the only writer, and older databases must be migrated with `pnpm migrate:task`.
 - **The router is mounted over RPC, not Fetch** — `connection.fetch` accepts exact paths and only `GET`/`HEAD`/`POST`, so `mount-rpc.ts` uses the shared `/api` channel with owner-only admission. The plugin does not mount it yet: the five legacy endpoints remain until the panel switches to the RPC transport.
-- **The `task_inbox` preset is generated but no profile mounts it yet** — it references `@agentops/dsh-task/tools-v1`; the other presets still use the legacy `@agentops/dsh-task/tools`, so the v1 tools are only reachable after a deployment wires the preset.
+- **The `task_inbox` preset is generated but no profile mounts it yet** — it references `@agentops-dsh/dsh-task/tools-v1`; the other presets still use the legacy `@agentops-dsh/dsh-task/tools`, so the v1 tools are only reachable after a deployment wires the preset.
 - **Legacy import keeps pointers, not payloads** — a legacy run's `terminal_session_id` survives in `task_runs`, but report-level terminal pointers have no target column: they are returned in `MigrationResult.manifest.droppedTerminalReportPointers` instead of being dropped silently. Nothing writes that manifest to disk yet.
 - **Task-domain execution history is independent** — v4 immutable run attempts and the transactional outbox serve only task-center lifecycle, audit, and asynchronous orchestration. They are not an Agent business-evaluation source and are not consumed by the evaluation relay.
 

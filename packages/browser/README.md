@@ -3,7 +3,7 @@ description: "Optional AgentOps profile bundle that mounts DSH browser-use with 
 kind: "package-bundle"
 ---
 
-# @agentops/dsh-browser
+# @agentops-dsh/dsh-browser
 
 English | [中文](README.zh.md)
 
@@ -27,7 +27,7 @@ Use this optional bundle when an AgentOps profile should expose DSH's native bro
 
 ### Install into a profile
 
-The install path is the profile's bundle list, because this package declares `dsh.bundle.patch` and carries no plugin of its own. Add `@agentops/dsh-browser` to a profile's `dsh.profile.bundles` after `@deepseek-ai/dsh-web-app` and before the AgentOps capability bundle.
+The install path is the profile's bundle list, because this package declares `dsh.bundle.patch` and carries no plugin of its own. Add `@agentops-dsh/dsh-browser` to a profile's `dsh.profile.bundles` after `@deepseek-ai/dsh-web-app` and before the AgentOps capability bundle.
 
 ```yaml
 ---
@@ -36,8 +36,8 @@ dsh:
     bundles:
       - '@deepseek-ai/dsh-base'
       - '@deepseek-ai/dsh-web-app'
-      - '@agentops/dsh-browser'
-      - '@agentops/dsh-bundle'
+      - '@agentops-dsh/dsh-browser'
+      - '@agentops-dsh/dsh-bundle'
 ```
 
 The reconcile step activates this layer only because `package.json` declares the patch. Without that declaration the profile resolves the package as a plain dependency and no browser provider is mounted.
@@ -60,7 +60,7 @@ The default provider launches an isolated headless Chromium for each live Agent.
 
 The browser provider requires the DSH Agents, tools, system-prompt, and working-directory services. It registers one provider for the process and creates one browser MCP connection for each live Agent. Session ownership, tool discovery, screenshot delivery, and cleanup remain owned by DSH.
 
-The bundle is intentionally separate from `@agentops/dsh-bundle`: an AgentOps-only deployment can omit it, and a different provider can replace it without changing AgentOps capability code.
+The bundle is intentionally separate from `@agentops-dsh/dsh-bundle`: an AgentOps-only deployment can omit it, and a different provider can replace it without changing AgentOps capability code.
 
 </details>
 

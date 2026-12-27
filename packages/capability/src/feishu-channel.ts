@@ -5,7 +5,7 @@
  * requests. The adapter owns those effects; this layer keeps platform payloads
  * out of the session bridge and gives both a tested normalization contract.
  *
- * @module @agentops/dsh-capability/feishu-channel
+ * @module @agentops-dsh/dsh-capability/feishu-channel
  */
 
 import type { ChannelInboundInput } from './types.ts'

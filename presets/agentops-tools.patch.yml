@@ -16,26 +16,26 @@
         hidden: true
         plugins:
           - id: agentops-system-tools
-            name: '@agentops/dsh-host/tools'
+            name: '@agentops-dsh/dsh-host/tools'
 
           - id: agentops-knowledge-tools
-            name: '@agentops/dsh-knowledge/tools'
+            name: '@agentops-dsh/dsh-knowledge/tools'
             config:
               readableSpaces: [finance, hr, ops, office_docs, project_analysis, technical_docs, learning, smart_query, content_creation, review]
               allowedImportRoots: []
 
           - id: agentops-dag-tools
-            name: '@agentops/dsh-dag/tools'
+            name: '@agentops-dsh/dsh-dag/tools'
             config:
               provider: spawn
               concurrency: 4
               workflowDir: !!js dshHomePath('agentops', 'workflows')
 
           - id: agentops-db-tools
-            name: '@agentops/dsh-db/tools'
+            name: '@agentops-dsh/dsh-db/tools'
 
           - id: agentops-account-tools
-            name: '@agentops/dsh-capability/account-tools'
+            name: '@agentops-dsh/dsh-capability/account-tools'
             config:
               agentPreset: agentops
 
@@ -43,4 +43,4 @@
 
 
           - id: agentops-security-tools
-            name: '@agentops/dsh-security/tools'
+            name: '@agentops-dsh/dsh-security/tools'

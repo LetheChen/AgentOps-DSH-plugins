@@ -1,5 +1,5 @@
 {
-  "name": "@agentops/dsh-db",
+  "name": "@agentops-dsh/dsh-db",
   "description": "AgentOps data querying: read-only SQL over whitelisted schemas, with datasource credentials resolved from DSH.",
   "version": "0.1.0",
   "private": false,
@@ -33,8 +33,8 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@agentops/dsh-capability": "workspace:*",
-    "@agentops/dsh-vault": "workspace:*",
+    "@agentops-dsh/dsh-capability": "workspace:*",
+    "@agentops-dsh/dsh-vault": "workspace:*",
     "@deepseek-ai/cordis": "~4.2.1",
     "@deepseek-ai/dsh-agent-preset-registry": "0.3.0-rc.5",
     "@deepseek-ai/dsh-client-connection": "0.3.0-rc.5",
@@ -42,8 +42,8 @@
     "@deepseek-ai/dsh-tools": "0.3.0-rc.5"
   },
   "devDependencies": {
-    "@agentops/dsh-capability": "workspace:*",
-    "@agentops/dsh-vault": "workspace:*",
+    "@agentops-dsh/dsh-capability": "workspace:*",
+    "@agentops-dsh/dsh-vault": "workspace:*",
     "@deepseek-ai/cordis": "4.2.1",
     "@deepseek-ai/dsh-agent-preset-registry": "0.3.0-rc.5",
     "@deepseek-ai/dsh-client-connection": "0.3.0-rc.5",

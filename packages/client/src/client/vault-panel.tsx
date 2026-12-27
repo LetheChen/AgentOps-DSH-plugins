@@ -5,7 +5,7 @@
  * password is stored. The dialog sends a password once (a blank field keeps
  * the stored one), and the test button asks the host to connect for real.
  *
- * @module @agentops/dsh-client/vault-panel
+ * @module @agentops-dsh/dsh-client/vault-panel
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactElement } from 'react'

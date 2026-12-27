@@ -6,7 +6,7 @@
  * the store does not contain.
  */
 
-import { dataEdges, scheduleDependencies } from '@agentops/dsh-contracts'
+import { dataEdges, scheduleDependencies } from '@agentops-dsh/dsh-contracts'
 
 import type { RunRecord } from './run-store.js'
 import type { NodeStatus, NodeType, RunState, WorkflowDefinition } from './types.js'

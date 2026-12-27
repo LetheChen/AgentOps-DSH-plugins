@@ -11,7 +11,7 @@
  * The service deliberately does not open files or create schemas: the caller
  * opens a database at `SCHEMA_VERSION` (see `schema.ts`) and passes the handle.
  *
- * @module @agentops/dsh-task/service
+ * @module @agentops-dsh/dsh-task/service
  */
 
 import { realpathSync } from 'node:fs'

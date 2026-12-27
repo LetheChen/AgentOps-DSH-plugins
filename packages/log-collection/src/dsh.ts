@@ -1,6 +1,6 @@
 /**
  * Root log collection plugin.
- * @module @agentops/dsh-log-collection/dsh
+ * @module @agentops-dsh/dsh-log-collection/dsh
  */
 
 import { mkdirSync } from 'node:fs'
@@ -8,7 +8,7 @@ import { dirname } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 
 import { Service, type Context } from '@deepseek-ai/cordis'
-import { CapabilityStore } from '@agentops/dsh-capability'
+import { CapabilityStore } from '@agentops-dsh/dsh-capability'
 import { dshHomePath } from '@deepseek-ai/dsh-home-paths'
 
 import { LogCollectionStore } from './store.ts'

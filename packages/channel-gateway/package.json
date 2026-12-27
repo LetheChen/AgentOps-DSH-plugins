@@ -1,5 +1,5 @@
 {
-  "name": "@agentops/dsh-channel-gateway",
+  "name": "@agentops-dsh/dsh-channel-gateway",
   "description": "Host-side channel session bridge for inbound IM bots and DSH Agent sessions.",
   "version": "0.1.0",
   "private": false,
@@ -41,7 +41,7 @@
     "@deepseek-ai/dsh-workspace": "0.3.0-rc.5"
   },
   "devDependencies": {
-    "@agentops/dsh-capability": "workspace:*",
+    "@agentops-dsh/dsh-capability": "workspace:*",
     "@deepseek-ai/cordis": "4.2.1",
     "@deepseek-ai/dsh-agent": "0.3.0-rc.5",
     "@deepseek-ai/dsh-agent-default-model": "0.3.0-rc.5",
@@ -57,7 +57,7 @@
     "typescript": "^5.9.2"
   },
   "dependencies": {
-    "@agentops/dsh-capability": "workspace:*",
+    "@agentops-dsh/dsh-capability": "workspace:*",
     "@larksuiteoapi/node-sdk": "^1.77.0",
     "@wecom/aibot-node-sdk": "^1.0.7",
     "fast-xml-parser": "5.11.1"

@@ -4,7 +4,7 @@
  * Root: datasource status route. Tools (`sql_query`, `describe_database`) live in
  * `./tools.ts` because the tool registry is Agent-scoped.
  *
- * @module @agentops/dsh-db
+ * @module @agentops-dsh/dsh-db
  */
 
 export { apply, inject, name, resolveDatasourcesPath, loadDatasources, registerDatasourceRoutes } from './dsh.ts'

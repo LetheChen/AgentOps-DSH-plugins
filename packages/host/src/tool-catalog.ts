@@ -7,7 +7,7 @@
  * the catalogue cannot be enumerated through `ctx.tools` at root scope; this
  * file is the deployment's declared tool surface.
  *
- * @module @agentops/dsh-host/tool-catalog
+ * @module @agentops-dsh/dsh-host/tool-catalog
  */
 
 import { readFileSync } from 'node:fs'

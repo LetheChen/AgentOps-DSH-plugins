@@ -1,5 +1,5 @@
 {
-  "name": "@agentops/dsh-ui-capability",
+  "name": "@agentops-dsh/dsh-ui-capability",
   "description": "AgentOps capability-center panel for the DSH Web GUI.",
   "version": "0.1.0",
   "private": false,

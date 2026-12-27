@@ -2,7 +2,7 @@
  * Workflow run form: resolves the host-owned input declarations, validates
  * values, and starts one AgentOps session only after an explicit submit.
  *
- * @module @agentops/dsh-client/workflow-run-form
+ * @module @agentops-dsh/dsh-client/workflow-run-form
  */
 
 import {

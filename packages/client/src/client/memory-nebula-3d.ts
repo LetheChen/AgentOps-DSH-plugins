@@ -5,7 +5,7 @@
  * small star domains, explicit content references connect them into star
  * chains, and hidden tag anchors keep refreshes on the same overall shape.
  *
- * @module @agentops/dsh-client/memory-nebula-3d
+ * @module @agentops-dsh/dsh-client/memory-nebula-3d
  */
 
 import {

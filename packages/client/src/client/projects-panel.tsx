@@ -4,7 +4,7 @@
  * Creating a project and listing its task counts happen here; the inbox and the
  * board use the same records through {@link createTaskRpcClient}.
  *
- * @module @agentops/dsh-client/projects-panel
+ * @module @agentops-dsh/dsh-client/projects-panel
  */
 
 import { useCallback, useEffect, useState, type ReactElement } from 'react'

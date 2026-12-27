@@ -1,5 +1,5 @@
 {
-  "name": "@agentops/dsh-host",
+  "name": "@agentops-dsh/dsh-host",
   "description": "AgentOps host capabilities on the DeepSeek Harness: deployment snapshot, knowledge, DAG and task domains.",
   "version": "0.1.0",
   "private": false,
@@ -63,7 +63,7 @@
     "@deepseek-ai/schemastery": "~3.20.1"
   },
   "devDependencies": {
-    "@agentops/dsh-contracts": "workspace:*",
+    "@agentops-dsh/dsh-contracts": "workspace:*",
     "@deepseek-ai/cordis": "4.2.1",
     "@deepseek-ai/dsh-agent-preset-registry": "0.3.0-rc.5",
     "@deepseek-ai/dsh-api-session-controller": "0.3.0-rc.5",
@@ -89,7 +89,7 @@
     "typescript": "^5.9.2"
   },
   "dependencies": {
-    "@agentops/dsh-contracts": "workspace:*",
+    "@agentops-dsh/dsh-contracts": "workspace:*",
     "ajv": "^8.20.0",
     "extract-zip": "^2.0.1",
     "js-yaml": "^4.3.2"

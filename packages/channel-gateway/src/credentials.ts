@@ -5,10 +5,10 @@
  * adapters receive only the parsed app identity needed to verify callbacks and
  * send replies.
  *
- * @module @agentops/dsh-channel-gateway/credentials
+ * @module @agentops-dsh/dsh-channel-gateway/credentials
  */
 
-import type { ChannelInstanceRuntime, FeishuSubscriptionMode } from '@agentops/dsh-capability'
+import type { ChannelInstanceRuntime, FeishuSubscriptionMode } from '@agentops-dsh/dsh-capability'
 
 /** Feishu application identity and callback secret. */
 export interface FeishuAppCredentials {

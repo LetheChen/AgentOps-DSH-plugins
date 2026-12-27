@@ -3,7 +3,7 @@ description: "AgentOps 安全域：用户、角色、会话、API Token、用量
 kind: "package-reference"
 ---
 
-# @agentops/dsh-security
+# @agentops-dsh/dsh-security
 
 [English](README.md) | 中文
 

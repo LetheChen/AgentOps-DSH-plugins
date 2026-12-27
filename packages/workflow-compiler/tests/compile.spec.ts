@@ -2,8 +2,8 @@ import { Script } from 'node:vm'
 
 import { describe, expect, it } from 'vitest'
 
-import { parseWorkflowDefinition } from '@agentops/dsh-contracts'
-import type { WorkflowDefinition } from '@agentops/dsh-contracts'
+import { parseWorkflowDefinition } from '@agentops-dsh/dsh-contracts'
+import type { WorkflowDefinition } from '@agentops-dsh/dsh-contracts'
 
 import { compileWorkflow } from '../src/index.js'
 import type { CompiledWorkflow } from '../src/index.js'

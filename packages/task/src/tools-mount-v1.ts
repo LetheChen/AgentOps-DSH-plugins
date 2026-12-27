@@ -5,7 +5,7 @@
  * database instead of the legacy three-table store. It refuses to mount on a
  * database that is not at `SCHEMA_VERSION`; run `pnpm migrate:task` first.
  *
- * @module @agentops/dsh-task/tools-v1
+ * @module @agentops-dsh/dsh-task/tools-v1
  */
 
 import { existsSync, mkdirSync } from 'node:fs'

@@ -6,7 +6,7 @@
  * references connect them into star chains. Roles, search, focus, detail and
  * execution precheck all read the same deterministic graph.
  *
- * @module @agentops/dsh-client/memory-nebula-panel
+ * @module @agentops-dsh/dsh-client/memory-nebula-panel
  */
 
 import { Brain, Maximize2, Minimize2, Search, Sparkles, Telescope, X } from 'lucide-react'

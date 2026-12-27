@@ -5,7 +5,7 @@
  * (`reason` or `confirm`) and writes an audit event in the same transaction. A
  * token's plaintext is returned exactly once; only its hash is stored.
  *
- * @module @agentops/dsh-security/tools
+ * @module @agentops-dsh/dsh-security/tools
  */
 
 import { randomBytes, randomUUID } from 'node:crypto'

@@ -4,7 +4,7 @@
  * Writes stay out: they belong to guarded tool calls or the DSH settings, not to
  * a page-level POST. Every route here is a GET.
  *
- * @module @agentops/dsh-security/http
+ * @module @agentops-dsh/dsh-security/http
  */
 
 import type { Context } from '@deepseek-ai/cordis'

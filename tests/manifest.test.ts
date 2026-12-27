@@ -77,7 +77,7 @@ test('bundle manifest: patch layers are packaged and the bootstrap row is presen
     assert.ok(existsSync(join(root, layer)), `missing patch layer: ${layer}`)
     assert.ok(includedInFiles(layer), `files does not include ${layer}`)
   }
-  const bootstrap = loadRows(manifest.dsh.bundle.patch[0]!).find(row => row.name === '@agentops/dsh-bundle/bootstrap')
+  const bootstrap = loadRows(manifest.dsh.bundle.patch[0]!).find(row => row.name === '@agentops-dsh/dsh-bundle/bootstrap')
   assert.ok(bootstrap, 'root patch must mount the bootstrap plugin')
   assert.ok(exported(manifest, './bootstrap'), 'root package must export ./bootstrap')
 })
@@ -88,11 +88,11 @@ test('bundle manifest: every AgentOps row resolves to a dependency and an export
   assert.ok(rows.length >= 20)
   for (const row of rows) {
     if (row.name.startsWith('@deepseek-ai/')) continue
-    assert.ok(row.name.startsWith('@agentops/'), `unexpected row package: ${row.name}`)
+    assert.ok(row.name.startsWith('@agentops-dsh/'), `unexpected row package: ${row.name}`)
     const parts = row.name.split('/')
     const packageName = `${parts[0]}/${parts[1]}`
     const subpath = parts.length === 2 ? '.' : `./${parts.slice(2).join('/')}`
-    if (packageName === '@agentops/dsh-bundle') {
+    if (packageName === '@agentops-dsh/dsh-bundle') {
       assert.ok(exported(manifest, subpath), `root export missing for ${row.name}`)
       continue
     }

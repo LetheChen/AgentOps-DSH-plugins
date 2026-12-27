@@ -5,7 +5,7 @@
  * so operators can inspect changes from the runtime-observability menu without
  * loading connector configuration and tool catalogues.
  *
- * @module @agentops/dsh-ui-capability/client
+ * @module @agentops-dsh/dsh-ui-capability/client
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactElement } from 'react'

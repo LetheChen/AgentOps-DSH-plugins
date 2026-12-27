@@ -1,6 +1,6 @@
 /**
  * Model-facing pull_logs tool.
- * @module @agentops/dsh-log-collection/tools
+ * @module @agentops-dsh/dsh-log-collection/tools
  */
 
 import type { Context } from '@deepseek-ai/cordis'

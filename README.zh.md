@@ -18,7 +18,7 @@ AgentOps 是面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-ha
 - **部署与日志采集** — artifact 清单、SSH 发布、镜像备份、健康检查、回滚日志和远端日志拉取。
 - **频道网关** — 经签名的飞书与企业微信回调路由到 Agent Session，并支持持久化回复；公开路由前缀为 `/agentops/channels`。
 - **Web 控制面板** — Agent 目录、工作流编辑器、运行历史、计划任务、凭据库、安全、知识库、任务、评估、部署和能力面板。
-- **可选浏览器组合包** — 可单独安装 `@agentops/dsh-browser`，挂载 DSH browser-use 与 Chrome DevTools MCP provider。
+- **可选浏览器组合包** — 可单独安装 `@agentops-dsh/dsh-browser`，挂载 DSH browser-use 与 Chrome DevTools MCP provider。
 
 ## 界面截图
 
@@ -46,13 +46,13 @@ dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/r
 注册表版本发布后，也可以从 npm 安装同一个组合包：
 
 ```sh
-dsh plugin --profile web add @agentops/dsh-bundle
+dsh plugin --profile web add @agentops-dsh/dsh-bundle
 ```
 
 需要原生浏览器操作时，再安装可选的浏览器层：
 
 ```sh
-dsh plugin --profile web add @agentops/dsh-browser
+dsh plugin --profile web add @agentops-dsh/dsh-browser
 ```
 
 检查组合后的 profile 并启动：
@@ -74,11 +74,11 @@ pnpm run build
 dsh plugin --profile web add /absolute/path/to/AgentOps-DSH-plugins
 ```
 
-本地工作副本通过 pnpm link 保留自己的工作区依赖。通过 npm 安装时，则使用组合包声明的 `@agentops/dsh-*` 依赖。
+本地工作副本通过 pnpm link 保留自己的工作区依赖。通过 npm 安装时，则使用组合包声明的 `@agentops-dsh/dsh-*` 依赖。
 
 ## 首次运行与数据位置
 
-组合包的第一行是 `@agentops/dsh-bundle/bootstrap`。每次加载时它会：
+组合包的第一行是 `@agentops-dsh/dsh-bundle/bootstrap`。每次加载时它会：
 
 1. 把打包的默认 Agent、工作流、映射、知识域、角色、评估标准、技能和知识库文件复制到 `$DSH_HOME/agentops/`，不覆盖已有文件。
 2. 按正文哈希把 `$DSH_HOME/agentops/knowledge-base/` 同步到知识库 SQLite 数据库，只有内容变化时才追加版本。
@@ -97,7 +97,7 @@ dsh plugin --profile web add /absolute/path/to/AgentOps-DSH-plugins
 | `deployment.db` | 部署日志与发布状态 |
 | `outputs/` | 归档输出根目录 |
 
-知识库数据库路径按以下顺序解析：`@agentops/dsh-knowledge` 行的 `dbPath`、环境变量 `AGENTOPS_KNOWLEDGE_DB`、最后是 `$DSH_HOME/agentops/knowledge.db`。如果覆盖了该行的 `dbPath`，请同时给 `agentops-bootstrap` 设置相同的 `knowledgeDbPath`，或统一使用环境变量。
+知识库数据库路径按以下顺序解析：`@agentops-dsh/dsh-knowledge` 行的 `dbPath`、环境变量 `AGENTOPS_KNOWLEDGE_DB`、最后是 `$DSH_HOME/agentops/knowledge.db`。如果覆盖了该行的 `dbPath`，请同时给 `agentops-bootstrap` 设置相同的 `knowledgeDbPath`，或统一使用环境变量。
 
 要关闭某一项能力，在 profile 的 `cordis.patch.yml` 中覆盖或停用对应行即可。本仓库根目录的 `cordis.patch.yml` 说明了每一行。
 
@@ -105,26 +105,26 @@ dsh plugin --profile web add /absolute/path/to/AgentOps-DSH-plugins
 
 | 包 | 职责 |
 |---|---|
-| `@agentops/dsh-bundle` | 组合包根：补丁层、打包资产、bootstrap 与本地化元数据 |
-| `@agentops/dsh-contracts` | 共享的 Agent 与工作流定义解析、校验和序列化 |
-| `@agentops/dsh-workspace-layout` | 规范工作区路径与越界检查 |
-| `@agentops/dsh-host` | Agent 目录、计划任务、归档、surface、会话回放和工具目录 |
-| `@agentops/dsh-dag` | 工作流目录、校验、编译、运行和运行历史 |
-| `@agentops/dsh-knowledge` | 知识空间、BM25 检索、Wiki 草稿、修订和模型工具 |
-| `@agentops/dsh-task` | 任务生命周期、评审门禁、事件历史和任务工具 |
-| `@agentops/dsh-evaluation` | 评估标准、评分绑定、评估记录和知识修订草稿 |
-| `@agentops/dsh-capability` | 能力定义、连接器实例、凭据封装和运行时解析 |
-| `@agentops/dsh-vault` | 本地连接凭据库与加密密钥 |
-| `@agentops/dsh-deployment` | artifact 构建、SSH 发布/回滚、健康检查和部署日志 |
-| `@agentops/dsh-log-collection` | SSH 日志采集任务与安全租户存储 |
-| `@agentops/dsh-channel-gateway` | 飞书与企业微信回调入口以及持久化 Agent 回复 |
-| `@agentops/dsh-db` | 基于白名单的只读数据库查询工具 |
-| `@agentops/dsh-security` | 用户、角色、会话、用量、审计和只读路由 |
-| `@agentops/dsh-workflow-catalog` | 使用 compare-and-swap 保存的工作流目录 |
-| `@agentops/dsh-workflow-compiler` | 将工作流定义编译为 DSH 执行脚本 |
-| `@agentops/dsh-ui-capability` | 能力、部署和日志采集 Web 面板 |
-| `@agentops/dsh-client` | AgentOps 主 Web 客户端与侧边栏面板 |
-| `@agentops/dsh-browser` | 可选的浏览器使用组合包，主组合包不依赖它 |
+| `@agentops-dsh/dsh-bundle` | 组合包根：补丁层、打包资产、bootstrap 与本地化元数据 |
+| `@agentops-dsh/dsh-contracts` | 共享的 Agent 与工作流定义解析、校验和序列化 |
+| `@agentops-dsh/dsh-workspace-layout` | 规范工作区路径与越界检查 |
+| `@agentops-dsh/dsh-host` | Agent 目录、计划任务、归档、surface、会话回放和工具目录 |
+| `@agentops-dsh/dsh-dag` | 工作流目录、校验、编译、运行和运行历史 |
+| `@agentops-dsh/dsh-knowledge` | 知识空间、BM25 检索、Wiki 草稿、修订和模型工具 |
+| `@agentops-dsh/dsh-task` | 任务生命周期、评审门禁、事件历史和任务工具 |
+| `@agentops-dsh/dsh-evaluation` | 评估标准、评分绑定、评估记录和知识修订草稿 |
+| `@agentops-dsh/dsh-capability` | 能力定义、连接器实例、凭据封装和运行时解析 |
+| `@agentops-dsh/dsh-vault` | 本地连接凭据库与加密密钥 |
+| `@agentops-dsh/dsh-deployment` | artifact 构建、SSH 发布/回滚、健康检查和部署日志 |
+| `@agentops-dsh/dsh-log-collection` | SSH 日志采集任务与安全租户存储 |
+| `@agentops-dsh/dsh-channel-gateway` | 飞书与企业微信回调入口以及持久化 Agent 回复 |
+| `@agentops-dsh/dsh-db` | 基于白名单的只读数据库查询工具 |
+| `@agentops-dsh/dsh-security` | 用户、角色、会话、用量、审计和只读路由 |
+| `@agentops-dsh/dsh-workflow-catalog` | 使用 compare-and-swap 保存的工作流目录 |
+| `@agentops-dsh/dsh-workflow-compiler` | 将工作流定义编译为 DSH 执行脚本 |
+| `@agentops-dsh/dsh-ui-capability` | 能力、部署和日志采集 Web 面板 |
+| `@agentops-dsh/dsh-client` | AgentOps 主 Web 客户端与侧边栏面板 |
+| `@agentops-dsh/dsh-browser` | 可选的浏览器使用组合包，主组合包不依赖它 |
 
 ## 安全与隐私
 
@@ -154,13 +154,13 @@ pnpm run build
 node scripts/publish-workspace.mjs --dry-run
 ```
 
-在已通过 `npm login` 登录且有权发布 `@agentops` scope 的账号后，先发布组件包，再发布根组合包：
+在已通过 `npm login` 登录且有权发布 `@agentops-dsh` scope 的账号后，先发布组件包，再发布根组合包：
 
 ```sh
 node scripts/publish-workspace.mjs
 ```
 
-发布脚本会按依赖拓扑排序，发布所有 `@agentops/dsh-*` 组件，最后发布 `@agentops/dsh-bundle`。
+发布脚本会按依赖拓扑排序，发布所有 `@agentops-dsh/dsh-*` 组件，最后发布 `@agentops-dsh/dsh-bundle`。
 
 如果 npm 账号发布时需要一次性密码，可用 `--otp <code>` 传入。脚本会跳过 registry 中已存在的版本，因此因验证码过期而中断的运行会从下一个包继续：
 

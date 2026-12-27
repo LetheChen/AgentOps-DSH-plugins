@@ -6,7 +6,7 @@
  * is not. Loading the module through `createRequire` keeps every export
  * addressable from this ESM package.
  *
- * @module @agentops/dsh-capability/ssh2
+ * @module @agentops-dsh/dsh-capability/ssh2
  */
 
 import { createRequire } from 'node:module'

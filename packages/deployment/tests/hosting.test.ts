@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import { CapabilityStore } from '@agentops/dsh-capability'
+import { CapabilityStore } from '@agentops-dsh/dsh-capability'
 import type { MasterKey } from '../../vault/src/crypto.ts'
 
 import { HostingService, normalizeHostingDraft } from '../src/hosting.ts'

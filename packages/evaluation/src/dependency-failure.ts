@@ -5,7 +5,7 @@
  * quality, so both the Skill evidence extractor and the run scorer classify the
  * same messages with the same pattern.
  *
- * @module @agentops/dsh-evaluation/dependency-failure
+ * @module @agentops-dsh/dsh-evaluation/dependency-failure
  */
 
 /** Matches tool and Skill failures caused by an unavailable dependency. */

@@ -1,5 +1,5 @@
 {
-  "name": "@agentops/dsh-deployment",
+  "name": "@agentops-dsh/dsh-deployment",
   "description": "AgentOps controlled artifact build and SSH-backed production deployment with durable release journal.",
   "version": "0.1.0",
   "private": false,
@@ -38,7 +38,7 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@agentops/dsh-capability": "workspace:*",
+    "@agentops-dsh/dsh-capability": "workspace:*",
     "@deepseek-ai/cordis": "~4.2.1",
     "@deepseek-ai/dsh-agent-preset-registry": "0.3.0-rc.5",
     "@deepseek-ai/dsh-home-paths": "0.3.0-rc.5",
@@ -48,7 +48,7 @@
     "@deepseek-ai/dsh-util-values": "0.3.0-rc.5"
   },
   "devDependencies": {
-    "@agentops/dsh-capability": "workspace:*",
+    "@agentops-dsh/dsh-capability": "workspace:*",
     "@deepseek-ai/cordis": "4.2.1",
     "@deepseek-ai/dsh-agent-preset-registry": "0.3.0-rc.5",
     "@deepseek-ai/dsh-client-connection": "0.3.0-rc.5",
@@ -63,7 +63,7 @@
     "typescript": "^5.9.2"
   },
   "dependencies": {
-    "@agentops/dsh-capability": "workspace:*",
+    "@agentops-dsh/dsh-capability": "workspace:*",
     "ssh2": "^1.17.0"
   },
   "publishConfig": {

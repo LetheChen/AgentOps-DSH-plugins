@@ -1,7 +1,7 @@
 /**
  * Unified run log: DAG runs, session replay, and generated UI surfaces.
  *
- * @module @agentops/dsh-client/client
+ * @module @agentops-dsh/dsh-client/client
  */
 
 import { useMemo, useState, type ReactElement } from 'react'

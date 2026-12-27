@@ -1,4 +1,4 @@
-import { dataEdges, scheduleDependencies } from '@agentops/dsh-contracts'
+import { dataEdges, scheduleDependencies } from '@agentops-dsh/dsh-contracts'
 
 import { tokenizeExpression } from './expr.js'
 import type { WorkflowDefinition, WorkflowNode } from './types.js'

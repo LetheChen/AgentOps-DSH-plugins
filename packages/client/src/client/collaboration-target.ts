@@ -7,7 +7,7 @@
  * switches to the collaboration panel; the collaboration panel claims the id
  * on mount, so the selection survives the panel swap.
  *
- * @module @agentops/dsh-client/client
+ * @module @agentops-dsh/dsh-client/client
  */
 
 let parkedRunId: string | null = null

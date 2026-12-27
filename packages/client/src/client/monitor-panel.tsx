@@ -4,7 +4,7 @@
  * The layout follows the legacy monitoring center, while unavailable runtime
  * and cost metrics stay explicitly labelled as not collected.
  *
- * @module @agentops/dsh-client/client/monitor-panel
+ * @module @agentops-dsh/dsh-client/client/monitor-panel
  */
 
 import { useEffect, useMemo, useState, type ReactElement } from 'react'

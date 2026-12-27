@@ -3,7 +3,7 @@ description: "把带签名的飞书与企业微信机器人回调路由到一个
 kind: "package-reference"
 ---
 
-# @agentops/dsh-channel-gateway
+# @agentops-dsh/dsh-channel-gateway
 
 [English](README.md) | 中文
 
@@ -27,11 +27,11 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用本包
 
-在 `@agentops/dsh-capability` 和提供 `webServer` 的 Web profile 之后挂载。先创建带应用凭证的 `feishu-im` 或 `wecom-app` 实例，再保存一条机器人绑定，填写目标 preset、权限 preset、绝对工作区路径、投放模式以及 owner 或受信群 ID。飞书 WebSocket 只依赖 App ID、App Secret 和对应的事件订阅；飞书 Webhook 还需 Verification Token 与 Encrypt Key。
+在 `@agentops-dsh/dsh-capability` 和提供 `webServer` 的 Web profile 之后挂载。先创建带应用凭证的 `feishu-im` 或 `wecom-app` 实例，再保存一条机器人绑定，填写目标 preset、权限 preset、绝对工作区路径、投放模式以及 owner 或受信群 ID。飞书 WebSocket 只依赖 App ID、App Secret 和对应的事件订阅；飞书 Webhook 还需 Verification Token 与 Encrypt Key。
 
 ```yaml
 - id: agentops-channel-gateway
-  name: '@agentops/dsh-channel-gateway'
+  name: '@agentops-dsh/dsh-channel-gateway'
   config:
     basePath: /agentops/channels
     maxBodyBytes: 1048576

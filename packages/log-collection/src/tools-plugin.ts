@@ -1,6 +1,6 @@
 /**
  * Agent-scoped pull_logs tool plugin.
- * @module @agentops/dsh-log-collection/tools
+ * @module @agentops-dsh/dsh-log-collection/tools
  */
 
 import type { Context } from '@deepseek-ai/cordis'
@@ -34,7 +34,7 @@ export function apply(ctx: Context, config: LogCollectionToolsConfig): void {
   const tenantKey = config.tenantKey.trim()
   const agentPreset = config.agentPreset.trim()
   if (tenantKey === '' || agentPreset === '') {
-    throw new Error('@agentops/dsh-log-collection/tools requires config.tenantKey and config.agentPreset')
+    throw new Error('@agentops-dsh/dsh-log-collection/tools requires config.tenantKey and config.agentPreset')
   }
   const allow = config.only === undefined ? undefined : new Set(config.only)
   const auth = { tenantKey, agentPreset }

@@ -5,7 +5,7 @@
  * versioned searchable document, so the same page is available to model tools,
  * the knowledge workbench, and the memory nebula without a second index.
  *
- * @module @agentops/dsh-knowledge/wiki-service
+ * @module @agentops-dsh/dsh-knowledge/wiki-service
  */
 
 import { extractDocumentReferences } from './references.js'

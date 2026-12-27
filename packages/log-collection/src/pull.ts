@@ -1,6 +1,6 @@
 /**
  * pull_logs orchestration over the task registry and one SSH capability instance.
- * @module @agentops/dsh-log-collection/pull
+ * @module @agentops-dsh/dsh-log-collection/pull
  */
 
 import { mkdir, readdir, rm, stat } from 'node:fs/promises'

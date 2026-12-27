@@ -6,7 +6,7 @@ Initial standalone AgentOps community plugin release for DeepSeek Harness.
 
 ### Added
 
-- `@agentops/dsh-bundle` profile bundle with root, tool-preset, and generated-Agent patch layers.
+- `@agentops-dsh/dsh-bundle` profile bundle with root, tool-preset, and generated-Agent patch layers.
 - Bootstrap plugin that seeds packaged assets into `$DSH_HOME/agentops/`, synchronizes the knowledge corpus into SQLite, and gates dependent rows on a readiness service.
 - Standalone packages for contracts, workspace layout, host, DAG workflows, knowledge, tasks, evaluation, capabilities, vault, deployment, log collection, channel gateway, database queries, security, workflow catalogue, workflow compilation, Web panels, and an optional browser bundle.
 - English and Chinese package metadata, plugin detail documents, and community listing authorization.

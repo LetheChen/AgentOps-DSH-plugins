@@ -6,7 +6,7 @@
  * and an invalid file stays visible as an entry with its issues, so a broken
  * file never disappears from the page.
  *
- * @module @agentops/dsh-host/catalog
+ * @module @agentops-dsh/dsh-host/catalog
  */
 
 import { readdirSync, readFileSync } from 'node:fs'
@@ -17,7 +17,7 @@ import {
   loadDomainDefinition,
   type ActorVisualProfile,
   type DomainDefinition,
-} from '@agentops/dsh-contracts'
+} from '@agentops-dsh/dsh-contracts'
 
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/dsh-client-connection'

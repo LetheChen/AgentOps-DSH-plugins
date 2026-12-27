@@ -8,7 +8,7 @@
  * the same Session's Chrome DevTools MCP tools so browser ownership and the
  * Session operation queue remain authoritative.
  *
- * @module @agentops/dsh-capability/account-tools
+ * @module @agentops-dsh/dsh-capability/account-tools
  */
 
 import type { Context } from '@deepseek-ai/cordis'
@@ -115,7 +115,7 @@ async function callBrowser(
   if (ctx.tools.get(toolName, agent) === undefined) {
     throw new CapabilityError(
       'CAPABILITY_INSTANCE_UNAVAILABLE',
-      '账号托管需要当前 Session 的 Chrome DevTools MCP 浏览器；请确认 @agentops/dsh-browser 已挂载',
+      '账号托管需要当前 Session 的 Chrome DevTools MCP 浏览器；请确认 @agentops-dsh/dsh-browser 已挂载',
     )
   }
   const batch = await ctx.tools.execute({
@@ -271,7 +271,7 @@ export function createWebLoginFillTool(ctx: Context, config: AccountToolsConfig)
 export function apply(ctx: Context, config: AccountToolsConfig): void {
   const agentPreset = config.agentPreset.trim()
   if (agentPreset === '') {
-    throw new Error('@agentops/dsh-capability/account-tools requires config.agentPreset; add it to the preset plugin row')
+    throw new Error('@agentops-dsh/dsh-capability/account-tools requires config.agentPreset; add it to the preset plugin row')
   }
   const tool = createWebLoginFillTool(ctx, { ...config, agentPreset })
   if (config.only === undefined || config.only.includes(tool.name)) ctx.tools.register(tool)

@@ -1,4 +1,4 @@
-/** Root plugin for the AgentOps conditional execution evaluation domain. @module @agentops/dsh-evaluation/dsh */
+/** Root plugin for the AgentOps conditional execution evaluation domain. @module @agentops-dsh/dsh-evaluation/dsh */
 
 import { mkdirSync } from 'node:fs'
 import { homedir } from 'node:os'

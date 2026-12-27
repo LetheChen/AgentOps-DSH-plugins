@@ -4,7 +4,7 @@ import { join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { compileWorkflow } from '@agentops/dsh-workflow-compiler'
+import { compileWorkflow } from '@agentops-dsh/dsh-workflow-compiler'
 
 import {
   CatalogConflictError,

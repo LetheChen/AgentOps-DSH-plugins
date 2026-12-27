@@ -5,7 +5,7 @@
  * the DSH task service: one project context, stage cards, five views, task detail
  * and the blog-style report surface.
  *
- * @module @agentops/dsh-client/task-center-panel
+ * @module @agentops-dsh/dsh-client/task-center-panel
  */
 
 import {

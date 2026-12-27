@@ -5,7 +5,7 @@
  * bridges the `execute` command to DSH Session creation and prompt delivery; the
  * Session id is stored as an opaque weak pointer in `task_runs`.
  *
- * @module @agentops/dsh-task/execution
+ * @module @agentops-dsh/dsh-task/execution
  */
 
 import { randomUUID } from 'node:crypto'

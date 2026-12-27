@@ -1,9 +1,9 @@
-/** Authenticated HTTP routes for the AgentOps evaluation surface. @module @agentops/dsh-evaluation/routes */
+/** Authenticated HTTP routes for the AgentOps evaluation surface. @module @agentops-dsh/dsh-evaluation/routes */
 
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/dsh-client-connection'
-import { SqliteRunStore } from '@agentops/dsh-dag'
-import type { KnowledgeRevisionWriter } from '@agentops/dsh-knowledge'
+import { SqliteRunStore } from '@agentops-dsh/dsh-dag'
+import type { KnowledgeRevisionWriter } from '@agentops-dsh/dsh-knowledge'
 
 import { createEvaluationWorkerId, evaluateAttemptNow, relayEvaluationOnce } from './relay.ts'
 import { loadStandards, summarizeStandard } from './standards.ts'

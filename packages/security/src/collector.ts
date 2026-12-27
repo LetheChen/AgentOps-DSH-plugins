@@ -9,7 +9,7 @@
  * therefore recorded as `unattributed` unless a future caller supplies a user;
  * the monitor page shows that honestly instead of guessing.
  *
- * @module @agentops/dsh-security/collector
+ * @module @agentops-dsh/dsh-security/collector
  */
 
 import { randomUUID } from 'node:crypto'

@@ -1,4 +1,4 @@
-/** Public exports for AgentOps execution evaluation. @module @agentops/dsh-evaluation */
+/** Public exports for AgentOps execution evaluation. @module @agentops-dsh/dsh-evaluation */
 
 export { apply, inject, name, resolveEvaluationDbPath, resolveEvaluationRunDbPath, resolveEvaluationStandardsDir } from './dsh.ts'
 export type { EvaluationPluginConfig } from './dsh.ts'

@@ -4,7 +4,7 @@
  * The poller owns at most one timer and one request. It never overlaps requests
  * and uses a generation token so a late response cannot replace a newer run.
  *
- * @module @agentops/dsh-client/collaboration-polling
+ * @module @agentops-dsh/dsh-client/collaboration-polling
  */
 
 import type { ActivityRunStatus, RunActivity } from './collaboration-api.js'

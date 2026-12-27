@@ -7,11 +7,11 @@
  * registry keyed by inbound id and exposes streaming replies to the reply
  * collector.
  *
- * @module @agentops/dsh-channel-gateway/wecom-aibot-ws
+ * @module @agentops-dsh/dsh-channel-gateway/wecom-aibot-ws
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type { CapabilityStore } from '@agentops/dsh-capability'
+import type { CapabilityStore } from '@agentops-dsh/dsh-capability'
 
 import { parseWeComAiBotCredentials } from './credentials.ts'
 import type { ChannelIngress, ChannelIngressMessage } from './ingress.ts'

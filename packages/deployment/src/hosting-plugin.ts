@@ -5,7 +5,7 @@
  * deployment runtime for its read-only verification path and never receives
  * release or rollback tools.
  *
- * @module @agentops/dsh-deployment/hosting-tools-plugin
+ * @module @agentops-dsh/dsh-deployment/hosting-tools-plugin
  */
 
 import type { Context } from '@deepseek-ai/cordis'
@@ -41,7 +41,7 @@ export interface HostingToolsConfig {
 export function apply(ctx: Context, config: HostingToolsConfig): void {
   const agentPreset = config.agentPreset?.trim() ?? ''
   if (agentPreset !== 'hosting_operator') {
-    throw new Error('@agentops/dsh-deployment/hosting-tools may only mount on hosting_operator')
+    throw new Error('@agentops-dsh/dsh-deployment/hosting-tools may only mount on hosting_operator')
   }
   const only = config.only === undefined ? undefined : new Set(config.only)
   for (const tool of config.only ?? []) {

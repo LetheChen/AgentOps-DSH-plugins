@@ -1,6 +1,6 @@
 /**
  * Public log collection surface.
- * @module @agentops/dsh-log-collection
+ * @module @agentops-dsh/dsh-log-collection
  */
 
 export {

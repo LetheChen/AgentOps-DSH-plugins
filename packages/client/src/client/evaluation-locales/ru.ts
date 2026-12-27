@@ -14,7 +14,7 @@ export const ru: Record<EvaluationKey, string> = {
   'page.loadFailed': 'Не удалось загрузить центр оценки',
   'page.evaluateFailed': 'Операция не завершена: {message}',
   'page.evaluateDone': 'Оценка завершена',
-  'page.routeMissing': 'Сервис оценки не загружен. Убедитесь, что текущий профиль включает @agentops/dsh-evaluation',
+  'page.routeMissing': 'Сервис оценки не загружен. Убедитесь, что текущий профиль включает @agentops-dsh/dsh-evaluation',
   'page.routeMissingHint': 'Страница и меню зарегистрированы, но в текущем экземпляре нет API оценки. Перезапустите систему с профилем AgentOps, включающим плагин оценки.',
   'page.responseInvalid': 'Сервис оценки вернул нераспознаваемый ответ',
   'page.overview': 'Обзор',

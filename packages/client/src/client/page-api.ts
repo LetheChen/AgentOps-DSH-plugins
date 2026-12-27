@@ -5,7 +5,7 @@
  * Responses are wire data: every loader reads them as `unknown` and narrows
  * the fields it displays, so a malformed body fails before it reaches a table.
  *
- * @module @agentops/dsh-client/page-api
+ * @module @agentops-dsh/dsh-client/page-api
  */
 
 /** A non-success HTTP response from an AgentOps page route. */

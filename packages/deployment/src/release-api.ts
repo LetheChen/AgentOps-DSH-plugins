@@ -6,7 +6,7 @@
  * `release` refuses without that token and re-checks the digest before any
  * remote mutation. No model turn participates in this path.
  *
- * @module @agentops/dsh-deployment/release-api
+ * @module @agentops-dsh/dsh-deployment/release-api
  */
 
 import { randomUUID } from 'node:crypto'

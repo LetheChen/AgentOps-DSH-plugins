@@ -10,7 +10,7 @@
  * retried once. It is never retried in a loop, so a misconfigured instance
  * fails instead of hammering the vendor.
  *
- * @module @agentops/dsh-capability/rest
+ * @module @agentops-dsh/dsh-capability/rest
  */
 
 import { Service, type Context } from '@deepseek-ai/cordis'

@@ -6,7 +6,7 @@
  * server enforces the gates, so the panel only offers the actions the current
  * record and channel allow.
  *
- * @module @agentops/dsh-client/inbox-panel
+ * @module @agentops-dsh/dsh-client/inbox-panel
  */
 
 import { useCallback, useEffect, useState, type ReactElement } from 'react'

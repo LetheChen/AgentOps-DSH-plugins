@@ -4,7 +4,7 @@
  * Task reports enter the draft box through this module; the knowledge panel and
  * memory nebula read the same persisted records from the same routes.
  *
- * @module @agentops/dsh-client/knowledge-wiki-api
+ * @module @agentops-dsh/dsh-client/knowledge-wiki-api
  */
 
 /** Page kinds accepted by the LLM Wiki schema. */

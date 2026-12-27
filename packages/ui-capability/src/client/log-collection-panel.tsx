@@ -4,7 +4,7 @@
  * Mirrors the original AgentOps log-collection page. The local directory is
  * derived from the task id and never typed by the operator.
  *
- * @module @agentops/dsh-ui-capability/client
+ * @module @agentops-dsh/dsh-ui-capability/client
  */
 
 import { useCallback, useEffect, useMemo, useState, type ReactElement } from 'react'

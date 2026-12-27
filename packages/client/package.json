@@ -1,5 +1,5 @@
 {
-  "name": "@agentops/dsh-client",
+  "name": "@agentops-dsh/dsh-client",
   "description": "AgentOps client plugins: panels and status surfaces mounted into the DSH Web GUI.",
   "version": "0.1.0",
   "private": false,
@@ -33,7 +33,7 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@agentops/dsh-contracts": "workspace:*",
+    "@agentops-dsh/dsh-contracts": "workspace:*",
     "@deepseek-ai/cordis": "~4.2.1",
     "@deepseek-ai/dsh-client-locale": "0.3.0-rc.5",
     "@deepseek-ai/dsh-client-store": "0.3.0-rc.5",
@@ -47,7 +47,7 @@
     "react-dom": "^18.2.0"
   },
   "devDependencies": {
-    "@agentops/dsh-contracts": "workspace:*",
+    "@agentops-dsh/dsh-contracts": "workspace:*",
     "@deepseek-ai/cordis": "4.2.1",
     "@deepseek-ai/dsh-client-locale": "0.3.0-rc.5",
     "@deepseek-ai/dsh-client-store": "0.3.0-rc.5",

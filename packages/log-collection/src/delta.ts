@@ -5,7 +5,7 @@
  * its own offset per file (`analyzed_size`) instead of reusing the latest pull
  * window; several collections between two patrols still form one analysis window.
  *
- * @module @agentops/dsh-log-collection/delta
+ * @module @agentops-dsh/dsh-log-collection/delta
  */
 
 import { open, stat } from 'node:fs/promises'

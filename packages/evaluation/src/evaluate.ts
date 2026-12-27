@@ -1,4 +1,4 @@
-/** Deterministic conditional-path evaluation over immutable DAG evidence. @module @agentops/dsh-evaluation/evaluate */
+/** Deterministic conditional-path evaluation over immutable DAG evidence. @module @agentops-dsh/dsh-evaluation/evaluate */
 
 import { randomUUID } from 'node:crypto'
 
@@ -7,7 +7,7 @@ import type {
   RunAttemptRecord,
   RunNodeAttemptRecord,
   RunTrustedEvidenceClaim,
-} from '@agentops/dsh-dag'
+} from '@agentops-dsh/dsh-dag'
 
 import { findDependencyFailure } from './dependency-failure.ts'
 import { EvaluationStandardError, selectVariant } from './standards.js'

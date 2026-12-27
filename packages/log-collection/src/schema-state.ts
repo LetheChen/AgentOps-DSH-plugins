@@ -6,7 +6,7 @@
  * control-plane database so the page, the pull tool and the analyzer read one
  * fact source.
  *
- * @module @agentops/dsh-log-collection/schema-state
+ * @module @agentops-dsh/dsh-log-collection/schema-state
  */
 
 import type { DatabaseSync, SQLOutputValue } from 'node:sqlite'

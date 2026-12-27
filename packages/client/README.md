@@ -3,7 +3,7 @@ description: "The AgentOps Web GUI panels: agent, workflow, collaboration, run h
 kind: "package-reference"
 ---
 
-# @agentops/dsh-client
+# @agentops-dsh/dsh-client
 
 English | [中文](README.zh.md)
 

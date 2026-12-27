@@ -1,6 +1,6 @@
 /**
  * Model-facing deployment tools.
- * @module @agentops/dsh-deployment/tools
+ * @module @agentops-dsh/dsh-deployment/tools
  */
 
 import type { Context } from '@deepseek-ai/cordis'

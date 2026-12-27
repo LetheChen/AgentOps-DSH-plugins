@@ -1,7 +1,7 @@
 /**
  * Public capability-center surface.
  *
- * @module @agentops/dsh-capability
+ * @module @agentops-dsh/dsh-capability
  */
 
 export { BUILTIN_CAPABILITIES, BUILTIN_CAPABILITY_TOOLS, capabilitiesByTransport, listCapabilityTools } from './catalog.ts'

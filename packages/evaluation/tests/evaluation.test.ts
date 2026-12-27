@@ -10,7 +10,7 @@ import type {
   RunAttemptRecord,
   RunNodeAttemptRecord,
   RunTrustedEvidenceClaim,
-} from '@agentops/dsh-dag'
+} from '@agentops-dsh/dsh-dag'
 
 import { evaluateRun } from '../src/evaluate.ts'
 import { seedEvaluationBindings } from '../src/bindings.ts'

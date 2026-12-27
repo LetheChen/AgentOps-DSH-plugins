@@ -5,7 +5,7 @@
  * output tree cannot stall the page. No content is returned — only names,
  * sizes and timestamps.
  *
- * @module @agentops/dsh-host/archive
+ * @module @agentops-dsh/dsh-host/archive
  */
 
 import { readdirSync, statSync } from 'node:fs'

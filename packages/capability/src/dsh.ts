@@ -4,7 +4,7 @@
  * The plugin owns one capability database and one store. Page routes mount
  * only after Connection is ready; the runtime resolver reads the same store.
  *
- * @module @agentops/dsh-capability/dsh
+ * @module @agentops-dsh/dsh-capability/dsh
  */
 
 import { existsSync, mkdirSync } from 'node:fs'
@@ -21,7 +21,7 @@ import { CapabilityRuntimeService } from './runtime.ts'
 import { CapabilityTokenService, TokenBroker } from './token-broker.ts'
 import { CapabilityRestService, RestTransport } from './rest.ts'
 import { CapabilityStore } from './store.ts'
-import { ConnectionStore } from '@agentops/dsh-vault/store'
+import { ConnectionStore } from '@agentops-dsh/dsh-vault/store'
 
 export const name = 'agentops-capability'
 

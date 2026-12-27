@@ -5,7 +5,7 @@
  * cron expressions in each schedule's IANA time zone and starts the same
  * generic AgentOps session path used by the workflow-run page.
  *
- * @module @agentops/dsh-host/schedules
+ * @module @agentops-dsh/dsh-host/schedules
  */
 
 import { randomUUID } from 'node:crypto'

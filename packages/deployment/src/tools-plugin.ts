@@ -1,6 +1,6 @@
 /**
  * Agent-scoped deployment tool registration.
- * @module @agentops/dsh-deployment/tools
+ * @module @agentops-dsh/dsh-deployment/tools
  */
 
 import type { Context } from '@deepseek-ai/cordis'
@@ -33,7 +33,7 @@ export interface DeploymentToolsConfig {
 /** Register the deployment tools for one Agent preset. */
 export function apply(ctx: Context, config: DeploymentToolsConfig): void {
   const agentPreset = config.agentPreset?.trim() ?? ''
-  if (agentPreset === '') throw new Error('@agentops/dsh-deployment/tools requires config.agentPreset')
+  if (agentPreset === '') throw new Error('@agentops-dsh/dsh-deployment/tools requires config.agentPreset')
   const only = config.only === undefined ? undefined : new Set(config.only)
   for (const name of config.only ?? []) {
     if (!(TOOL_NAMES as readonly string[]).includes(name)) {

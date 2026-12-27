@@ -5,7 +5,7 @@
  * session per file. Every local write goes to a temporary file that is fsynced
  * and atomically renamed, so a failed pull never leaves a half-written log.
  *
- * @module @agentops/dsh-log-collection/transport
+ * @module @agentops-dsh/dsh-log-collection/transport
  */
 
 import { createHash } from 'node:crypto'
@@ -14,7 +14,7 @@ import { mkdir, open, rename, rm } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { pipeline } from 'node:stream/promises'
 
-import { probeSshHostKey } from '@agentops/dsh-capability'
+import { probeSshHostKey } from '@agentops-dsh/dsh-capability'
 import { Client } from 'ssh2'
 import type { ConnectConfig, SFTPWrapper, Stats } from 'ssh2'
 

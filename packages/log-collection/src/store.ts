@@ -1,6 +1,6 @@
 /**
  * SQLite-backed log collection task registry.
- * @module @agentops/dsh-log-collection/store
+ * @module @agentops-dsh/dsh-log-collection/store
  */
 
 import { randomUUID } from 'node:crypto'

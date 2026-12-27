@@ -4,7 +4,7 @@
  * These tools create and verify capability instances; they never release to
  * production. They are mounted only on the `hosting_operator` preset.
  *
- * @module @agentops/dsh-deployment/hosting-tools
+ * @module @agentops-dsh/dsh-deployment/hosting-tools
  */
 
 import type { ToolDefinition } from '@deepseek-ai/dsh-tools'

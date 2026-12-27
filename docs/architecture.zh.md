@@ -2,9 +2,9 @@
 
 ## 组合方式
 
-`@agentops/dsh-bundle` 是面向 `web` profile 的树外 DSH 组合包。它的 `dsh.bundle.patch` 按以下顺序应用三层：
+`@agentops-dsh/dsh-bundle` 是面向 `web` profile 的树外 DSH 组合包。它的 `dsh.bundle.patch` 按以下顺序应用三层：
 
-1. `cordis.patch.yml` 插入 AgentOps 服务，包括 `@agentops/dsh-bundle/bootstrap`。
+1. `cordis.patch.yml` 插入 AgentOps 服务，包括 `@agentops-dsh/dsh-bundle/bootstrap`。
 2. `presets/agentops-tools.patch.yml` 提供共享的 AgentOps Agent preset 与模型可见工具。
 3. `presets/agents.generated.patch.yml` 为每个打包的 Agent 定义提供一个隐藏 preset，其中 `manager` 是用户可见的默认入口。
 
@@ -18,7 +18,7 @@ bootstrap 行先于依赖种子文件的能力运行：
 - 读取 `assets/knowledge-base/`，按正文哈希把语料同步进知识库 SQLite 数据库。
 - 提供 `agentOpsBootstrap` Cordis 服务。需要读取种子知识、工作流、Agent、评估标准或技能的行通过 `inject: [agentOpsBootstrap]` 等待其完成。
 
-如果 profile 覆盖了 `@agentops/dsh-knowledge` 行的 `dbPath`，应在 `agentops-bootstrap` 上配置相同的 `knowledgeDbPath`，或双方统一使用 `AGENTOPS_KNOWLEDGE_DB`。
+如果 profile 覆盖了 `@agentops-dsh/dsh-knowledge` 行的 `dbPath`，应在 `agentops-bootstrap` 上配置相同的 `knowledgeDbPath`，或双方统一使用 `AGENTOPS_KNOWLEDGE_DB`。
 
 ## 包结构
 
@@ -45,4 +45,4 @@ bootstrap 行先于依赖种子文件的能力运行：
 
 工作区面向 DSH `0.3.0-rc.5`，`engines.dsh` 声明为 `>=0.3.0-rc.5 <0.4.0`。各包测试覆盖自身领域，客户端测试覆盖 Web 面板，根测试验证组合包清单、bootstrap 种子、知识同步和生成 Agent 人设一致性。
 
-发布脚本 `scripts/publish-workspace.mjs` 按工作区依赖图计算顺序：先发布组件包，最后发布 `@agentops/dsh-bundle`。
+发布脚本 `scripts/publish-workspace.mjs` 按工作区依赖图计算顺序：先发布组件包，最后发布 `@agentops-dsh/dsh-bundle`。

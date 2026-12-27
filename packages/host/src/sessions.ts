@@ -6,7 +6,7 @@
  * events. Event payloads are summarised (type + one-line preview), never
  * rewritten.
  *
- * @module @agentops/dsh-host/sessions
+ * @module @agentops-dsh/dsh-host/sessions
  */
 
 import type { Context } from '@deepseek-ai/cordis'

@@ -4,7 +4,7 @@
  * Read/import-planning tools plus the LLM Wiki category, draft, check and
  * publish workflow. The same routes serve the browser workbench and the model.
  *
- * @module @agentops/dsh-knowledge/dsh
+ * @module @agentops-dsh/dsh-knowledge/dsh
  */
 
 import { mkdirSync } from 'node:fs'

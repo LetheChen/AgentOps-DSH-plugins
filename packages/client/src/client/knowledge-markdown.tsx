@@ -1,6 +1,6 @@
 /**
  * Shared safe Markdown rendering for knowledge previews and retrieval results.
- * @module @agentops/dsh-client/knowledge-markdown
+ * @module @agentops-dsh/dsh-client/knowledge-markdown
  */
 
 import type { ReactElement } from 'react'

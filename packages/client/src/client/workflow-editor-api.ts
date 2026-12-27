@@ -4,7 +4,7 @@
  * The HTTP responses are parsed at this boundary because a browser fetch
  * result is untrusted wire data.
  *
- * @module @agentops/dsh-client/workflow-editor-api
+ * @module @agentops-dsh/dsh-client/workflow-editor-api
  */
 
 /** One validation problem returned by the host. */

@@ -3,7 +3,7 @@ description: "AgentOps 工作流引擎：旧 YAML 校验、分层调度、工作
 kind: "package-reference"
 ---
 
-# @agentops/dsh-dag
+# @agentops-dsh/dsh-dag
 
 [English](README.md) | 中文
 

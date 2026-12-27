@@ -3,7 +3,7 @@ description: "The AgentOps host routes: agent, schedule, archive, surface, sessi
 kind: "package-reference"
 ---
 
-# @agentops/dsh-host
+# @agentops-dsh/dsh-host
 
 English | [中文](README.zh.md)
 

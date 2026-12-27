@@ -3,7 +3,7 @@ description: "Define AgentOps capabilities, connector instances, and Agent-prese
 kind: "package-reference"
 ---
 
-# @agentops/dsh-capability
+# @agentops-dsh/dsh-capability
 
 English | [中文](README.zh.md)
 
@@ -29,13 +29,13 @@ Mount the root plugin. It publishes `capabilityRuntime`; preset-scoped tools res
 
 ### When to choose it
 
-Choose it for AgentOps connector instances, sealed credentials, Agent-preset bindings, and runtime instance resolution. Use `@agentops/dsh-vault` instead when the task is only generic connection storage and probing.
+Choose it for AgentOps connector instances, sealed credentials, Agent-preset bindings, and runtime instance resolution. Use `@agentops-dsh/dsh-vault` instead when the task is only generic connection storage and probing.
 
 ### Minimal configuration
 
 ```yaml
 - id: agentops-capability
-  name: '@agentops/dsh-capability'
+  name: '@agentops-dsh/dsh-capability'
 ```
 
 | Field | Default | Meaning |
@@ -98,7 +98,7 @@ The preset-scoped tools and DSH browser provider own their model-visible argumen
 <a id="known-limitations-and-deferred-work"></a>
 
 - **Legacy migration is deferred** — AgentOps Fernet credentials and existing `audit.db` rows require a separate migration slice.
-- **Runtime coverage is partial** — database query tools, the OA affairs tool, and Feishu cloud-document list/read consume preset-scoped capability instances; DSH browser-use is provided profile-wide through `@agentops/dsh-browser`. Tianyancha, Feishu spreadsheet, and document-write adapters still need wiring. Inbound Feishu/WeCom bot definitions and channel control-plane storage are present; `@agentops/dsh-channel-gateway` consumes them for Feishu WebSocket or signed webhook ingress and preset-routed Sessions.
+- **Runtime coverage is partial** — database query tools, the OA affairs tool, and Feishu cloud-document list/read consume preset-scoped capability instances; DSH browser-use is provided profile-wide through `@agentops-dsh/dsh-browser`. Tianyancha, Feishu spreadsheet, and document-write adapters still need wiring. Inbound Feishu/WeCom bot definitions and channel control-plane storage are present; `@agentops-dsh/dsh-channel-gateway` consumes them for Feishu WebSocket or signed webhook ingress and preset-routed Sessions.
 - **Runtime token endpoints are declared, not discovered** — runtime REST tools state where their token comes from; OA and Feishu docs have bridged authentication-and-business probes.
 - **The OA tool covers collaboration affairs only** — pending and done. Official documents (`edoc`), form reading, and the affairs boxes that need a single-sign-on ticket are not reachable through it.
 - **OA permissions are selected by instance** — create one OA capability instance per REST credential or upstream permission profile; a preset binding chooses which one its tools may resolve.

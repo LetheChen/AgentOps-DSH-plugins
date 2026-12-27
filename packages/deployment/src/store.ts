@@ -1,6 +1,6 @@
 /**
  * Durable deployment journal and release lease store.
- * @module @agentops/dsh-deployment/store
+ * @module @agentops-dsh/dsh-deployment/store
  */
 
 import { randomUUID } from 'node:crypto'

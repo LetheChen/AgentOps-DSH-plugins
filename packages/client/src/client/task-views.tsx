@@ -6,7 +6,7 @@
  * Gantt derives bars from `createdAt`/`updatedAt` because tasks carry no
  * planned dates yet.
  *
- * @module @agentops/dsh-client/task-views
+ * @module @agentops-dsh/dsh-client/task-views
  */
 
 import { useEffect, useMemo, useState, type ReactElement } from 'react'

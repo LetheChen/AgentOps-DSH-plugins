@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 
-import { CapabilityStore } from '@agentops/dsh-capability'
+import { CapabilityStore } from '@agentops-dsh/dsh-capability'
 
 import { LogCollectionHttpApi } from '../src/http.ts'
 import { LogCollectionStore } from '../src/store.ts'

@@ -1,6 +1,6 @@
 /**
  * Public deployment package surface.
- * @module @agentops/dsh-deployment
+ * @module @agentops-dsh/dsh-deployment
  */
 
 export { ARTIFACT_BUILD_CAPABILITY_ID, DEPLOYMENT_CAPABILITY_ID, DeploymentError } from './types.ts'

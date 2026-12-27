@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build the self-contained `@agentops/dsh-bundle` release tarball.
+ * Build the self-contained `@agentops-dsh/dsh-bundle` release tarball.
  *
  * The workspace packages are published to npm individually when `publish-workspace.mjs`
  * runs. This builder produces the GitHub Release asset used when installing the
@@ -21,7 +21,7 @@ const buildDir = join(root, 'output', `release-build-${Date.now()}`)
 const stage = join(buildDir, 'stage')
 const packs = join(buildDir, 'packs')
 const releaseDir = join(buildDir, 'release')
-mkdirSync(join(stage, 'node_modules', '@agentops'), { recursive: true })
+mkdirSync(join(stage, 'node_modules', '@agentops-dsh'), { recursive: true })
 mkdirSync(packs, { recursive: true })
 mkdirSync(releaseDir, { recursive: true })
 mkdirSync(distDir, { recursive: true })
@@ -74,7 +74,7 @@ for (const name of internalNames) {
   if (!pkg) throw new Error(`Missing workspace package ${name}`)
   if (!existsSync(join(pkg.dir, 'lib'))) throw new Error(`Missing build output ${name}; run \`pnpm run build\` first`)
   for (const [dep, range] of Object.entries(pkg.manifest.dependencies ?? {})) {
-    if (dep.startsWith('@agentops/')) continue
+    if (dep.startsWith('@agentops-dsh/')) continue
     if (dep.startsWith('@types/')) continue
     if (!externalDeps.has(dep)) externalDeps.set(dep, range)
   }

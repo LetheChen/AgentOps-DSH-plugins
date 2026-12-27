@@ -4,7 +4,7 @@
  * Matches the capability center: one exact browser bridge forwards the logical
  * path, method, query and body to the same router used by tests.
  *
- * @module @agentops/dsh-log-collection/mount-rpc
+ * @module @agentops-dsh/dsh-log-collection/mount-rpc
  */
 
 import type { Context } from '@deepseek-ai/cordis'

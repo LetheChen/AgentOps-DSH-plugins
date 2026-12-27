@@ -5,7 +5,7 @@
  * The page shows metadata and a "has secret" flag; passwords travel only from
  * the form into the store, sealed before they touch disk.
  *
- * @module @agentops/dsh-vault
+ * @module @agentops-dsh/dsh-vault
  */
 
 import { mkdirSync } from 'node:fs'

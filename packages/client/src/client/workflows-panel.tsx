@@ -4,7 +4,7 @@
  * The catalogue and the open editor are separate selections: filtering the
  * cards never closes the editor for the workflow currently being inspected.
  *
- * @module @agentops/dsh-client/workflows-panel
+ * @module @agentops-dsh/dsh-client/workflows-panel
  */
 
 import {

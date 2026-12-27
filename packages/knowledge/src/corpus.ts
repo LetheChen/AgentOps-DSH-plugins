@@ -6,7 +6,7 @@
  * space can be added or edited without touching code or the database. Loading
  * is read-only; {@link syncCorpus} is the only place that writes.
  *
- * @module @agentops/dsh-knowledge/corpus
+ * @module @agentops-dsh/dsh-knowledge/corpus
  */
 
 import { createHash } from 'node:crypto'

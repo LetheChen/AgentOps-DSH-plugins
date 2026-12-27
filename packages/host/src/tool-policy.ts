@@ -8,7 +8,7 @@
  * 语义提醒：deny 是**兜底**而不是主手段。真正干净的"禁用"是**不挂那一行**
  * （不注册 = 模型看不到）。本行用于①工具由共享行注册、无法按行拆②防未来同名工具。
  *
- * @module @agentops/dsh-host/tool-policy
+ * @module @agentops-dsh/dsh-host/tool-policy
  */
 
 import type { Context } from '@deepseek-ai/cordis'

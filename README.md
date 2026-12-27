@@ -18,7 +18,7 @@ This is an independent community project, not an official DeepSeek AI release. I
 - **Deployment and log collection** — artifact manifests, SSH-backed releases, image backups, health checks, rollback journals, and remote log pulls.
 - **Channel gateway** — signed Feishu and WeCom callbacks routed to Agent Sessions with durable replies. The public route prefix is `/agentops/channels`.
 - **Web control panels** — Agent catalogue, workflow editor, run history, schedules, vault, security, knowledge, task, evaluation, deployment, and capability panels.
-- **Optional browser bundle** — separately installable `@agentops/dsh-browser` mounts DSH browser-use with the Chrome DevTools MCP provider.
+- **Optional browser bundle** — separately installable `@agentops-dsh/dsh-browser` mounts DSH browser-use with the Chrome DevTools MCP provider.
 
 ## Screenshots
 
@@ -46,13 +46,13 @@ dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/r
 Once the registry release is published, the same bundle installs from npm:
 
 ```sh
-dsh plugin --profile web add @agentops/dsh-bundle
+dsh plugin --profile web add @agentops-dsh/dsh-bundle
 ```
 
 Install the optional browser layer when native browser use is needed:
 
 ```sh
-dsh plugin --profile web add @agentops/dsh-browser
+dsh plugin --profile web add @agentops-dsh/dsh-browser
 ```
 
 Verify the composed profile and start it:
@@ -74,11 +74,11 @@ pnpm run build
 dsh plugin --profile web add /absolute/path/to/AgentOps-DSH-plugins
 ```
 
-The local checkout keeps its own workspace dependencies through pnpm linking. Published registry installs use the `@agentops/dsh-*` dependencies declared by the bundle.
+The local checkout keeps its own workspace dependencies through pnpm linking. Published registry installs use the `@agentops-dsh/dsh-*` dependencies declared by the bundle.
 
 ## First run and data
 
-The bundle's first row is `@agentops/dsh-bundle/bootstrap`. On each load it:
+The bundle's first row is `@agentops-dsh/dsh-bundle/bootstrap`. On each load it:
 
 1. Copies packaged default agents, workflows, mappings, domains, actors, evaluation standards, skills, and knowledge-base files into `$DSH_HOME/agentops/` without overwriting existing files.
 2. Synchronizes `$DSH_HOME/agentops/knowledge-base/` into the knowledge SQLite database using content hashes, adding versions only for changed documents.
@@ -97,7 +97,7 @@ Default runtime locations under `$DSH_HOME/agentops/` are:
 | `deployment.db` | Deployment journal and release state |
 | `outputs/` | Archive output root |
 
-The knowledge database path resolves in this order: the `dbPath` on the `@agentops/dsh-knowledge` row, `AGENTOPS_KNOWLEDGE_DB`, then `$DSH_HOME/agentops/knowledge.db`. If you override the row's `dbPath`, set the same `knowledgeDbPath` on `agentops-bootstrap`, or use the environment variable.
+The knowledge database path resolves in this order: the `dbPath` on the `@agentops-dsh/dsh-knowledge` row, `AGENTOPS_KNOWLEDGE_DB`, then `$DSH_HOME/agentops/knowledge.db`. If you override the row's `dbPath`, set the same `knowledgeDbPath` on `agentops-bootstrap`, or use the environment variable.
 
 To disable an individual capability, override or disable its row in the profile's `cordis.patch.yml`. The root patch file in this repository documents every row.
 
@@ -105,26 +105,26 @@ To disable an individual capability, override or disable its row in the profile'
 
 | Package | Role |
 |---|---|
-| `@agentops/dsh-bundle` | Bundle root: patch layers, packaged assets, bootstrap, and locale metadata |
-| `@agentops/dsh-contracts` | Shared Agent and workflow definition parsing, validation, and serialization |
-| `@agentops/dsh-workspace-layout` | Canonical workspace paths and containment checks |
-| `@agentops/dsh-host` | Agent catalogue, schedules, archive, surfaces, replay, and tool catalogue |
-| `@agentops/dsh-dag` | Workflow cataloguing, validation, compilation, execution, and run history |
-| `@agentops/dsh-knowledge` | Knowledge spaces, BM25 retrieval, Wiki drafts, revisions, and model tools |
-| `@agentops/dsh-task` | Task lifecycle, review gates, event history, and task tools |
-| `@agentops/dsh-evaluation` | Standards, rubric bindings, evaluation records, and knowledge revision drafts |
-| `@agentops/dsh-capability` | Capability definitions, connector instances, credential sealing, and runtime resolution |
-| `@agentops/dsh-vault` | Local connection vault with encrypted secrets |
-| `@agentops/dsh-deployment` | Artifact builds, SSH-backed release/rollback, health checks, and deployment journal |
-| `@agentops/dsh-log-collection` | SSH-backed log collection tasks and safe tenant storage |
-| `@agentops/dsh-channel-gateway` | Feishu and WeCom callback ingress plus durable Agent replies |
-| `@agentops/dsh-db` | Allowlisted read-only database query tools |
-| `@agentops/dsh-security` | Users, roles, sessions, usage, audit, and read-only routes |
-| `@agentops/dsh-workflow-catalog` | Workflow definition catalogue with compare-and-swap saves |
-| `@agentops/dsh-workflow-compiler` | Compiles workflow definitions for DSH execution |
-| `@agentops/dsh-ui-capability` | Capability, deployment, and log-collection Web panels |
-| `@agentops/dsh-client` | Main AgentOps Web client bundle and sidebar panels |
-| `@agentops/dsh-browser` | Optional browser-use bundle; not required by the main bundle |
+| `@agentops-dsh/dsh-bundle` | Bundle root: patch layers, packaged assets, bootstrap, and locale metadata |
+| `@agentops-dsh/dsh-contracts` | Shared Agent and workflow definition parsing, validation, and serialization |
+| `@agentops-dsh/dsh-workspace-layout` | Canonical workspace paths and containment checks |
+| `@agentops-dsh/dsh-host` | Agent catalogue, schedules, archive, surfaces, replay, and tool catalogue |
+| `@agentops-dsh/dsh-dag` | Workflow cataloguing, validation, compilation, execution, and run history |
+| `@agentops-dsh/dsh-knowledge` | Knowledge spaces, BM25 retrieval, Wiki drafts, revisions, and model tools |
+| `@agentops-dsh/dsh-task` | Task lifecycle, review gates, event history, and task tools |
+| `@agentops-dsh/dsh-evaluation` | Standards, rubric bindings, evaluation records, and knowledge revision drafts |
+| `@agentops-dsh/dsh-capability` | Capability definitions, connector instances, credential sealing, and runtime resolution |
+| `@agentops-dsh/dsh-vault` | Local connection vault with encrypted secrets |
+| `@agentops-dsh/dsh-deployment` | Artifact builds, SSH-backed release/rollback, health checks, and deployment journal |
+| `@agentops-dsh/dsh-log-collection` | SSH-backed log collection tasks and safe tenant storage |
+| `@agentops-dsh/dsh-channel-gateway` | Feishu and WeCom callback ingress plus durable Agent replies |
+| `@agentops-dsh/dsh-db` | Allowlisted read-only database query tools |
+| `@agentops-dsh/dsh-security` | Users, roles, sessions, usage, audit, and read-only routes |
+| `@agentops-dsh/dsh-workflow-catalog` | Workflow definition catalogue with compare-and-swap saves |
+| `@agentops-dsh/dsh-workflow-compiler` | Compiles workflow definitions for DSH execution |
+| `@agentops-dsh/dsh-ui-capability` | Capability, deployment, and log-collection Web panels |
+| `@agentops-dsh/dsh-client` | Main AgentOps Web client bundle and sidebar panels |
+| `@agentops-dsh/dsh-browser` | Optional browser-use bundle; not required by the main bundle |
 
 ## Security and privacy
 
@@ -154,13 +154,13 @@ To verify publishing order and package contents without changing the registry:
 node scripts/publish-workspace.mjs --dry-run
 ```
 
-After authenticating with npm (`npm login`) in an account that can publish under the `@agentops` scope, publish the component packages first and the root bundle last:
+After authenticating with npm (`npm login`) in an account that can publish under the `@agentops-dsh` scope, publish the component packages first and the root bundle last:
 
 ```sh
 node scripts/publish-workspace.mjs
 ```
 
-The publishing script sorts packages topologically, publishes every `@agentops/dsh-*` component, and then publishes `@agentops/dsh-bundle`.
+The publishing script sorts packages topologically, publishes every `@agentops-dsh/dsh-*` component, and then publishes `@agentops-dsh/dsh-bundle`.
 
 If the npm account requires a one-time password for publishing, pass it with `--otp <code>`. The script skips package versions that already exist in the registry, so a run interrupted by an expired code resumes from the next package:
 

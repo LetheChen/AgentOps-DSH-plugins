@@ -1,7 +1,7 @@
 /**
  * Capability-center error type with stable machine-readable codes.
  *
- * @module @agentops/dsh-capability/errors
+ * @module @agentops-dsh/dsh-capability/errors
  */
 
 import type { CapabilityErrorCode } from './types.ts'

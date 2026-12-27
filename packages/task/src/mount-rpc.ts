@@ -10,7 +10,7 @@
  * Only owner peers are admitted; every other principal gets `forbidden`, so the
  * acting user is the one the transport authenticated, never a request field.
  *
- * @module @agentops/dsh-task/mount-rpc
+ * @module @agentops-dsh/dsh-task/mount-rpc
  */
 
 import type { Context } from '@deepseek-ai/cordis'

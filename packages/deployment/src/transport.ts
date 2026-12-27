@@ -1,11 +1,11 @@
 /**
  * SSH2 transport for deployment artifact upload and remote commands.
- * @module @agentops/dsh-deployment/transport
+ * @module @agentops-dsh/dsh-deployment/transport
  */
 
 import { createHash } from 'node:crypto'
 
-import { probeSshHostKey } from '@agentops/dsh-capability'
+import { probeSshHostKey } from '@agentops-dsh/dsh-capability'
 import { Client } from 'ssh2'
 import type { ConnectConfig, SFTPWrapper } from 'ssh2'
 

@@ -5,12 +5,12 @@
  * platform servers authenticate with callback signatures over the exact raw
  * body rather than a browser session.
  *
- * @module @agentops/dsh-channel-gateway/http
+ * @module @agentops-dsh/dsh-channel-gateway/http
  */
 
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Context } from '@deepseek-ai/cordis'
-import type { CapabilityRuntimeService } from '@agentops/dsh-capability'
+import type { CapabilityRuntimeService } from '@agentops-dsh/dsh-capability'
 import type { WebRoute } from '@deepseek-ai/dsh-host-webserver'
 
 import { parseFeishuCredentials, parseWeComCredentials } from './credentials.ts'

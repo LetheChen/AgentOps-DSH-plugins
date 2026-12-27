@@ -5,7 +5,7 @@
  * installation is constrained to one managed directory. Built-in skills can be
  * disabled but never deleted; installed directories can be removed.
  *
- * @module @agentops/dsh-host/skills
+ * @module @agentops-dsh/dsh-host/skills
  */
 
 import { randomUUID } from 'node:crypto'

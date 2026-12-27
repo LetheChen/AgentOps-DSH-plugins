@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-import { dataEdges, scheduleDependencies } from '@agentops/dsh-contracts'
+import { dataEdges, scheduleDependencies } from '@agentops-dsh/dsh-contracts'
 
 import { parseWorkflowYaml } from '../src/load.ts'
 import { validateWorkflow } from '../src/validate.ts'

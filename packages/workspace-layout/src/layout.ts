@@ -1,6 +1,6 @@
 import { lstat, mkdir, realpath, stat } from 'node:fs/promises'
 import { dirname, isAbsolute, join, relative, sep } from 'node:path'
-import { isRelativeArtifactPath } from '@agentops/dsh-contracts'
+import { isRelativeArtifactPath } from '@agentops-dsh/dsh-contracts'
 import type {
   Layout,
   LayoutErrorCode,

@@ -1,7 +1,7 @@
 /**
  * Controlled YAML source editor with line numbers and validation issue links.
  *
- * @module @agentops/dsh-client/workflow-yaml-editor
+ * @module @agentops-dsh/dsh-client/workflow-yaml-editor
  */
 
 import { useEffect, useMemo, useRef, type ChangeEvent, type KeyboardEvent, type ReactElement } from 'react'

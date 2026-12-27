@@ -5,7 +5,7 @@
  * sessions that are running now into per-preset activity rows. The monitor
  * page uses this to show what each Agent is currently doing without guessing.
  *
- * @module @agentops/dsh-host/monitor-activity
+ * @module @agentops-dsh/dsh-host/monitor-activity
  */
 
 import type { Context } from '@deepseek-ai/cordis'

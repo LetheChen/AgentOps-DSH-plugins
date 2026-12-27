@@ -1,7 +1,7 @@
 /**
  * DAG tools, mounted inside an Agent preset.
  *
- * @module @agentops/dsh-dag/tools
+ * @module @agentops-dsh/dsh-dag/tools
  */
 
 import type { Context } from '@deepseek-ai/cordis'

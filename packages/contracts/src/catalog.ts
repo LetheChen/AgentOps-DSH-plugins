@@ -7,7 +7,7 @@
  * publish. The parsers run at the file boundary, so an invalid file is
  * reported instead of silently degrading into an empty registry.
  *
- * @module @agentops/dsh-contracts/catalog
+ * @module @agentops-dsh/dsh-contracts/catalog
  */
 
 import { YAMLException, load } from 'js-yaml'

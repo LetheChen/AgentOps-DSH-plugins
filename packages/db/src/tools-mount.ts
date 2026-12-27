@@ -6,7 +6,7 @@
  * `datasources.yml` remains an explicit legacy branch for presets the capability
  * center has never configured.
  *
- * @module @agentops/dsh-db/tools
+ * @module @agentops-dsh/dsh-db/tools
  */
 
 import type { Context } from '@deepseek-ai/cordis'
@@ -50,7 +50,7 @@ function onlyRegistrar(
  * @returns a resolver that looks a datasource up in the vault, then in the environment.
  */
 export async function createVaultResolver(vaultPath: string): Promise<(datasource: DatasourceConfig) => Promise<Target | null>> {
-  const { ConnectionStore } = await import('@agentops/dsh-vault/store')
+  const { ConnectionStore } = await import('@agentops-dsh/dsh-vault/store')
   const store = new ConnectionStore(vaultPath)
   const resolve = (datasource: DatasourceConfig): Target | null => {
     const connection = store.get(datasource.key)

@@ -3,7 +3,7 @@ description: "Compiles an AgentOps workflow definition into the DSH workflow scr
 kind: "package-library"
 ---
 
-# @agentops/dsh-workflow-compiler
+# @agentops-dsh/dsh-workflow-compiler
 
 English | [中文](README.zh.md)
 
@@ -30,8 +30,8 @@ DSH runs a workflow as a JavaScript script, while AgentOps stores workflows as Y
 Compile a definition that `parseWorkflowDefinition` already accepted:
 
 ```ts
-import { compileWorkflow } from '@agentops/dsh-workflow-compiler'
-import type { WorkflowDefinition } from '@agentops/dsh-contracts'
+import { compileWorkflow } from '@agentops-dsh/dsh-workflow-compiler'
+import type { WorkflowDefinition } from '@agentops-dsh/dsh-contracts'
 
 declare const definition: WorkflowDefinition
 

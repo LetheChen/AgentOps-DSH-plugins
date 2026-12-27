@@ -4,7 +4,7 @@
  * The model never owns project identity. Tools read this registry using the
  * current Agent Session id and fail closed on a context mismatch.
  *
- * @module @agentops/dsh-task/execution-context
+ * @module @agentops-dsh/dsh-task/execution-context
  */
 
 /** Server-injected context for task tools running inside one Session. */

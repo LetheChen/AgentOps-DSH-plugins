@@ -1,13 +1,13 @@
 /**
  * Deterministic release planning, image backup, upload, health verification, and rollback.
- * @module @agentops/dsh-deployment/service
+ * @module @agentops-dsh/dsh-deployment/service
  */
 
 import { createHash } from 'node:crypto'
 import { readFile, stat } from 'node:fs/promises'
 import { posix } from 'node:path'
 
-import type { CapabilityStore } from '@agentops/dsh-capability'
+import type { CapabilityStore } from '@agentops-dsh/dsh-capability'
 
 import { parseDeploymentConfig, resolveCommand, resolveContained, assertDeploymentAccess } from './config.ts'
 import { sha256File } from './build.ts'

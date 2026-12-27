@@ -1,7 +1,7 @@
 /**
  * Durable outbound delivery for channel Agent replies.
  *
- * @module @agentops/dsh-channel-gateway/outbox
+ * @module @agentops-dsh/dsh-channel-gateway/outbox
  */
 
 import type { Context } from '@deepseek-ai/cordis'
@@ -9,7 +9,7 @@ import type {
   CapabilityStore,
   ChannelOutbox,
   ChannelInstanceRuntime,
-} from '@agentops/dsh-capability'
+} from '@agentops-dsh/dsh-capability'
 
 import { parseChannelCredentials } from './credentials.ts'
 import { FeishuApiClient } from './feishu.ts'

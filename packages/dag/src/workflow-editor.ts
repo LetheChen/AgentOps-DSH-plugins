@@ -5,18 +5,18 @@
  * saves through the catalogue's compare-and-swap operation. File-system errors
  * are translated here so request handlers never expose host paths.
  *
- * @module @agentops/dsh-dag/workflow-editor
+ * @module @agentops-dsh/dsh-dag/workflow-editor
  */
 
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/dsh-client-connection'
-import { dataEdges, loadWorkflowGraph, scheduleDependencies, topoLevelsLenient } from '@agentops/dsh-contracts'
-import type { ValidationIssue, WorkflowDefinition, WorkflowNode } from '@agentops/dsh-contracts'
+import { dataEdges, loadWorkflowGraph, scheduleDependencies, topoLevelsLenient } from '@agentops-dsh/dsh-contracts'
+import type { ValidationIssue, WorkflowDefinition, WorkflowNode } from '@agentops-dsh/dsh-contracts'
 import {
   CatalogConflictError,
   CatalogCreateConflictError,
   CatalogInvalidError,
-} from '@agentops/dsh-workflow-catalog'
+} from '@agentops-dsh/dsh-workflow-catalog'
 
 import {
   WorkflowEditError,

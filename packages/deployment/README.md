@@ -3,7 +3,7 @@ description: "The AgentOps release capability: local artifact manifests, SSH-bac
 kind: "package-reference"
 ---
 
-# @agentops/dsh-deployment
+# @agentops-dsh/dsh-deployment
 
 English | [中文](README.zh.md)
 

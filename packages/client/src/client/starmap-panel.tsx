@@ -5,7 +5,7 @@
  * task relations decide the links, and the layout is deterministic. This panel
  * only owns visual filtering, navigation and task-detail handoff.
  *
- * @module @agentops/dsh-client/starmap-panel
+ * @module @agentops-dsh/dsh-client/starmap-panel
  */
 
 import {

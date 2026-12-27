@@ -1,4 +1,4 @@
-/** Declarative default bindings for bundled Agent evaluation standards. @module @agentops/dsh-evaluation/bindings */
+/** Declarative default bindings for bundled Agent evaluation standards. @module @agentops-dsh/dsh-evaluation/bindings */
 
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'

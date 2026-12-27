@@ -4,9 +4,9 @@
  *
  * The plugin owns persistence and the HTTP/RPC surface; model tools live in
  * `./tools-v1.ts` and are mounted per Agent preset through
- * `@agentops/dsh-task/tools-v1`.
+ * `@agentops-dsh/dsh-task/tools-v1`.
  *
- * @module @agentops/dsh-task/dsh
+ * @module @agentops-dsh/dsh-task/dsh
  */
 
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'

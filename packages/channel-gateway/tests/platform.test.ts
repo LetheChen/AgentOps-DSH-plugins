@@ -3,7 +3,7 @@ import { createCipheriv, createHash, randomBytes } from 'node:crypto'
 import test from 'node:test'
 
 import { Context } from '@deepseek-ai/cordis'
-import { CapabilityStore, type BotBinding, type ChannelInstanceRuntime } from '@agentops/dsh-capability'
+import { CapabilityStore, type BotBinding, type ChannelInstanceRuntime } from '@agentops-dsh/dsh-capability'
 
 import type { MasterKey } from '../../vault/src/crypto.ts'
 import { parseFeishuCredentials, parseWeComAiBotCredentials, parseWeComCredentials } from '../src/credentials.ts'

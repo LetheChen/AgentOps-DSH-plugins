@@ -5,7 +5,7 @@
  * This adapter projects selectable rows and adds routing metadata from the
  * Agent definition without exposing the full prompt.
  *
- * @module @agentops/dsh-host/preset-catalog
+ * @module @agentops-dsh/dsh-host/preset-catalog
  */
 
 import { existsSync, readFileSync } from 'node:fs'

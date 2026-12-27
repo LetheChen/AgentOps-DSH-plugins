@@ -5,7 +5,7 @@
  * opens a selected board in the main content area, so previewing does not
  * depend on opening a conversation or its right sidebar.
  *
- * @module @agentops/dsh-client/a2ui-panel
+ * @module @agentops-dsh/dsh-client/a2ui-panel
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactElement } from 'react'

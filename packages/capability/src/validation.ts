@@ -6,7 +6,7 @@
  * malformed endpoint only failed at send time. Validation runs before the
  * transaction and reports the offending field by name.
  *
- * @module @agentops/dsh-capability/validation
+ * @module @agentops-dsh/dsh-capability/validation
  */
 
 import { parseAuthSpec } from './auth.ts'

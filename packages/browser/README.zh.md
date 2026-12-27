@@ -3,7 +3,7 @@ description: "可选的 AgentOps profile bundle，用于挂载 DSH browser-use �
 kind: "package-bundle"
 ---
 
-# @agentops/dsh-browser
+# @agentops-dsh/dsh-browser
 
 [English](README.md) | 中文
 
@@ -27,7 +27,7 @@ kind: "package-bundle"
 
 ### 安装到 profile
 
-安装路径是 profile 的 bundle 列表，因为本包声明了 `dsh.bundle.patch`，自身不含插件。在 profile 的 `dsh.profile.bundles` 中，把 `@agentops/dsh-browser` 放在 `@deepseek-ai/dsh-web-app` 之后、AgentOps 能力 bundle 之前。
+安装路径是 profile 的 bundle 列表，因为本包声明了 `dsh.bundle.patch`，自身不含插件。在 profile 的 `dsh.profile.bundles` 中，把 `@agentops-dsh/dsh-browser` 放在 `@deepseek-ai/dsh-web-app` 之后、AgentOps 能力 bundle 之前。
 
 ```yaml
 ---
@@ -36,8 +36,8 @@ dsh:
     bundles:
       - '@deepseek-ai/dsh-base'
       - '@deepseek-ai/dsh-web-app'
-      - '@agentops/dsh-browser'
-      - '@agentops/dsh-bundle'
+      - '@agentops-dsh/dsh-browser'
+      - '@agentops-dsh/dsh-bundle'
 ```
 
 ### 你得到什么
@@ -58,7 +58,7 @@ dsh:
 
 浏览器 provider 需要 DSH 的 Agents、tools、system-prompt 与 working-directory 服务。它每个进程只注册一个 provider，并为每个活动 Agent 创建一个浏览器 MCP 连接。Session 所有权、工具发现、截图投递和清理仍由 DSH 负责。
 
-这个 bundle 故意与 `@agentops/dsh-bundle` 分开：纯 AgentOps 部署可以不装它，也可以替换 provider 而不改 AgentOps 能力代码。
+这个 bundle 故意与 `@agentops-dsh/dsh-bundle` 分开：纯 AgentOps 部署可以不装它，也可以替换 provider 而不改 AgentOps 能力代码。
 
 </details>
 

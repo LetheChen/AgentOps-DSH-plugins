@@ -8,13 +8,13 @@
  * When a streaming transport is available, intermediate assistant text is
  * pushed into one live card while the turn runs.
  *
- * @module @agentops/dsh-channel-gateway/reply-collector
+ * @module @agentops-dsh/dsh-channel-gateway/reply-collector
  */
 
 import type { Context } from '@deepseek-ai/cordis'
 import type { AssistantStreamFrame } from '@deepseek-ai/dsh-agent'
 import type { Session, SessionEvent } from '@deepseek-ai/dsh-session'
-import type { CapabilityStore, ChannelInbound, ChannelSession, ChannelTurn } from '@agentops/dsh-capability'
+import type { CapabilityStore, ChannelInbound, ChannelSession, ChannelTurn } from '@agentops-dsh/dsh-capability'
 
 import type { ChannelInstanceResolver, ChannelStreamTransport } from './outbox.ts'
 import type { WeComAiBotService } from './wecom-aibot-ws.ts'

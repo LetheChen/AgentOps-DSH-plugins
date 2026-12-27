@@ -3,7 +3,7 @@ description: "工作流定义目录：列出、读取、校验、编译，并以
 kind: "package-reference"
 ---
 
-# @agentops/dsh-workflow-catalog
+# @agentops-dsh/dsh-workflow-catalog
 
 [English](README.md) | 中文
 
@@ -31,7 +31,7 @@ kind: "package-reference"
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import '@agentops/dsh-workflow-catalog'
+import '@agentops-dsh/dsh-workflow-catalog'
 
 declare const ctx: Context
 declare const nextText: string

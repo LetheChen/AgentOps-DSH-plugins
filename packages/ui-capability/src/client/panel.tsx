@@ -5,7 +5,7 @@
  * instance table, credential presence, test/edit/delete actions, and
  * authorization. Every mutation refreshes the same RPC snapshot.
  *
- * @module @agentops/dsh-ui-capability/client
+ * @module @agentops-dsh/dsh-ui-capability/client
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from 'react'

@@ -7,13 +7,13 @@
  * branch for presets the capability center has never configured, so an existing
  * deployment keeps working until an operator saves bindings for that preset.
  *
- * @module @agentops/dsh-db/instances
+ * @module @agentops-dsh/dsh-db/instances
  */
 
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/dsh-agent-preset-registry'
 import type { ToolRunContext } from '@deepseek-ai/dsh-tools'
-import type { CapabilityRuntime, CapabilityStore } from '@agentops/dsh-capability'
+import type { CapabilityRuntime, CapabilityStore } from '@agentops-dsh/dsh-capability'
 
 import type { DatasourceConfig } from './datasources.ts'
 import { findDatasource } from './datasources.ts'

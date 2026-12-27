@@ -1,7 +1,7 @@
 /**
  * Capability-center domain types.
  *
- * @module @agentops/dsh-capability/types
+ * @module @agentops-dsh/dsh-capability/types
  */
 
 /** Lifecycle of one connector instance. */

@@ -1,4 +1,4 @@
-/** Public contracts for conditional AgentOps execution evaluation. @module @agentops/dsh-evaluation/types */
+/** Public contracts for conditional AgentOps execution evaluation. @module @agentops-dsh/dsh-evaluation/types */
 
 /** JSON-safe facts used to select a conditional reference variant. */
 export type EvaluationPreconditions = Readonly<Record<string, string | number | boolean | null>>

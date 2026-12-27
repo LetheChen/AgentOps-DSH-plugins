@@ -1,6 +1,6 @@
 /**
  * Deployment capability contracts.
- * @module @agentops/dsh-deployment/types
+ * @module @agentops-dsh/dsh-deployment/types
  */
 
 /** Capability id for SSH-backed release instances. */

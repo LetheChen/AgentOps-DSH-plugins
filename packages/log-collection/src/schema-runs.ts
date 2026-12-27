@@ -6,7 +6,7 @@
  * byte totals and errors per run — so this slice adds a durable run row written
  * after every successful or failed pull.
  *
- * @module @agentops/dsh-log-collection/schema-runs
+ * @module @agentops-dsh/dsh-log-collection/schema-runs
  */
 
 import type { DatabaseSync, SQLOutputValue } from 'node:sqlite'

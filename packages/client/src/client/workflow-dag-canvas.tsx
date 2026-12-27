@@ -5,7 +5,7 @@
  * exposes node and edge selection; all mutations are applied by the panel
  * through the source-edit API so YAML remains authoritative.
  *
- * @module @agentops/dsh-client/workflow-dag-canvas
+ * @module @agentops-dsh/dsh-client/workflow-dag-canvas
  */
 
 import { type ReactElement, useId, useMemo, useRef, useState } from 'react'

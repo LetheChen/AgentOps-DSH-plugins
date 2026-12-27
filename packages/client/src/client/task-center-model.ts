@@ -4,7 +4,7 @@
  * Keeping filtering and counts outside React makes the task center's stage
  * cards, dashboard and Gantt view deterministic and testable.
  *
- * @module @agentops/dsh-client/task-center-model
+ * @module @agentops-dsh/dsh-client/task-center-model
  */
 
 /** One task as the task API reports it. */

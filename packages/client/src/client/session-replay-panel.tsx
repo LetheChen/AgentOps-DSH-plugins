@@ -5,7 +5,7 @@
  * backed by DSH's session query service. Events are shown as type plus preview;
  * the page never re-executes anything and never writes to a session.
  *
- * @module @agentops/dsh-client/session-replay-panel
+ * @module @agentops-dsh/dsh-client/session-replay-panel
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactElement } from 'react'

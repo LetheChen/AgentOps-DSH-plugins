@@ -3,7 +3,7 @@ description: "在选定 Session cwd 下为 Agent 与工作流产物生成规范�
 kind: "package-reference"
 ---
 
-# @agentops/dsh-workspace-layout
+# @agentops-dsh/dsh-workspace-layout
 
 [English](README.md) | 中文
 
@@ -34,7 +34,7 @@ kind: "package-reference"
 ### 最小配置
 
 ```yaml
-- name: '@agentops/dsh-workspace-layout'
+- name: '@agentops-dsh/dsh-workspace-layout'
 ```
 
 服务没有配置字段。`LayoutRequest` 携带产物请求；`LayoutPolicyRequest` 还携带待收窄的基线执行策略。所有随部署变化的选择因此在调用点保持显式。
@@ -43,7 +43,7 @@ kind: "package-reference"
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import '@agentops/dsh-workspace-layout'
+import '@agentops-dsh/dsh-workspace-layout'
 
 declare const ctx: Context
 declare const sessionCwd: string

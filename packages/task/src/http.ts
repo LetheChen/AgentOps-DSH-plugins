@@ -12,7 +12,7 @@
  * Routes are matched in registration order so static paths (`projects`,
  * `search`, `graph`, ...) win over `{task_id}`.
  *
- * @module @agentops/dsh-task/http
+ * @module @agentops-dsh/dsh-task/http
  */
 
 import type { DatabaseSync } from 'node:sqlite'

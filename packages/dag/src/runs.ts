@@ -1,7 +1,7 @@
 /**
  * Run history routes: list settled runs and inspect one run's nodes.
  *
- * @module @agentops/dsh-dag/runs
+ * @module @agentops-dsh/dsh-dag/runs
  */
 
 import type { Context } from '@deepseek-ai/cordis'

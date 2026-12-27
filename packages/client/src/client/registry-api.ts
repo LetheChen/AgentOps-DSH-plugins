@@ -6,7 +6,7 @@
  * read surfaces as a rejected promise, and the pages show their own failure
  * state rather than rendering an empty list that looks like a real answer.
  *
- * @module @agentops/dsh-client/registry-api
+ * @module @agentops-dsh/dsh-client/registry-api
  */
 
 /** One business domain registered in the deployment's domain directory. */

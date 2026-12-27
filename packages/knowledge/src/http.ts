@@ -5,7 +5,7 @@
  * space/document model onto that shape so the ported components stay
  * unchanged. Only owner Peers reach an exact route.
  *
- * @module @agentops/dsh-knowledge/http
+ * @module @agentops-dsh/dsh-knowledge/http
  */
 
 import type { Context } from '@deepseek-ai/cordis'

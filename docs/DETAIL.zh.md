@@ -31,12 +31,12 @@ AgentOps 把 DeepSeek Harness 的 `web` profile 扩展为多智能体运维工�
 dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.1.0/agentops-dsh-bundle-0.1.0.tgz
 ```
 
-注册表版本发布后，也可以用 `dsh plugin --profile web add @agentops/dsh-bundle` 从 npm 安装。
+注册表版本发布后，也可以用 `dsh plugin --profile web add @agentops-dsh/dsh-bundle` 从 npm 安装。
 
 可选的浏览器层单独安装：
 
 ```sh
-dsh plugin --profile web add @agentops/dsh-browser
+dsh plugin --profile web add @agentops-dsh/dsh-browser
 ```
 
 本组合包面向 DeepSeek Harness `0.3.0-rc.5`，`engines.dsh` 声明为 `>=0.3.0-rc.5 <0.4.0`。安装需要 Node.js `^24.22.3 || >=26.13.1` 以及 pnpm。
@@ -44,7 +44,7 @@ dsh plugin --profile web add @agentops/dsh-browser
 ## 配置与安全
 
 - 在 profile 的 `cordis.patch.yml` 中停用或覆盖单个行。
-- 知识库数据库路径按 `@agentops/dsh-knowledge` 行的 `dbPath`、`AGENTOPS_KNOWLEDGE_DB`、`$DSH_HOME/agentops/knowledge.db` 顺序解析；如果覆盖 `dbPath`，请给 `agentops-bootstrap` 设置相同的 `knowledgeDbPath`。
+- 知识库数据库路径按 `@agentops-dsh/dsh-knowledge` 行的 `dbPath`、`AGENTOPS_KNOWLEDGE_DB`、`$DSH_HOME/agentops/knowledge.db` 顺序解析；如果覆盖 `dbPath`，请给 `agentops-bootstrap` 设置相同的 `knowledgeDbPath`。
 - 频道网关路由位于 `/agentops/channels`，依赖平台签名校验。只应通过 HTTPS 与可信反向代理暴露。
 - 本插件可以执行命令和 SSH 操作、访问数据库与文件，并调用配置的外部服务。它属于实验性软件，尚未经过安全审计；授权前请审查工具、审批、工作流和部署实例。
 

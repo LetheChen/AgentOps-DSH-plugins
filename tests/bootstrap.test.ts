@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 
-import { SqliteKnowledgeRepository } from '@agentops/dsh-knowledge'
+import { SqliteKnowledgeRepository } from '@agentops-dsh/dsh-knowledge'
 
 import { seedAgentOps, syncKnowledgeCorpus } from '../src/bootstrap.ts'
 

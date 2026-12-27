@@ -6,7 +6,7 @@
  * row), and the same input always produces the same coordinates. Nothing here
  * reads React or the DOM, so the layout is unit tested on its own.
  *
- * @module @agentops/dsh-client/starmap-layout
+ * @module @agentops-dsh/dsh-client/starmap-layout
  */
 
 /** One graph node as the `/graph` route returns it. */

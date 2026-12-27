@@ -12,7 +12,7 @@
  * claims. The last one is how a legacy multi-Agent workflow surfaces, so the
  * caller can mark it retired instead of running it with guessed permissions.
  *
- * @module @agentops/dsh-contracts/ownership
+ * @module @agentops-dsh/dsh-contracts/ownership
  */
 
 import type { AgentDefinition, ValidationIssue } from './types.js'

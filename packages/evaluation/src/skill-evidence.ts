@@ -1,4 +1,4 @@
-/** Deterministic extraction of Skill actions from one persisted child Session. @module @agentops/dsh-evaluation/skill-evidence */
+/** Deterministic extraction of Skill actions from one persisted child Session. @module @agentops-dsh/dsh-evaluation/skill-evidence */
 
 import { createHash } from 'node:crypto'
 

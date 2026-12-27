@@ -6,12 +6,12 @@
  * shared `/api/agentops/log-collection` prefix and validates the referenced SSH
  * instance against the capability center before a task is stored.
  *
- * @module @agentops/dsh-log-collection/http
+ * @module @agentops-dsh/dsh-log-collection/http
  */
 
 import { randomUUID } from 'node:crypto'
 
-import type { CapabilityStore } from '@agentops/dsh-capability'
+import type { CapabilityStore } from '@agentops-dsh/dsh-capability'
 
 import type { PullLogsService } from './pull.ts'
 import { LogCollectionStore } from './store.ts'

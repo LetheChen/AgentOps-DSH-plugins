@@ -3,7 +3,7 @@ description: "The AgentOps credential vault: SQLite connection metadata with AES
 kind: "package-reference"
 ---
 
-# @agentops/dsh-vault
+# @agentops-dsh/dsh-vault
 
 English | [中文](README.zh.md)
 

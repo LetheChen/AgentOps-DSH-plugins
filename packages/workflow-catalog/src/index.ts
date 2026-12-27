@@ -5,7 +5,7 @@
  * disk; this service is the only writer, and every write is compare-and-swap
  * on the file digest.
  *
- * @module @agentops/dsh-workflow-catalog
+ * @module @agentops-dsh/dsh-workflow-catalog
  */
 
 import { Context, Service } from '@deepseek-ai/cordis'
@@ -25,8 +25,8 @@ import type {
   CompiledValidationResult,
   WorkflowSource,
 } from './catalog.js'
-import type { ValidationResult, WorkflowDefinition } from '@agentops/dsh-contracts'
-import type { CompileOptions, CompileResult } from '@agentops/dsh-workflow-compiler'
+import type { ValidationResult, WorkflowDefinition } from '@agentops-dsh/dsh-contracts'
+import type { CompileOptions, CompileResult } from '@agentops-dsh/dsh-workflow-compiler'
 
 declare module '@deepseek-ai/cordis' {
   interface Context {

@@ -6,7 +6,7 @@
  * both without touching the runtime, by giving each attempt its own abort
  * signal and bounding it in time.
  *
- * @module @agentops/dsh-workflow-compiler/run
+ * @module @agentops-dsh/dsh-workflow-compiler/run
  */
 
 /** Bounded retry and timeout for one node. */

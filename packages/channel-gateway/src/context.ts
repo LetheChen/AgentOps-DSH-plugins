@@ -5,13 +5,13 @@
  * The injected snapshot lands as a durable `user/message`, so every model
  * request that references it is reconstructable from the Session log.
  *
- * @module @agentops/dsh-channel-gateway/context
+ * @module @agentops-dsh/dsh-channel-gateway/context
  */
 
 import type { Context } from '@deepseek-ai/cordis'
 import type { PreStepDecision } from '@deepseek-ai/dsh-agent'
 import { createUserMessage, type ContextSnapshotSection, type UserMessage } from '@deepseek-ai/dsh-llm'
-import type { CapabilityStore, ChannelInbound, ChannelPlatform, ChannelSession } from '@agentops/dsh-capability'
+import type { CapabilityStore, ChannelInbound, ChannelPlatform, ChannelSession } from '@agentops-dsh/dsh-capability'
 import './source.ts'
 
 /** Where the current turn's input originated. */

@@ -3,7 +3,7 @@ description: "AgentOps execution evaluation: standard-owned rubrics, conditional
 kind: "package-reference"
 ---
 
-# @agentops/dsh-evaluation
+# @agentops-dsh/dsh-evaluation
 
 English | [中文](README.zh.md)
 

@@ -6,7 +6,7 @@
  * `{ ok: false, code, message }` so the model can distinguish "refused" from
  * "written"; nothing here writes SQL or mutates status directly.
  *
- * @module @agentops/dsh-task/tools-v1
+ * @module @agentops-dsh/dsh-task/tools-v1
  */
 
 import { defineTool } from '@deepseek-ai/dsh-tools'

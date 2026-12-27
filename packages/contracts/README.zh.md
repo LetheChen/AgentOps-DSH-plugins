@@ -3,7 +3,7 @@ description: "面向 AgentOps 消费者的 Agent 与工作流定义解析、校�
 kind: "package-library"
 ---
 
-# @agentops/dsh-contracts
+# @agentops-dsh/dsh-contracts
 
 [English](README.md) | 中文
 
@@ -32,7 +32,7 @@ kind: "package-library"
 ### 入口
 
 ```ts
-import { parseWorkflowDefinition, scheduleDependencies } from '@agentops/dsh-contracts'
+import { parseWorkflowDefinition, scheduleDependencies } from '@agentops-dsh/dsh-contracts'
 
 declare const rawWorkflow: string
 

@@ -5,7 +5,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { agentEvents, type Agent, type PreStepDecision } from '@deepseek-ai/dsh-agent'
 import { createUserMessage, type UserMessage } from '@deepseek-ai/dsh-llm'
 import type { MasterKey } from '../../vault/src/crypto.ts'
-import { CapabilityStore } from '@agentops/dsh-capability'
+import { CapabilityStore } from '@agentops-dsh/dsh-capability'
 
 import { channelContextMessage, installChannelContext } from '../src/context.ts'
 import { channelUserMessage } from '../src/session.ts'

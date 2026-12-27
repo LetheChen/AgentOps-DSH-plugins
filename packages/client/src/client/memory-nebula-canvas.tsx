@@ -5,7 +5,7 @@
  * camera with auto rotation, wheel zoom, vertical drag inversion and ray-picked
  * stars.
  *
- * @module @agentops/dsh-client/memory-nebula-canvas
+ * @module @agentops-dsh/dsh-client/memory-nebula-canvas
  */
 
 import { useEffect, useMemo, useRef, type ReactElement } from 'react'

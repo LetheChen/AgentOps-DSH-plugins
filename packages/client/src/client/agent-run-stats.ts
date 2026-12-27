@@ -5,7 +5,7 @@
  * carry an Agent identity. Each workflow therefore counts once even when several
  * of its nodes reference the same Agent.
  *
- * @module @agentops/dsh-client/agent-run-stats
+ * @module @agentops-dsh/dsh-client/agent-run-stats
  */
 
 import {

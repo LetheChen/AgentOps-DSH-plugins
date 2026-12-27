@@ -9,7 +9,7 @@
  * `readUserVersion` first and reject unknown or future versions instead of
  * accepting a partially matching file.
  *
- * @module @agentops/dsh-task/schema
+ * @module @agentops-dsh/dsh-task/schema
  */
 
 import type { DatabaseSync } from 'node:sqlite'

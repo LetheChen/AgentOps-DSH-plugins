@@ -5,13 +5,13 @@
  * persists the inbound delivery, binds one external conversation to one DSH
  * Session, and starts the Agent turn without blocking platform acknowledgement.
  *
- * @module @agentops/dsh-channel-gateway/ingress
+ * @module @agentops-dsh/dsh-channel-gateway/ingress
  */
 
 import { randomUUID } from 'node:crypto'
 import type { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { BotBinding, CapabilityStore, ChannelInbound, ChannelInboundInput, ChannelPlatform, ChannelSession } from '@agentops/dsh-capability'
+import type { BotBinding, CapabilityStore, ChannelInbound, ChannelInboundInput, ChannelPlatform, ChannelSession } from '@agentops-dsh/dsh-capability'
 
 import { channelUserMessage, type ChannelSessionEnsureInput } from './session.ts'
 

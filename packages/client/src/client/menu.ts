@@ -7,7 +7,7 @@
  * renders, so a missing label or icon is a compile error rather than a
  * mislabelled row.
  *
- * @module @agentops/dsh-client/client
+ * @module @agentops-dsh/dsh-client/client
  */
 
 import type { AgentKey } from './agent-locales/index.js'

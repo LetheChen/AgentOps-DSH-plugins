@@ -3,7 +3,7 @@ description: "The AgentOps read-only query service: an allowlisted SQL surface o
 kind: "package-reference"
 ---
 
-# @agentops/dsh-db
+# @agentops-dsh/dsh-db
 
 English | [中文](README.zh.md)
 

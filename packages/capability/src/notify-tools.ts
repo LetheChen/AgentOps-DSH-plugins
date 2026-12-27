@@ -6,7 +6,7 @@
  * This is the DSH replacement for the old `wecom_notify` / `feishu_bot_notify`
  * handlers, which read a process environment variable.
  *
- * @module @agentops/dsh-capability/notify-tools
+ * @module @agentops-dsh/dsh-capability/notify-tools
  */
 
 import type { Context } from '@deepseek-ai/cordis'
@@ -140,7 +140,7 @@ function createTool(
 export function apply(ctx: Context, config: NotifyToolsConfig): void {
   const agentPreset = config.agentPreset.trim()
   if (agentPreset === '') {
-    throw new Error('@agentops/dsh-capability/tools requires config.agentPreset; add it to the preset plugin row')
+    throw new Error('@agentops-dsh/dsh-capability/tools requires config.agentPreset; add it to the preset plugin row')
   }
   const allow = config.only === undefined ? undefined : new Set(config.only)
   for (const capabilityId of ['feishu-bot', 'wecom'] as const) {

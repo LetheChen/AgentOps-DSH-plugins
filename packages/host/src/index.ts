@@ -5,7 +5,7 @@
  * reachable from the root export. Snapshot helpers are re-exported for other
  * AgentOps packages and for contract tests.
  *
- * @module @agentops/dsh-host
+ * @module @agentops-dsh/dsh-host
  */
 
 export { name, inject, apply, createSystemTool, summarize } from './dsh.ts'

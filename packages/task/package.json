@@ -1,5 +1,5 @@
 {
-  "name": "@agentops/dsh-task",
+  "name": "@agentops-dsh/dsh-task",
   "description": "AgentOps task domain: 14-state lifecycle, 52 audited transitions, optimistic locking and stage/event history.",
   "version": "0.1.0",
   "private": false,

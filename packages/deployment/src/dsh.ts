@@ -1,6 +1,6 @@
 /**
  * Root deployment plugin.
- * @module @agentops/dsh-deployment/dsh
+ * @module @agentops-dsh/dsh-deployment/dsh
  */
 
 import { mkdirSync } from 'node:fs'
@@ -9,7 +9,7 @@ import { DatabaseSync } from 'node:sqlite'
 
 import { Service, type Context } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/dsh-client-connection'
-import { CapabilityStore } from '@agentops/dsh-capability'
+import { CapabilityStore } from '@agentops-dsh/dsh-capability'
 import { dshHomePath } from '@deepseek-ai/dsh-home-paths'
 
 import { ArtifactBuildService } from './build.ts'

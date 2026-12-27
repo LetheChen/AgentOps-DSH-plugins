@@ -1,7 +1,7 @@
 /**
  * Skill center: live skill catalog, installation, enablement and removal.
  *
- * @module @agentops/dsh-client/client
+ * @module @agentops-dsh/dsh-client/client
  */
 
 import { useCallback, useEffect, useMemo, useState, type ReactElement } from 'react'

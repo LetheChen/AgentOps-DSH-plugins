@@ -31,12 +31,12 @@ Use the DSH Web profile with the prebuilt GitHub Release tarball:
 dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.1.0/agentops-dsh-bundle-0.1.0.tgz
 ```
 
-After the registry release is published, install from npm with `dsh plugin --profile web add @agentops/dsh-bundle`.
+After the registry release is published, install from npm with `dsh plugin --profile web add @agentops-dsh/dsh-bundle`.
 
 The optional browser layer is separate:
 
 ```sh
-dsh plugin --profile web add @agentops/dsh-browser
+dsh plugin --profile web add @agentops-dsh/dsh-browser
 ```
 
 The bundle targets DeepSeek Harness `0.3.0-rc.5` and declares `engines.dsh` as `>=0.3.0-rc.5 <0.4.0`. Node.js `^24.22.3 || >=26.13.1` and pnpm are required for installation.
@@ -44,7 +44,7 @@ The bundle targets DeepSeek Harness `0.3.0-rc.5` and declares `engines.dsh` as `
 ## Configuration and safety
 
 - Disable or override individual rows in the profile's `cordis.patch.yml`.
-- The knowledge database path follows the `@agentops/dsh-knowledge` row's `dbPath`, then `AGENTOPS_KNOWLEDGE_DB`, then `$DSH_HOME/agentops/knowledge.db`. If overriding `dbPath`, set the same `knowledgeDbPath` on `agentops-bootstrap`.
+- The knowledge database path follows the `@agentops-dsh/dsh-knowledge` row's `dbPath`, then `AGENTOPS_KNOWLEDGE_DB`, then `$DSH_HOME/agentops/knowledge.db`. If overriding `dbPath`, set the same `knowledgeDbPath` on `agentops-bootstrap`.
 - Channel gateway routes live under `/agentops/channels` and rely on platform signature verification. Expose them only through HTTPS and a trusted reverse proxy.
 - The plugin can run commands and SSH operations, access databases and files, and call configured external services. It is experimental and not security-audited. Review tools, approvals, workflows, and deployment instances before granting access.
 

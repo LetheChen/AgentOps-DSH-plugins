@@ -1,7 +1,7 @@
 /**
  * Workflow run input resolution and Session launch routes.
  *
- * @module @agentops/dsh-dag/workflow-run
+ * @module @agentops-dsh/dsh-dag/workflow-run
  */
 
 import { randomUUID } from 'node:crypto'

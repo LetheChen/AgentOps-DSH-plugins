@@ -4,7 +4,7 @@
  * Levels come only from `after` dependency edges. Data-flow edges are rendered
  * separately and must never delay a node.
  *
- * @module @agentops/dsh-client/collaboration-layout
+ * @module @agentops-dsh/dsh-client/collaboration-layout
  */
 
 /** Minimal node identity accepted by the scheduling layout. */

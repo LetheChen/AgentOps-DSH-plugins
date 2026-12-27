@@ -8,7 +8,7 @@
  * retrieval heat. Layout is deterministic so visual position never changes
  * between refreshes for the same data.
  *
- * @module @agentops/dsh-client/memory-nebula-model
+ * @module @agentops-dsh/dsh-client/memory-nebula-model
  */
 
 import type { TaskCenterTask } from './task-center-model.ts'

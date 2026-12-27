@@ -4,7 +4,7 @@
  * The panel talks to the same exact bridge the capability center uses, with its
  * own endpoint prefix so the two surfaces stay independent.
  *
- * @module @agentops/dsh-ui-capability/client
+ * @module @agentops-dsh/dsh-ui-capability/client
  */
 
 /** One log collection result envelope. */

@@ -1,13 +1,13 @@
 /**
  * Local artifact build and release-manifest producer.
- * @module @agentops/dsh-deployment/build
+ * @module @agentops-dsh/dsh-deployment/build
  */
 
 import { createHash, randomUUID } from 'node:crypto'
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 
-import type { CapabilityStore } from '@agentops/dsh-capability'
+import type { CapabilityStore } from '@agentops-dsh/dsh-capability'
 
 import { parseArtifactBuildConfig, resolveContained } from './config.ts'
 import type { LocalCommandOutput, LocalCommandRunner } from './local-runner.ts'

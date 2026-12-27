@@ -5,7 +5,7 @@
  * Session. It only reports that the `dag_rerun` instruction was queued; node
  * execution and history updates happen inside the Agent turn.
  *
- * @module @agentops/dsh-dag/workflow-rerun
+ * @module @agentops-dsh/dsh-dag/workflow-rerun
  */
 
 import { randomUUID } from 'node:crypto'

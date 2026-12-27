@@ -3,7 +3,7 @@ description: "存储 SSH 日志采集任务、任务 ACL、安全租户目录键
 kind: "package-reference"
 ---
 
-# @agentops/dsh-log-collection
+# @agentops-dsh/dsh-log-collection
 
 [English](README.md) | 中文
 

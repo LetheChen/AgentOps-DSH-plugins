@@ -11,7 +11,7 @@
  * are derived from the shipped schema and route definitions. Counts in `counts`
  * are derived, never typed by hand.
  *
- * @module @agentops/dsh-task/contracts
+ * @module @agentops-dsh/dsh-task/contracts
  */
 
 import { P0_TERMINAL, P0_STATUSES, P0_TRANSITIONS } from './lifecycle/p0.ts'

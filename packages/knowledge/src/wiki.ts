@@ -5,7 +5,7 @@
  * detect duplicate or sensitive content, and surface related pages before a
  * draft can become a searchable wiki page.
  *
- * @module @agentops/dsh-knowledge/wiki
+ * @module @agentops-dsh/dsh-knowledge/wiki
  */
 
 import { createHash } from 'node:crypto'

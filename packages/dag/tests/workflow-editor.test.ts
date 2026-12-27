@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-import { digestOf, WorkflowCatalog } from '@agentops/dsh-workflow-catalog'
+import { digestOf, WorkflowCatalog } from '@agentops-dsh/dsh-workflow-catalog'
 
 import { registerWorkflowEditorRoutes } from '../src/workflow-editor.ts'
 

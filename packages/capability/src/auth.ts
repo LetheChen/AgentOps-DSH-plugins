@@ -10,7 +10,7 @@
  * A token is a credential. Nothing in this module hands one to a model; the
  * token broker and REST transport keep it inside the process.
  *
- * @module @agentops/dsh-capability/auth
+ * @module @agentops-dsh/dsh-capability/auth
  */
 
 import { CapabilityError } from './errors.ts'

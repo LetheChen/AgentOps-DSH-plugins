@@ -5,7 +5,7 @@
  * grouping and the order, and this module binds each entry to its label and
  * icon.
  *
- * @module @agentops/dsh-client/client
+ * @module @agentops-dsh/dsh-client/client
  */
 
 import type { Context } from '@deepseek-ai/cordis'

@@ -25,7 +25,7 @@ interface SidebarRightTabDefinition {
 export const SURFACE_TAB_KIND = 'agentops-surface'
 
 /** Implementation identity: the key the body registers under. */
-export const SURFACE_TAB_ID = '@agentops/dsh-client-surface-screen'
+export const SURFACE_TAB_ID = '@agentops-dsh/dsh-client-surface-screen'
 
 /**
  * The screen's tab definition. One page per pane, kept mounted while hidden so a

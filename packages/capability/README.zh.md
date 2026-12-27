@@ -3,7 +3,7 @@ description: "定义 AgentOps 能力、连接器实例与 Agent preset 绑定，
 kind: "package-reference"
 ---
 
-# @agentops/dsh-capability
+# @agentops-dsh/dsh-capability
 
 [English](README.md) | 中文
 
@@ -29,13 +29,13 @@ kind: "package-reference"
 
 ### 何时选择
 
-需要 AgentOps 连接器实例、加密凭证、Agent preset 绑定与运行期实例解析时使用。只需要通用连接存储和探测时使用 `@agentops/dsh-vault`。
+需要 AgentOps 连接器实例、加密凭证、Agent preset 绑定与运行期实例解析时使用。只需要通用连接存储和探测时使用 `@agentops-dsh/dsh-vault`。
 
 ### 最小配置
 
 ```yaml
 - id: agentops-capability
-  name: '@agentops/dsh-capability'
+  name: '@agentops-dsh/dsh-capability'
 ```
 
 | 字段 | 默认值 | 含义 |
@@ -98,7 +98,7 @@ preset 作用域工具与 DSH 浏览器 provider 负责自己的模型参数与�
 <a id="known-limitations-and-deferred-work"></a>
 
 - **旧数据迁移尚未完成** — AgentOps Fernet 凭证和既有 `audit.db` 行需要独立迁移切片。
-- **运行覆盖仍属部分完成** — 数据库查询工具、OA 事项工具和飞书云文档目录/正文读取已消费 preset 作用域的能力实例；DSH browser-use 通过 `@agentops/dsh-browser` 在 profile 层提供。天眼查、飞书电子表格与文档写入仍需接线。飞书/企微入站机器人定义与渠道控制面存储已存在；`@agentops/dsh-channel-gateway` 使用它们承接飞书 WebSocket 或带签名 Webhook 入站，并路由到 preset Session。
+- **运行覆盖仍属部分完成** — 数据库查询工具、OA 事项工具和飞书云文档目录/正文读取已消费 preset 作用域的能力实例；DSH browser-use 通过 `@agentops-dsh/dsh-browser` 在 profile 层提供。天眼查、飞书电子表格与文档写入仍需接线。飞书/企微入站机器人定义与渠道控制面存储已存在；`@agentops-dsh/dsh-channel-gateway` 使用它们承接飞书 WebSocket 或带签名 Webhook 入站，并路由到 preset Session。
 - **运行期 token 端点只声明、不自动发现** — 运行期 REST 工具自行声明 token 来源；OA 与飞书文档已具备认证加业务探测。
 - **OA 权限通过实例选择** — 每个 REST 凭证或上游权限场景建立一个 OA 能力实例；preset 绑定决定 Agent 可解析哪一个。
 - **OA 工具只覆盖协同事项** — 当前支持待办与已办；公文、表单读取以及需要单点登录 ticket 的事项盒尚未接入。

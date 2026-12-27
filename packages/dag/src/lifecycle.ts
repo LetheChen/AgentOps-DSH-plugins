@@ -1,4 +1,4 @@
-/** Source-owned terminality and reconciliation for DAG execution attempts. @module @agentops/dsh-dag/lifecycle */
+/** Source-owned terminality and reconciliation for DAG execution attempts. @module @agentops-dsh/dsh-dag/lifecycle */
 
 import type {
   BeginAttemptOptions,

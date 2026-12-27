@@ -5,7 +5,7 @@
  * Markdown links, bracketed titles or document ids. Extraction is
  * deterministic and only resolves targets already in the readable set.
  *
- * @module @agentops/dsh-knowledge/references
+ * @module @agentops-dsh/dsh-knowledge/references
  */
 
 /** A readable document that an extracted reference can resolve to. */

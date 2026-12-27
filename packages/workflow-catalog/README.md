@@ -3,7 +3,7 @@ description: "The workflow definition catalogue: list, read, validate, compile, 
 kind: "package-reference"
 ---
 
-# @agentops/dsh-workflow-catalog
+# @agentops-dsh/dsh-workflow-catalog
 
 English | [中文](README.zh.md)
 
@@ -31,7 +31,7 @@ Inject `ctx.workflowCatalog` from the workflow management routes or the editor:
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import '@agentops/dsh-workflow-catalog'
+import '@agentops-dsh/dsh-workflow-catalog'
 
 declare const ctx: Context
 declare const nextText: string

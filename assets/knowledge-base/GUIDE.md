@@ -65,7 +65,7 @@ tags: [合同, 法务, 审查]
 
 ## 同步
 
-bootstrap 在每次加载时自动执行同步，不需要额外脚本。默认数据库位于 `$DSH_HOME/agentops/knowledge.db`；也可用环境变量 `AGENTOPS_KNOWLEDGE_DB` 指定。若在 profile 中覆盖了 `@agentops/dsh-knowledge` 行的 `dbPath`，请同时为 `agentops-bootstrap` 行设置相同的 `knowledgeDbPath`，或在环境中统一使用 `AGENTOPS_KNOWLEDGE_DB`。
+bootstrap 在每次加载时自动执行同步，不需要额外脚本。默认数据库位于 `$DSH_HOME/agentops/knowledge.db`；也可用环境变量 `AGENTOPS_KNOWLEDGE_DB` 指定。若在 profile 中覆盖了 `@agentops-dsh/dsh-knowledge` 行的 `dbPath`，请同时为 `agentops-bootstrap` 行设置相同的 `knowledgeDbPath`，或在环境中统一使用 `AGENTOPS_KNOWLEDGE_DB`。
 
 数据库正在被运行中的宿主打开时也可以写入，但宿主的内存索引要到重启后才看到新文档。旧版 `weekly` 空间在宿主打开数据库时一次性迁移为 `content_creation`，随后语料同步会把具体周报移动到 `office_docs/周报`；空间权限和 Wiki 页面随迁移保留。平面域中的旧二级分类会在打开数据库时清理。
 

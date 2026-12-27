@@ -1,9 +1,9 @@
-/** SQLite persistence for evaluations, relay jobs, bindings, and revision proposals. @module @agentops/dsh-evaluation/store */
+/** SQLite persistence for evaluations, relay jobs, bindings, and revision proposals. @module @agentops-dsh/dsh-evaluation/store */
 
 import { randomUUID } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
 
-import type { RunAttemptEvidenceSnapshot } from '@agentops/dsh-dag'
+import type { RunAttemptEvidenceSnapshot } from '@agentops-dsh/dsh-dag'
 
 import type {
   AgentInvocationRecord,

@@ -3,7 +3,7 @@ description: "Browse and operate AgentOps capability definitions, connector inst
 kind: "package-reference"
 ---
 
-# @agentops/dsh-ui-capability
+# @agentops-dsh/dsh-ui-capability
 
 English | [中文](README.zh.md)
 
@@ -25,17 +25,17 @@ Use this plugin as the AgentOps capability-center screen in the DSH Web GUI. It 
 <a id="use-this-package"></a>
 ## Use this package
 
-Mount the plugin beside `@agentops/dsh-capability`; it registers the capability-center, log-collection, image-hosting, and control-plane-audit main panels.
+Mount the plugin beside `@agentops-dsh/dsh-capability`; it registers the capability-center, log-collection, image-hosting, and control-plane-audit main panels.
 
 ### When to choose it
 
-Choose it when a profile needs the AgentOps capability-center screen. Use `@agentops/dsh-client` for the broader AgentOps panel set when a single standalone page is not wanted.
+Choose it when a profile needs the AgentOps capability-center screen. Use `@agentops-dsh/dsh-client` for the broader AgentOps panel set when a single standalone page is not wanted.
 
 ### Minimal configuration
 
 ```yaml
 - id: agentops-ui-capability
-  name: '@agentops/dsh-ui-capability'
+  name: '@agentops-dsh/dsh-ui-capability'
 ```
 
 -----

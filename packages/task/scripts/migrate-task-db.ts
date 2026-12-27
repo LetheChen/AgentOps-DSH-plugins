@@ -8,7 +8,7 @@
  * main database plus `-wal`/`-shm`, verifies the staging file, then replaces the
  * file group. Errors exit non-zero after printing the refusal reason.
  *
- * @module @agentops/dsh-task/scripts/migrate-task-db
+ * @module @agentops-dsh/dsh-task/scripts/migrate-task-db
  */
 
 import { applyMigration } from '../src/migrate.ts'

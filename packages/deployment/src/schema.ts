@@ -1,6 +1,6 @@
 /**
  * Deployment journal schema.
- * @module @agentops/dsh-deployment/schema
+ * @module @agentops-dsh/dsh-deployment/schema
  */
 
 import type { DatabaseSync } from 'node:sqlite'

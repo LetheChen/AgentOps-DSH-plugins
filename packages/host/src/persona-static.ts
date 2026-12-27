@@ -8,7 +8,7 @@
  * 关键：本行必须**占用保留的 section 名** `deployment:persona-prefix` 才能"顶替"部署人设；
  * 换成自定义 section 名就只是追加，会出现双份人设。
  *
- * @module @agentops/dsh-host/persona-static
+ * @module @agentops-dsh/dsh-host/persona-static
  */
 
 import type { Context } from '@deepseek-ai/cordis'

@@ -3,7 +3,7 @@
  * its credential is present.
  *
  * Credentials are never stored here. A datasource names either an environment
- * variable holding a DSN or a DSH credential record (`@agentops/db/<key>`), and
+ * variable holding a DSN or a DSH credential record (`@agentops-dsh/db/<key>`), and
  * only the DSH `credentials` service can turn that into a secret.
  */
 

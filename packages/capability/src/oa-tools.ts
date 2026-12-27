@@ -9,7 +9,7 @@
  * Collaboration affairs only. Official documents (`edoc`) are out of scope and
  * are filtered out even when the vendor route returns them.
  *
- * @module @agentops/dsh-capability/oa-tools
+ * @module @agentops-dsh/dsh-capability/oa-tools
  */
 
 import type { Context } from '@deepseek-ai/cordis'
@@ -381,7 +381,7 @@ function createDetailTool(ctx: Context, config: OaToolsConfig): ToolDefinition {
 export function apply(ctx: Context, config: OaToolsConfig): void {
   const agentPreset = config.agentPreset.trim()
   if (agentPreset === '') {
-    throw new Error('@agentops/dsh-capability/oa-tools requires config.agentPreset; add it to the preset plugin row')
+    throw new Error('@agentops-dsh/dsh-capability/oa-tools requires config.agentPreset; add it to the preset plugin row')
   }
   const allow = config.only === undefined ? undefined : new Set(config.only)
   const tools = [createQueryTool(ctx, { ...config, agentPreset }), createDetailTool(ctx, { ...config, agentPreset })]

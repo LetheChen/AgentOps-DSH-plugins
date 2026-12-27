@@ -9,7 +9,7 @@
  * from source, which is how drift in tables, indexes, triggers, routes or
  * lifecycle edges is caught before a migration runs.
  *
- * @module @agentops/dsh-task/scripts/gen-contracts
+ * @module @agentops-dsh/dsh-task/scripts/gen-contracts
  */
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'

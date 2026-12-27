@@ -5,7 +5,7 @@
  * One provider failure is reported beside the successful provider groups so a
  * single unavailable endpoint cannot hide every usable model.
  *
- * @module @agentops/dsh-host/models
+ * @module @agentops-dsh/dsh-host/models
  */
 
 import type { Context } from '@deepseek-ai/cordis'

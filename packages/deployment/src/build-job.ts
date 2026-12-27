@@ -7,7 +7,7 @@
  * - `queue`: this process cannot reach Docker (container mode), so a job file
  *   is handed to the one-shot host runner and its JSONL log is tailed.
  *
- * @module @agentops/dsh-deployment/build-job
+ * @module @agentops-dsh/dsh-deployment/build-job
  */
 
 import { randomUUID } from 'node:crypto'

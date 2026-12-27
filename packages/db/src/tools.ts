@@ -6,7 +6,7 @@
  * decides which database instance the executing Agent may query, and the guard
  * and the query body both read that single resolved record.
  *
- * @module @agentops/dsh-db/tools
+ * @module @agentops-dsh/dsh-db/tools
  */
 
 import { defineTool } from '@deepseek-ai/dsh-tools'

@@ -4,7 +4,7 @@
  * The tool half lives in `./tools.ts` and is mounted from a preset, because the
  * `tools` registry is Agent-scoped.
  *
- * @module @agentops/dsh-db/dsh
+ * @module @agentops-dsh/dsh-db/dsh
  */
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -61,7 +61,7 @@ datasources:
     label: 业务数据库（示例）
     driver: sqlite            # mysql 需另装 mysql2；sqlite 内置
     dsn_env: AGENTOPS_DB_AUDIT_DSN
-    credential_id: '@agentops/db/audit_reader'
+    credential_id: '@agentops-dsh/db/audit_reader'
     schemas: [business_db]
     tables:
       business_db: [records]
@@ -117,7 +117,7 @@ export function apply(ctx: Context, config: DbPluginConfig = {}): void {
     if (env !== undefined && env.trim().length > 0) return true
     // A connection saved in the credential vault counts as configured.
     try {
-      const { ConnectionStore } = await import('@agentops/dsh-vault/store')
+      const { ConnectionStore } = await import('@agentops-dsh/dsh-vault/store')
       const vaultPath = process.env.AGENTOPS_CRED_DB?.trim()
         ?? dshHomePath('agentops', 'credentials.db')
       const store = new ConnectionStore(vaultPath)

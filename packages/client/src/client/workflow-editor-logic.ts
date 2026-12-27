@@ -4,7 +4,7 @@
  * Keeping these rules outside React makes the keyboard, source-location, and
  * request-ordering behaviour testable without a browser.
  *
- * @module @agentops/dsh-client/workflow-editor-logic
+ * @module @agentops-dsh/dsh-client/workflow-editor-logic
  */
 
 /** One half-open selection in the source text. */

@@ -3,7 +3,7 @@ description: "AgentOps 任务域：十四态生命周期、受控转换、事件
 kind: "package-reference"
 ---
 
-# @agentops/dsh-task
+# @agentops-dsh/dsh-task
 
 [English](README.md) | 中文
 
@@ -77,7 +77,7 @@ kind: "package-reference"
 
 - **只剩一个存储** — 三表旧存储与五个旧端点已删除；`TaskService` 是唯一写入口，旧库必须用 `pnpm migrate:task` 迁移。
 - **路由挂在 RPC 上而不是 Fetch** — `connection.fetch` 只接受精确路径与 `GET`/`HEAD`/`POST`，因此 `mount-rpc.ts` 走共享 `/api` 通道并只允许 owner。插件尚未接入：面板切到 RPC 传输前仍是 5 条旧端点。
-- **`task_inbox` preset 已生成但还没有 profile 挂载** — 它引用 `@agentops/dsh-task/tools-v1`；其他 preset 仍用旧的 `@agentops/dsh-task/tools`，需要部署侧接线后 v1 工具才可用。
+- **`task_inbox` preset 已生成但还没有 profile 挂载** — 它引用 `@agentops-dsh/dsh-task/tools-v1`；其他 preset 仍用旧的 `@agentops-dsh/dsh-task/tools`，需要部署侧接线后 v1 工具才可用。
 - **旧库迁移保留指针而非载荷** — 旧运行的 `terminal_session_id` 留在 `task_runs`；报告级终端指针在目标表没有对应列，会通过 `MigrationResult.manifest.droppedTerminalReportPointers` 返回而不是静默丢弃。该 manifest 目前还没有写入磁盘。
 - **任务域执行历史独立** — v4 的不可变运行 attempt 与事务性 outbox 只服务任务中心自身的生命周期、审计和异步编排，不作为 Agent 业务评估来源，也不由 `evaluation` relay 消费。
 

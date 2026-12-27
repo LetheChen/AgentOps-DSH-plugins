@@ -5,7 +5,7 @@
  * panel consumes it. HTTP error codes are retained for localized rendering;
  * server messages are never copied into the UI.
  *
- * @module @agentops/dsh-client/collaboration-api
+ * @module @agentops-dsh/dsh-client/collaboration-api
  */
 
 /** Persisted run status accepted by the activity endpoint. */

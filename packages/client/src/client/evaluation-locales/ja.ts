@@ -14,7 +14,7 @@ export const ja: Record<EvaluationKey, string> = {
   'page.loadFailed': '評価センターを読み込めませんでした',
   'page.evaluateFailed': '操作が未完了です: {message}',
   'page.evaluateDone': '評価が完了しました',
-  'page.routeMissing': '評価サービスが読み込まれていません。現在の profile に @agentops/dsh-evaluation が含まれているか確認してください',
+  'page.routeMissing': '評価サービスが読み込まれていません。現在の profile に @agentops-dsh/dsh-evaluation が含まれているか確認してください',
   'page.routeMissingHint': 'ページとメニューは登録されていますが、現在の実行インスタンスに評価 API がマウントされていません。評価プラグインを含む AgentOps profile で再起動してからお試しください。',
   'page.responseInvalid': '評価サービスが認識できない応答を返しました',
   'page.overview': '概要',

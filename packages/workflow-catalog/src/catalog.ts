@@ -7,17 +7,17 @@
  * definition — that is the CAS the migration plan deferred until a real
  * consumer existed.
  *
- * @module @agentops/dsh-workflow-catalog/catalog
+ * @module @agentops-dsh/dsh-workflow-catalog/catalog
  */
 
 import { createHash } from 'node:crypto'
 import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
-import { loadWorkflowDefinition } from '@agentops/dsh-contracts'
-import type { ValidationIssue, ValidationResult, WorkflowDefinition } from '@agentops/dsh-contracts'
-import { compileWorkflow } from '@agentops/dsh-workflow-compiler'
-import type { CompileOptions, CompileResult } from '@agentops/dsh-workflow-compiler'
+import { loadWorkflowDefinition } from '@agentops-dsh/dsh-contracts'
+import type { ValidationIssue, ValidationResult, WorkflowDefinition } from '@agentops-dsh/dsh-contracts'
+import { compileWorkflow } from '@agentops-dsh/dsh-workflow-compiler'
+import type { CompileOptions, CompileResult } from '@agentops-dsh/dsh-workflow-compiler'
 
 /** One listed workflow, cheap enough to render in a list. */
 export interface CatalogEntry {

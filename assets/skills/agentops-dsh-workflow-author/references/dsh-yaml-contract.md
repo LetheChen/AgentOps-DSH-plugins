@@ -1,6 +1,6 @@
 # DSH 工作流 YAML 契约
 
-本文以当前 `@agentops/dsh-dag` 的 loader、validator 和 executor 为准。不要沿用旧 AgentOps 的 `command`、`gateway`、`handoff` 或 `output_files` 假设。
+本文以当前 `@agentops-dsh/dsh-dag` 的 loader、validator 和 executor 为准。不要沿用旧 AgentOps 的 `command`、`gateway`、`handoff` 或 `output_files` 假设。
 
 ## 顶层字段
 

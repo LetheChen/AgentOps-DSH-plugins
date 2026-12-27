@@ -1,6 +1,6 @@
 /**
  * Local build command runner over the shared subprocess seam.
- * @module @agentops/dsh-deployment/local-runner
+ * @module @agentops-dsh/dsh-deployment/local-runner
  */
 
 import type { SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'

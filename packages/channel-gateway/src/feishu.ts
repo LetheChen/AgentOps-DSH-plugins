@@ -1,7 +1,7 @@
 /**
  * Feishu callback authentication, event decoding, and outbound text delivery.
  *
- * @module @agentops/dsh-channel-gateway/feishu
+ * @module @agentops-dsh/dsh-channel-gateway/feishu
  */
 
 import { createCipheriv, createDecipheriv, createHash, timingSafeEqual } from 'node:crypto'
@@ -13,7 +13,7 @@ import {
   normalizeFeishuMessage,
   readFeishuChallenge,
   type FeishuChallenge,
-} from '@agentops/dsh-capability/feishu-channel'
+} from '@agentops-dsh/dsh-capability/feishu-channel'
 
 import type { FeishuAppCredentials } from './credentials.ts'
 import type { ChannelIngressMessage } from './ingress.ts'

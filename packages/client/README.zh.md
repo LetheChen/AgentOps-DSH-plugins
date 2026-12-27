@@ -3,7 +3,7 @@ description: "AgentOps Web GUI 面板：Agent、工作流、协作、运行历�
 kind: "package-reference"
 ---
 
-# @agentops/dsh-client
+# @agentops-dsh/dsh-client
 
 [English](README.md) | 中文
 

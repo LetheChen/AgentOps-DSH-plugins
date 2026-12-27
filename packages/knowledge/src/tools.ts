@@ -4,7 +4,7 @@
  * Opens the same SQLite file as the root plugin; the registry is Agent-scoped,
  * so registration must happen here rather than at the root.
  *
- * @module @agentops/dsh-knowledge/tools
+ * @module @agentops-dsh/dsh-knowledge/tools
  */
 
 import { mkdirSync } from 'node:fs'

@@ -1,5 +1,5 @@
 {
-  "name": "@agentops/dsh-vault",
+  "name": "@agentops-dsh/dsh-vault",
   "description": "AgentOps credential vault: connection metadata in SQLite, secrets sealed with AES-256-GCM.",
   "version": "0.1.0",
   "private": false,

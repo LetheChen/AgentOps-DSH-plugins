@@ -3,7 +3,7 @@ description: "Store SSH-backed log collection tasks, task ACL rows, safe tenant 
 kind: "package-reference"
 ---
 
-# @agentops/dsh-log-collection
+# @agentops-dsh/dsh-log-collection
 
 English | [中文](README.zh.md)
 

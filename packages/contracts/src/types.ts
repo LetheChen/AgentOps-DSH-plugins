@@ -5,7 +5,7 @@
  * model that every reader and writer must agree on. Fields are `readonly`
  * because a parsed definition is treated as an immutable snapshot.
  *
- * @module @agentops/dsh-contracts/types
+ * @module @agentops-dsh/dsh-contracts/types
  */
 
 /** Permission tier. Higher tiers may call tools whose own tier is lower or equal. */

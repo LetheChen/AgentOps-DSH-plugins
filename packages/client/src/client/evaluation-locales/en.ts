@@ -14,7 +14,7 @@ export const en: Record<EvaluationKey, string> = {
   'page.loadFailed': 'Could not load the evaluation center',
   'page.evaluateFailed': 'Operation failed: {message}',
   'page.evaluateDone': 'Evaluation completed',
-  'page.routeMissing': 'The evaluation service is not loaded. Confirm that the active profile includes @agentops/dsh-evaluation',
+  'page.routeMissing': 'The evaluation service is not loaded. Confirm that the active profile includes @agentops-dsh/dsh-evaluation',
   'page.routeMissingHint': 'The page and menu are registered, but this running instance has no evaluation API. Restart with an AgentOps profile that includes the evaluation plugin.',
   'page.responseInvalid': 'The evaluation service returned an unrecognized response',
   'page.overview': 'Overview',

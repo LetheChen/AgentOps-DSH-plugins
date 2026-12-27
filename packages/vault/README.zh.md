@@ -3,7 +3,7 @@ description: "AgentOps 凭据库：SQLite 保存连接元信息，密文用 AES-
 kind: "package-reference"
 ---
 
-# @agentops/dsh-vault
+# @agentops-dsh/dsh-vault
 
 [English](README.md) | 中文
 

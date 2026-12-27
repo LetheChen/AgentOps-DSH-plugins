@@ -1,5 +1,5 @@
 {
-  "name": "@agentops/dsh-dag",
+  "name": "@agentops-dsh/dsh-dag",
   "description": "AgentOps DAG engine: validated topology, real gateway conditions, branch-safe aggregation and bounded loops.",
   "version": "0.1.0",
   "private": false,
@@ -46,8 +46,8 @@
     "@deepseek-ai/dsh-util-values": "0.3.0-rc.5"
   },
   "devDependencies": {
-    "@agentops/dsh-contracts": "workspace:*",
-    "@agentops/dsh-workflow-catalog": "workspace:*",
+    "@agentops-dsh/dsh-contracts": "workspace:*",
+    "@agentops-dsh/dsh-workflow-catalog": "workspace:*",
     "@deepseek-ai/cordis": "4.2.1",
     "@deepseek-ai/dsh-agent": "0.3.0-rc.5",
     "@deepseek-ai/dsh-api-session-controller": "0.3.0-rc.5",
@@ -65,8 +65,8 @@
     "typescript": "^5.9.2"
   },
   "dependencies": {
-    "@agentops/dsh-contracts": "workspace:*",
-    "@agentops/dsh-workflow-catalog": "workspace:*",
+    "@agentops-dsh/dsh-contracts": "workspace:*",
+    "@agentops-dsh/dsh-workflow-catalog": "workspace:*",
     "yaml": "^2.9.0"
   },
   "publishConfig": {

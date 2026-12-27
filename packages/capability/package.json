@@ -1,5 +1,5 @@
 {
-  "name": "@agentops/dsh-capability",
+  "name": "@agentops-dsh/dsh-capability",
   "description": "AgentOps capability center: definitions, connector instances, sealed credentials, Agent bindings, policy and transactional audit.",
   "version": "0.1.0",
   "private": false,
@@ -49,14 +49,14 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@agentops/dsh-vault": "workspace:*",
+    "@agentops-dsh/dsh-vault": "workspace:*",
     "@deepseek-ai/cordis": "~4.2.1",
     "@deepseek-ai/dsh-client-connection": "0.3.0-rc.5",
     "@deepseek-ai/dsh-home-paths": "0.3.0-rc.5",
     "@deepseek-ai/dsh-tools": "0.3.0-rc.5"
   },
   "devDependencies": {
-    "@agentops/dsh-vault": "workspace:*",
+    "@agentops-dsh/dsh-vault": "workspace:*",
     "@deepseek-ai/cordis": "4.2.1",
     "@deepseek-ai/dsh-client-connection": "0.3.0-rc.5",
     "@deepseek-ai/dsh-home-paths": "0.3.0-rc.5",

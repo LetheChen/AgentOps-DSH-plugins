@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { loadWorkflowDefinition } from '@agentops/dsh-contracts'
+import { loadWorkflowDefinition } from '@agentops-dsh/dsh-contracts'
 
 import {
   WorkflowEditError,

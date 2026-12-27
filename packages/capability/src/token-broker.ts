@@ -10,7 +10,7 @@
  *
  * Tokens never leave this module's callers. No tool returns one to a model.
  *
- * @module @agentops/dsh-capability/token-broker
+ * @module @agentops-dsh/dsh-capability/token-broker
  */
 
 import { createHash } from 'node:crypto'

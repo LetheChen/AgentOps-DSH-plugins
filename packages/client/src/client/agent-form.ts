@@ -5,10 +5,10 @@
  * input is not silently normalized or lost. Conversion to the API record runs
  * only after validation succeeds.
  *
- * @module @agentops/dsh-client/agent-form
+ * @module @agentops-dsh/dsh-client/agent-form
  */
 
-import { isRelativeArtifactPath, isSafeAgentId } from '@agentops/dsh-contracts'
+import { isRelativeArtifactPath, isSafeAgentId } from '@agentops-dsh/dsh-contracts'
 
 import type {
   AgentExecution,

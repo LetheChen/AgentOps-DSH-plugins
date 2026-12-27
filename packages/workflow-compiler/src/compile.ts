@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 
-import { WorkflowCycleError, topoLayers } from '@agentops/dsh-contracts'
-import type { ValidationIssue, WorkflowDefinition, WorkflowNode } from '@agentops/dsh-contracts'
+import { WorkflowCycleError, topoLayers } from '@agentops-dsh/dsh-contracts'
+import type { ValidationIssue, WorkflowDefinition, WorkflowNode } from '@agentops-dsh/dsh-contracts'
 
 /** One compiled workflow: the script source, its layers, and a stable digest. */
 export interface CompiledWorkflow {

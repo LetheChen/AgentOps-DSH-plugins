@@ -3,7 +3,7 @@ description: "Shared Agent and workflow definition parsing, validation, serializ
 kind: "package-library"
 ---
 
-# @agentops/dsh-contracts
+# @agentops-dsh/dsh-contracts
 
 English | [中文](README.zh.md)
 
@@ -32,7 +32,7 @@ Use it in the Agent management API, workflow editor, YAML loaders, and DAG compi
 ### Entry point
 
 ```ts
-import { parseWorkflowDefinition, scheduleDependencies } from '@agentops/dsh-contracts'
+import { parseWorkflowDefinition, scheduleDependencies } from '@agentops-dsh/dsh-contracts'
 
 declare const rawWorkflow: string
 

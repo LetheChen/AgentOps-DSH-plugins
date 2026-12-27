@@ -1,7 +1,7 @@
 /**
  * Host half of the AgentOps client package.
  *
- * @module @agentops/dsh-client
+ * @module @agentops-dsh/dsh-client
  */
 
 import type { Context } from '@deepseek-ai/cordis'

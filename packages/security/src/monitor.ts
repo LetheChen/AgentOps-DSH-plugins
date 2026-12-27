@@ -4,7 +4,7 @@
  * The monitor reports only fields the collector actually observes. Cost and
  * Agent runtime outcomes are not inferred from token usage or task state.
  *
- * @module @agentops/dsh-security/monitor
+ * @module @agentops-dsh/dsh-security/monitor
  */
 
 import type { UsageRecord } from './types.ts'

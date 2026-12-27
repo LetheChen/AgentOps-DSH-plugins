@@ -1,7 +1,7 @@
 /**
  * Public surface of the AgentOps migration contracts package.
  *
- * @module @agentops/dsh-contracts
+ * @module @agentops-dsh/dsh-contracts
  */
 
 export type {

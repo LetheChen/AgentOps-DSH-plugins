@@ -7,7 +7,7 @@
  * life. The table below is the authority for that mode; `status.ts` is the
  * authority for V1. Both are asserted by the contract snapshot.
  *
- * @module @agentops/dsh-task/lifecycle/p0
+ * @module @agentops-dsh/dsh-task/lifecycle/p0
  */
 
 /** The five statuses a P0 task may hold. */

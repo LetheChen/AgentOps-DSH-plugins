@@ -3,7 +3,7 @@ description: "Route signed Feishu and WeCom bot callbacks into one preset Agent 
 kind: "package-reference"
 ---
 
-# @agentops/dsh-channel-gateway
+# @agentops-dsh/dsh-channel-gateway
 
 English | [中文](README.zh.md)
 
@@ -27,11 +27,11 @@ Bot routing is separate from capability authorization: a bot instance chooses a 
 <a id="use-this-package"></a>
 ## Use this package
 
-Mount it after `@agentops/dsh-capability` and a Web profile that provides `webServer`. Create a `feishu-im` or `wecom-app` instance with its application credential, then save one bot binding with the target preset, permission preset, absolute workspace path, deployment mode, owner or trusted chat ids. Feishu WebSocket delivery needs only the App ID and App Secret and the matching event subscription; Feishu webhook delivery additionally needs its Verification Token and Encrypt Key.
+Mount it after `@agentops-dsh/dsh-capability` and a Web profile that provides `webServer`. Create a `feishu-im` or `wecom-app` instance with its application credential, then save one bot binding with the target preset, permission preset, absolute workspace path, deployment mode, owner or trusted chat ids. Feishu WebSocket delivery needs only the App ID and App Secret and the matching event subscription; Feishu webhook delivery additionally needs its Verification Token and Encrypt Key.
 
 ```yaml
 - id: agentops-channel-gateway
-  name: '@agentops/dsh-channel-gateway'
+  name: '@agentops-dsh/dsh-channel-gateway'
   config:
     basePath: /agentops/channels
     maxBodyBytes: 1048576

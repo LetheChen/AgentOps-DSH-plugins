@@ -5,7 +5,7 @@
  * lets geometry tests run without a DOM and keeps component tests focused on
  * rendering and interaction.
  *
- * @module @agentops/dsh-client/workflow-dag-layout
+ * @module @agentops-dsh/dsh-client/workflow-dag-layout
  */
 
 import type { WorkflowNodeType } from './workflow-editor-api.js'

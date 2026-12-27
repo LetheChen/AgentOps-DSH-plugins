@@ -6,7 +6,7 @@
  * these rules with the shared REST transport; the transport owns token
  * acquisition and injection.
  *
- * @module @agentops/dsh-capability/oa-affairs
+ * @module @agentops-dsh/dsh-capability/oa-affairs
  */
 
 import type { AuthSubject } from './auth.ts'

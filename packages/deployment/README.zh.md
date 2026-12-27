@@ -3,7 +3,7 @@ description: "AgentOps 发布能力：本地构建清单、SSH 生产更新、�
 kind: "package-reference"
 ---
 
-# @agentops/dsh-deployment
+# @agentops-dsh/dsh-deployment
 
 [English](README.md) | 中文
 

@@ -1,7 +1,7 @@
 ﻿/**
  * Agent catalogue with search, Domain and Harness filters, and the create/edit surface.
  *
- * @module @agentops/dsh-client/agents-panel
+ * @module @agentops-dsh/dsh-client/agents-panel
  */
 
 import {

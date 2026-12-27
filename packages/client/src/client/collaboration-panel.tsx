@@ -5,7 +5,7 @@
  * scheduling dependencies, declared data flow, persisted timelines, and node
  * execution details all come from one validated activity payload.
  *
- * @module @agentops/dsh-client/collaboration-panel
+ * @module @agentops-dsh/dsh-client/collaboration-panel
  */
 
 import {

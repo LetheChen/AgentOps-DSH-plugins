@@ -1,7 +1,7 @@
 /**
  * Schedules page: editable workflow schedules over `schedules.yaml`.
  *
- * @module @agentops/dsh-client/client
+ * @module @agentops-dsh/dsh-client/client
  */
 
 import { useCallback, useEffect, useMemo, useState, type ReactElement } from 'react'

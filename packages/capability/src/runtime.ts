@@ -4,7 +4,7 @@
  * The same repository that answers the page resolves the instance. A handler
  * must never accept an instance id or secret from model arguments.
  *
- * @module @agentops/dsh-capability/runtime
+ * @module @agentops-dsh/dsh-capability/runtime
  */
 
 import { Service, type Context } from '@deepseek-ai/cordis'

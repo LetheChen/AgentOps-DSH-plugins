@@ -7,7 +7,7 @@
  * any previous file, a SHA-256 read back from disk, and one history row per
  * successful write. A failed history insert restores the previous file.
  *
- * @module @agentops/dsh-task/reports
+ * @module @agentops-dsh/dsh-task/reports
  */
 
 import { createHash } from 'node:crypto'

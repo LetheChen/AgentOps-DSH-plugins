@@ -5,7 +5,7 @@
  * capability RPC bridge. It does not modify the shared AgentOps client plugin,
  * so the panel can be enabled per profile.
  *
- * @module @agentops/dsh-ui-capability/client
+ * @module @agentops-dsh/dsh-ui-capability/client
  */
 
 import type { Context as ClientContext } from '@deepseek-ai/cordis'

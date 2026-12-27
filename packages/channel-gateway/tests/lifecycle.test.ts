@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 
 import { Context } from '@deepseek-ai/cordis'
-import type { ChannelSession } from '@agentops/dsh-capability'
+import type { ChannelSession } from '@agentops-dsh/dsh-capability'
 
 import { ChannelSessionService } from '../src/session.ts'
 

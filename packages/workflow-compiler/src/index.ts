@@ -1,6 +1,6 @@
 /**
  * Public surface of the AgentOps workflow compiler.
- * @module @agentops/dsh-workflow-compiler
+ * @module @agentops-dsh/dsh-workflow-compiler
  */
 
 export { compileWorkflow } from './compile.js'

@@ -5,7 +5,7 @@
  * `/api/agentops/capabilities` prefix. The RPC bridge supplies the method,
  * query and body; tests call this router without a live host.
  *
- * @module @agentops/dsh-capability/http
+ * @module @agentops-dsh/dsh-capability/http
  */
 
 import { CapabilityError } from './errors.ts'

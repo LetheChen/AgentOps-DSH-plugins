@@ -12,7 +12,7 @@
  * - `target`     — already `SCHEMA_VERSION`; nothing to do.
  * - `unknown`    — refused; never opened as if it were valid.
  *
- * @module @agentops/dsh-task/migrate
+ * @module @agentops-dsh/dsh-task/migrate
  */
 
 import { createHash } from 'node:crypto'

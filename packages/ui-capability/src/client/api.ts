@@ -1,7 +1,7 @@
 /**
  * Browser API for the capability center over the exact capability RPC bridge.
  *
- * @module @agentops/dsh-ui-capability/client
+ * @module @agentops-dsh/dsh-ui-capability/client
  */
 
 /** One capability result envelope. */

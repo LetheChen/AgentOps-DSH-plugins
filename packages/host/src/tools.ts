@@ -3,7 +3,7 @@
  *
  * The registry is Agent-scoped, so this half cannot live at the root.
  *
- * @module @agentops/dsh-host/tools
+ * @module @agentops-dsh/dsh-host/tools
  */
 
 import type { Context } from '@deepseek-ai/cordis'

@@ -5,7 +5,7 @@
  * visible, while a first failure offers a retry. Credential issuance and access
  * mutations stay in audited Agent tools; this UI never fabricates write controls.
  *
- * @module @agentops/dsh-client/security-panel
+ * @module @agentops-dsh/dsh-client/security-panel
  */
 
 import {

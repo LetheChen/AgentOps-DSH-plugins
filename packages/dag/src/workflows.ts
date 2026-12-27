@@ -2,13 +2,13 @@
  * Workflow catalog route: scan a directory of legacy YAML files and report
  * validation state. Read-only — no run, no write.
  *
- * @module @agentops/dsh-dag/workflows
+ * @module @agentops-dsh/dsh-dag/workflows
  */
 
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
-import { scheduleDependencies } from '@agentops/dsh-contracts'
+import { scheduleDependencies } from '@agentops-dsh/dsh-contracts'
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/dsh-client-connection'
 

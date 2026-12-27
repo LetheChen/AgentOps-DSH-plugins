@@ -1,7 +1,7 @@
 /**
  * LLM Wiki workbench: raw drafts, conflict checks, publication and log.
  *
- * @module @agentops/dsh-client/knowledge-wiki-panel
+ * @module @agentops-dsh/dsh-client/knowledge-wiki-panel
  */
 
 import { useCallback, useEffect, useMemo, useState, type ReactElement } from 'react'

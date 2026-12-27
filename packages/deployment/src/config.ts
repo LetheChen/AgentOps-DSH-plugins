@@ -1,6 +1,6 @@
 /**
  * Strict deployment and artifact-build configuration parsing.
- * @module @agentops/dsh-deployment/config
+ * @module @agentops-dsh/dsh-deployment/config
  */
 
 import { isAbsolute, normalize, resolve } from 'node:path'

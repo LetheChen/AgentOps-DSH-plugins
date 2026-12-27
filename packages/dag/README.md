@@ -3,7 +3,7 @@ description: "The AgentOps workflow engine: legacy YAML validation, layered sche
 kind: "package-reference"
 ---
 
-# @agentops/dsh-dag
+# @agentops-dsh/dsh-dag
 
 English | [中文](README.zh.md)
 

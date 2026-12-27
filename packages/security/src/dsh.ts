@@ -2,7 +2,7 @@
  * Root plugin for the security domain: opens the new database and serves the
  * read-only routes. No model tools yet — access changes must be deliberate.
  *
- * @module @agentops/dsh-security/dsh
+ * @module @agentops-dsh/dsh-security/dsh
  */
 
 import { mkdirSync } from 'node:fs'

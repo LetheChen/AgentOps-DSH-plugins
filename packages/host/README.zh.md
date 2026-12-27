@@ -3,7 +3,7 @@ description: "AgentOps 宿主路由：Agent、调度、归档、表面、会话�
 kind: "package-reference"
 ---
 
-# @agentops/dsh-host
+# @agentops-dsh/dsh-host
 
 [English](README.md) | 中文
 

@@ -5,7 +5,7 @@
  * rows and outbox rows commit together; a failure at any point rolls all four
  * back. Browser reads are projected without credential references or ciphertext.
  *
- * @module @agentops/dsh-capability/store
+ * @module @agentops-dsh/dsh-capability/store
  */
 
 import { randomUUID } from 'node:crypto'
@@ -16,7 +16,7 @@ import { openCapabilitySecret, sealCapabilitySecret, loadCapabilityMasterKey } f
 import { CapabilityError } from './errors.ts'
 import { createCapabilitySchema, migrateCapabilitySchema, assertCapabilitySchema, readSchemaVersion, SCHEMA_VERSION } from './schema.ts'
 import { assertConfigShape, validateCapabilitySecret, validateInstanceConfig } from './validation.ts'
-import type { MasterKey } from '@agentops/dsh-vault/crypto'
+import type { MasterKey } from '@agentops-dsh/dsh-vault/crypto'
 import type {
   BotBinding,
   BotBindingInput,

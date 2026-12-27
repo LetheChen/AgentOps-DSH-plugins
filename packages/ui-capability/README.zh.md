@@ -3,7 +3,7 @@ description: "浏览并操作 AgentOps 能力定义、连接器实例、凭证�
 kind: "package-reference"
 ---
 
-# @agentops/dsh-ui-capability
+# @agentops-dsh/dsh-ui-capability
 
 [English](README.md) | 中文
 
@@ -25,17 +25,17 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用本包
 
-与 `@agentops/dsh-capability` 一起挂载；本插件注册能力中心、日志采集、镜像托管和控制面审计主面板。
+与 `@agentops-dsh/dsh-capability` 一起挂载；本插件注册能力中心、日志采集、镜像托管和控制面审计主面板。
 
 ### 何时选择
 
-profile 需要 AgentOps 能力中心页面时使用。需要整套 AgentOps 面板而不是单页时使用 `@agentops/dsh-client`。
+profile 需要 AgentOps 能力中心页面时使用。需要整套 AgentOps 面板而不是单页时使用 `@agentops-dsh/dsh-client`。
 
 ### 最小配置
 
 ```yaml
 - id: agentops-ui-capability
-  name: '@agentops/dsh-ui-capability'
+  name: '@agentops-dsh/dsh-ui-capability'
 ```
 
 -----

@@ -1,6 +1,6 @@
 /**
  * Canonical filesystem layout for AgentOps artifacts.
- * @module @agentops/dsh-workspace-layout
+ * @module @agentops-dsh/dsh-workspace-layout
  */
 import { Context, Service } from '@deepseek-ai/cordis'
 import { resolveLayout, resolvePolicy, resolveScope } from './layout.ts'

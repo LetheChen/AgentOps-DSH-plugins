@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-import { SqliteRunStore } from '@agentops/dsh-dag'
+import { SqliteRunStore } from '@agentops-dsh/dsh-dag'
 
 import { registerEvaluationRoutes } from '../src/routes.ts'
 import { relayEvaluationOnce } from '../src/relay.ts'

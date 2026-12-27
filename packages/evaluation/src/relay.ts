@@ -1,9 +1,9 @@
-/** Durable source-outbox relay and evaluation worker. @module @agentops/dsh-evaluation/relay */
+/** Durable source-outbox relay and evaluation worker. @module @agentops-dsh/dsh-evaluation/relay */
 
 import { randomUUID } from 'node:crypto'
 
-import { SqliteRunStore } from '@agentops/dsh-dag'
-import type { RunAttemptEvidenceSnapshot, RunAttemptRecord } from '@agentops/dsh-dag'
+import { SqliteRunStore } from '@agentops-dsh/dsh-dag'
+import type { RunAttemptEvidenceSnapshot, RunAttemptRecord } from '@agentops-dsh/dsh-dag'
 import type { SessionEvent } from '@deepseek-ai/dsh-session'
 import type { SessionLogSnapshot } from '@deepseek-ai/dsh-session-query'
 

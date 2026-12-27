@@ -1,4 +1,4 @@
-/** Parse and select conditional evaluation standards from a YAML directory. @module @agentops/dsh-evaluation/standards */
+/** Parse and select conditional evaluation standards from a YAML directory. @module @agentops-dsh/dsh-evaluation/standards */
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'

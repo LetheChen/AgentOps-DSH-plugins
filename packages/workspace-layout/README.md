@@ -3,7 +3,7 @@ description: "Canonical AgentOps workspace directories and containment checks fo
 kind: "package-reference"
 ---
 
-# @agentops/dsh-workspace-layout
+# @agentops-dsh/dsh-workspace-layout
 
 English | [中文](README.zh.md)
 
@@ -34,7 +34,7 @@ Choose it for the canonical AgentOps artifact layout and its containment checks.
 ### Minimal configuration
 
 ```yaml
-- name: '@agentops/dsh-workspace-layout'
+- name: '@agentops-dsh/dsh-workspace-layout'
 ```
 
 The service has no configuration fields. `LayoutRequest` carries the artifact request; `LayoutPolicyRequest` additionally carries the baseline execution policy to narrow. Every deployment-varying choice therefore remains explicit at the call site.
@@ -43,7 +43,7 @@ The service has no configuration fields. `LayoutRequest` carries the artifact re
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import '@agentops/dsh-workspace-layout'
+import '@agentops-dsh/dsh-workspace-layout'
 
 declare const ctx: Context
 declare const sessionCwd: string

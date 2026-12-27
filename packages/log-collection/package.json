@@ -1,5 +1,5 @@
 {
-  "name": "@agentops/dsh-log-collection",
+  "name": "@agentops-dsh/dsh-log-collection",
   "description": "AgentOps log collection domain: SSH-backed task registry, task ACL, safe local storage keys and revisioned lifecycle.",
   "version": "0.1.0",
   "private": false,
@@ -39,7 +39,7 @@
     "@deepseek-ai/dsh-tools": "0.3.0-rc.5"
   },
   "devDependencies": {
-    "@agentops/dsh-capability": "workspace:*",
+    "@agentops-dsh/dsh-capability": "workspace:*",
     "@deepseek-ai/cordis": "4.2.1",
     "@deepseek-ai/dsh-client-connection": "0.3.0-rc.5",
     "@deepseek-ai/dsh-home-paths": "0.3.0-rc.5",
@@ -51,7 +51,7 @@
     "typescript": "^5.9.2"
   },
   "dependencies": {
-    "@agentops/dsh-capability": "workspace:*",
+    "@agentops-dsh/dsh-capability": "workspace:*",
     "ssh2": "^1.17.0"
   },
   "publishConfig": {

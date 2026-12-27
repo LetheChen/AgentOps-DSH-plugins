@@ -5,7 +5,7 @@
  * UI needs, discards additive server fields, and fails before a malformed row
  * reaches the panel.
  *
- * @module @agentops/dsh-client/security-api
+ * @module @agentops-dsh/dsh-client/security-api
  */
 
 /** A security principal returned by `GET /api/agentops/security/users`. */

@@ -5,10 +5,10 @@
  * and AAD binding reuse the existing vault implementation so key handling and
  * tamper detection stay consistent across AgentOps domains.
  *
- * @module @agentops/dsh-capability/crypto
+ * @module @agentops-dsh/dsh-capability/crypto
  */
 
-import { loadMasterKey, openSecret, sealSecret, type MasterKey } from '@agentops/dsh-vault/crypto'
+import { loadMasterKey, openSecret, sealSecret, type MasterKey } from '@agentops-dsh/dsh-vault/crypto'
 
 /**
  * AAD for one capability instance credential.

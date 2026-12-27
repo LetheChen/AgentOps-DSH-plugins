@@ -3,7 +3,7 @@ description: "The AgentOps knowledge base: LLM Wiki drafts, publication, version
 kind: "package-reference"
 ---
 
-# @agentops/dsh-knowledge
+# @agentops-dsh/dsh-knowledge
 
 English | [中文](README.zh.md)
 

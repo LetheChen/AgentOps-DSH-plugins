@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
 import type { SessionEvent } from '@deepseek-ai/dsh-session'
 
-import { SqliteRunStore } from '@agentops/dsh-dag'
+import { SqliteRunStore } from '@agentops-dsh/dsh-dag'
 
 import { relayEvaluationOnce } from '../src/relay.ts'
 import { SqliteEvaluationStore } from '../src/store.ts'

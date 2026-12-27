@@ -1,6 +1,6 @@
 /**
  * Log collection task types.
- * @module @agentops/dsh-log-collection/types
+ * @module @agentops-dsh/dsh-log-collection/types
  */
 
 /** A stable log collection task. */

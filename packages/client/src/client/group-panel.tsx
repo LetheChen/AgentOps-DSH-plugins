@@ -6,7 +6,7 @@
  * it lists the child pages as cards and opens the selected main panel through
  * the injected layout callback.
  *
- * @module @agentops/dsh-client/group-panel
+ * @module @agentops-dsh/dsh-client/group-panel
  */
 
 import type { ReactElement } from 'react'
