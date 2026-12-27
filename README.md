@@ -154,6 +154,18 @@ node scripts/publish-workspace.mjs
 
 The publishing script sorts packages topologically, publishes every `@agentops/dsh-*` component, and then publishes `@agentops/dsh-bundle`.
 
+If the npm account requires a one-time password for publishing, pass it with `--otp <code>`. The script skips package versions that already exist in the registry, so a run interrupted by an expired code resumes from the next package:
+
+```sh
+node scripts/publish-workspace.mjs --otp 123456
+```
+
+Build the self-contained GitHub Release tarball with:
+
+```sh
+pnpm run release:tarball
+```
+
 ## Community listing authorization
 
 本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。

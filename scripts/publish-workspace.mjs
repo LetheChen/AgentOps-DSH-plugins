@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 /**
  * Publish the AgentOps workspace packages in dependency order, then the root bundle.
+ *
  * Pass --dry-run to validate packing and publish arguments without uploading.
+ * Pass --otp <code> when the npm account requires a one-time password for
+ * publishing. Live runs skip any package version already present in the
+ * registry, so a run interrupted by an expired OTP resumes where it stopped.
  */
 import { spawnSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
@@ -10,8 +14,28 @@ import { join, resolve } from 'node:path'
 const root = resolve(import.meta.dirname, '..')
 const dryRun = process.argv.includes('--dry-run')
 
+const otpArg = process.argv.find(arg => arg === '--otp' || arg.startsWith('--otp='))
+let otp
+if (otpArg === '--otp') {
+  otp = process.argv[process.argv.indexOf('--otp') + 1]
+} else if (otpArg?.startsWith('--otp=')) {
+  otp = otpArg.slice('--otp='.length)
+}
+if (otpArg !== undefined && !/^\d{6,8}$/.test(otp ?? '')) {
+  console.error('--otp requires a numeric one-time password, for example: --otp 123456')
+  process.exit(2)
+}
+
 function readJson(path) {
   return JSON.parse(readFileSync(path, 'utf8'))
+}
+
+function alreadyPublished(manifest) {
+  const spec = `${manifest.name}@${manifest.version}`
+  const result = process.platform === 'win32'
+    ? spawnSync(process.env.ComSpec ?? 'cmd.exe', ['/d', '/s', '/c', `npm view ${spec} version`], { encoding: 'utf8' })
+    : spawnSync('npm', ['view', spec, 'version'], { encoding: 'utf8' })
+  return result.status === 0 && (result.stdout ?? '').trim() !== ''
 }
 
 const rootManifest = readJson(join(root, 'package.json'))
@@ -62,21 +86,31 @@ for (const [index, pkg] of target.entries()) {
   console.log(`  ${index + 1}. ${pkg.manifest.name}@${pkg.manifest.version}`)
 }
 
+let published = 0
+let skipped = 0
 for (const pkg of target) {
+  const spec = `${pkg.manifest.name}@${pkg.manifest.version}`
+  if (!dryRun && alreadyPublished(pkg.manifest)) {
+    console.log(`\n= ${spec} is already published; skipping`)
+    skipped += 1
+    continue
+  }
   const args = ['publish', '--access', 'public', '--no-git-checks']
   if (dryRun) args.push('--dry-run')
-  console.log(`\n> pnpm ${args.join(' ')}  (${pkg.dir})`)
+  if (otp !== undefined) args.push('--otp', otp)
+  console.log(`\n> pnpm ${args.map(arg => arg === otp ? '<otp>' : arg).join(' ')}  (${pkg.dir})`)
   const command = process.platform === 'win32' ? (process.env.ComSpec ?? 'cmd.exe') : 'pnpm'
-  const commandArgs = process.platform === 'win32' ? ['/d', '/s', '/c', 'pnpm', ...args] : args
+  const commandArgs = process.platform === 'win32' ? ['/d', '/s', '/c', `pnpm ${args.join(' ')}`] : args
   const result = spawnSync(command, commandArgs, {
     cwd: pkg.dir,
     stdio: 'inherit',
   })
   if (result.error !== undefined) throw result.error
   if (result.status !== 0) {
-    console.error(`Publish failed for ${pkg.manifest.name}@${pkg.manifest.version} (exit ${result.status})`)
+    console.error(`Publish failed for ${spec} (exit ${result.status})`)
     process.exit(result.status ?? 1)
   }
+  published += 1
 }
 
-console.log(`\nPublished ${target.length} packages${dryRun ? ' (dry run)' : ''}.`)
+console.log(`\nPublished ${published} packages, skipped ${skipped} already published${dryRun ? ' (dry run)' : ''}.`)

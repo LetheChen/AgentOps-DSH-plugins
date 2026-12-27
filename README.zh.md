@@ -154,6 +154,18 @@ node scripts/publish-workspace.mjs
 
 发布脚本会按依赖拓扑排序，发布所有 `@agentops/dsh-*` 组件，最后发布 `@agentops/dsh-bundle`。
 
+如果 npm 账号发布时需要一次性密码，可用 `--otp <code>` 传入。脚本会跳过 registry 中已存在的版本，因此因验证码过期而中断的运行会从下一个包继续：
+
+```sh
+node scripts/publish-workspace.mjs --otp 123456
+```
+
+构建 GitHub Release 使用的自包含压缩包：
+
+```sh
+pnpm run release:tarball
+```
+
 ## 社区收录授权
 
 本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
