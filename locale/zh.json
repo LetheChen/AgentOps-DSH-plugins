@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "AgentOps 工作台",
+    "description": "添加多智能体工作台，集成知识库、DAG 工作流、任务、评估、部署控制与运维面板。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

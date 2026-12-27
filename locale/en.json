@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "AgentOps workspace",
+    "description": "Adds a multi-agent workspace with knowledge bases, DAG workflows, tasks, evaluation, deployment control, and operational panels.",
+    "detail": "docs/DETAIL.md"
+  }
+}

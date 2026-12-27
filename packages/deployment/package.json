@@ -1,0 +1,81 @@
+{
+  "name": "@agentops/dsh-deployment",
+  "description": "AgentOps controlled artifact build and SSH-backed production deployment with durable release journal.",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "main": "lib/types/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/types/index.js"
+    },
+    "./src/*": "./src/*",
+    "./tools": {
+      "types": "./lib/types/tools-plugin.d.ts",
+      "default": "./lib/types/tools-plugin.js"
+    },
+    "./hosting-tools": {
+      "types": "./lib/types/hosting-plugin.d.ts",
+      "default": "./lib/types/hosting-plugin.js"
+    }
+  },
+  "files": [
+    "lib/**/*.js",
+    "lib/**/*.d.ts",
+    "src",
+    "README.md",
+    "README.zh.md",
+    "README.i18n.yaml",
+    "scripts"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@agentops/dsh-capability": "workspace:*",
+    "@deepseek-ai/cordis": "4.1.0",
+    "@deepseek-ai/dsh-agent-preset-registry": "0.2.2-rc.3",
+    "@deepseek-ai/dsh-home-paths": "0.2.2-rc.3",
+    "@deepseek-ai/dsh-subprocess": "0.2.2-rc.3",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.3",
+    "@deepseek-ai/dsh-user-approval": "0.2.2-rc.3",
+    "@deepseek-ai/dsh-util-values": "0.2.2-rc.3"
+  },
+  "devDependencies": {
+    "@agentops/dsh-capability": "workspace:*",
+    "@deepseek-ai/cordis": "4.1.0",
+    "@deepseek-ai/dsh-agent-preset-registry": "0.2.2-rc.3",
+    "@deepseek-ai/dsh-client-connection": "0.2.2-rc.3",
+    "@deepseek-ai/dsh-home-paths": "0.2.2-rc.3",
+    "@deepseek-ai/dsh-subprocess": "0.2.2-rc.3",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.3",
+    "@deepseek-ai/dsh-user-approval": "0.2.2-rc.3",
+    "@deepseek-ai/dsh-util-values": "0.2.2-rc.3",
+    "@types/node": "^24.5.2",
+    "@types/ssh2": "^1.15.6",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "@agentops/dsh-capability": "workspace:*",
+    "ssh2": "^1.17.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LetheChen/AgentOps-DSH-plugins.git",
+    "directory": "packages/deployment"
+  },
+  "homepage": "https://github.com/LetheChen/AgentOps-DSH-plugins#readme",
+  "bugs": {
+    "url": "https://github.com/LetheChen/AgentOps-DSH-plugins/issues"
+  }
+}

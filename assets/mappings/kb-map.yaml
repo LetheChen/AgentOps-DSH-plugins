@@ -1,0 +1,54 @@
+# yaml 里的 KB 键 → 旧域 → DSH space
+# DSH 侧的空间由 assets/knowledge-base/ 定义，启动时同步到知识库数据库。
+# space: null 表示该键还没有对应空间，生成器不会把它写进 readableSpaces。
+version: 5
+spaces_available: [finance, hr, ops, office_docs, project_analysis, technical_docs, learning, smart_query, content_creation, review]
+keys:
+  shared_kb:
+    domain: null
+    spaces: [finance, hr, ops, office_docs, project_analysis, technical_docs, learning, smart_query, content_creation, review]
+    note: "通用知识：覆盖制度、办公档案、项目分析、技术文档、学习资料、业务资产与内容资产"
+  smart_analysis_kb:
+    domain: smart_analysis
+    space: smart_query
+    note: "分析域共享业务资产中的业务口径与数据目录"
+  smart_query_kb:
+    domain: smart_query
+    space: smart_query
+    note: "业务资产：业务口径、数据目录、查询方法与能力边界"
+  smart_approval_kb:
+    domain: smart_approval
+    spaces: [finance, hr]
+    note: "审批政策来自财务制度与人事政策"
+  smart_form_kb:
+    domain: smart_form
+    spaces: [finance, hr]
+    note: "表单规则来自财务制度与人事政策"
+  smart_ops_kb:
+    domain: smart_ops
+    space: ops
+    note: "运维管理：系统运维手册与项目部署档案"
+  system_ops_kb:
+    domain: system_ops
+    space: ops
+    note: "运维管理：系统运维手册与项目部署档案（含 CRM/OA 等系统规程）"
+  content_creation:
+    domain: video_production
+    space: content_creation
+    note: "视频模板、动效卡片、周报模板与内容规范"
+  office_docs_kb:
+    domain: manager
+    space: office_docs
+    note: "周报、会议记录、系统规划与任务总结"
+  technical_docs_kb:
+    domain: manager
+    space: technical_docs
+    note: "架构、接口、部署、故障排查与工程规范"
+  learning_kb:
+    domain: manager
+    space: learning
+    note: "课程、书籍文章与学习笔记"
+  review_kb:
+    domain: manager
+    space: review
+    note: "无法确定业务归属或分类冲突的待复核材料"

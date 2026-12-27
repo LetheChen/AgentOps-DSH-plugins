@@ -1,0 +1,13 @@
+node_modules/
+/lib/
+/packages/*/lib/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.plugin-market/
+/output/

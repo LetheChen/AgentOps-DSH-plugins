@@ -1,0 +1,19 @@
+# config/domains/smart_ops.yaml
+domain: smart_ops
+display_name: 智能运维域
+description: 基础设施运维域：服务器、数据库、日志、监控告警与部署。业务系统账号与后台配置属于 system_ops 域。
+default_permissions:
+  allowed_tools:                         # 域级默认允许
+    - server_status
+    - server_restart
+    - db_migrate
+    - ssh_exec
+    - log_query
+  denied_tools:                          # 域级硬禁止（agent 不可覆盖）
+    - sql_query
+    - sql_execute
+    - submit_form
+    - approval_flow
+default_knowledge_bases:
+  - smart_ops_kb
+cost_limit_per_run: 2.0

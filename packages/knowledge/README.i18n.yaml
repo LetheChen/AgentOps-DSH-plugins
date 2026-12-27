@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/knowledge/README.md
+/:
+  en: 1faa7b3910f4a3f2
+  zh: 6eaeee5d10a6404d
+/agentops-dsh-knowledge:
+  en: 8b302bf09fec5e92
+  zh: 4d1644560572b342
+/agentops-dsh-knowledge/summary:
+  en: f022e44056fa03ca
+  zh: 448543e78686e775
+/agentops-dsh-knowledge/table-of-contents:
+  en: b563e4ec4727d0de
+  zh: 45ad74d8dcb4b58c
+/agentops-dsh-knowledge/use-this-package:
+  en: 8790d3105cebadd1
+  zh: 0c5d7950c39750a0
+/agentops-dsh-knowledge/understand-the-implementation:
+  en: 9a1dbc1bd5bd7748
+  zh: da7d56367d01681d
+/agentops-dsh-knowledge/further-exploration:
+  en: 64dae6b33a7d1d26
+  zh: 4ba73aa94efc9e7c
+/agentops-dsh-knowledge/model-experience:
+  en: a495ef57c1c777af
+  zh: 2183145ab34398c9
+/agentops-dsh-knowledge/model-experience/kv-cache-effect:
+  en: bee21fa3819aaf26
+  zh: c8efbecad1688ea5
+/agentops-dsh-knowledge/known-limitations-and-deferred-work:
+  en: be3dd0a46096e771
+  zh: 65d01fc8faf4620b
+/agentops-dsh-knowledge/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

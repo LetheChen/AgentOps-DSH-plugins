@@ -1,0 +1,49 @@
+## AgentOps 工作台
+
+AgentOps 把 DeepSeek Harness 的 `web` profile 扩展为多智能体运维工作台。Manager preset 负责发现并派发任务给专业 Agent，共享服务提供知识检索、DAG 工作流、任务、评估、凭据、部署控制与运维面板。
+
+## 包含的能力
+
+- **知识库** — 版本化 Markdown 空间、BM25 检索、Wiki 草稿与发布、文档修订和记忆星云视图。
+- **DAG 工作流** — 工作流目录、校验、编译、执行、重跑、运行历史和计划任务。
+- **任务与评估** — 持久化任务状态、评审门禁、事件历史、评估标准和带证据的评分。
+- **能力与凭据** — 连接器实例、Agent preset 绑定、本地加密凭据和审计视图。
+- **部署控制** — 本地 artifact 构建、SSH 发布、镜像备份、健康检查、回滚日志和远端日志采集。
+- **频道网关** — 经签名的飞书与企业微信回调路由到 Agent Session，并支持持久化回复。
+- **Web 面板** — 侧边栏入口，以及 Agent、工作流、运行历史、计划任务、凭据库、安全、知识库、任务、评估、部署和能力面板。
+
+## 首次加载
+
+组合包会在能力插件之前挂载 bootstrap 行。它把打包的默认文件复制到 `$DSH_HOME/agentops/`，不覆盖本地文件；随后把 `$DSH_HOME/agentops/knowledge-base/` 同步进 `$DSH_HOME/agentops/knowledge.db`。已有知识文档和本地修改会保留，内容变化时追加新版本。
+
+默认运行数据位于 `$DSH_HOME/agentops/` 下：
+
+- `agents/`、`workflows/`、`domains/`、`actors/`、`mappings/`、`skills/`、`evaluation/` 保存种子资产。
+- `knowledge-base/` 是可编辑的 Markdown 语料。
+- `knowledge.db`、`evaluation.db`、`runs.db`、`deployment.db` 保存持久状态。
+- `outputs/` 是归档根目录。
+
+## 安装
+
+安装到 DSH Web profile：
+
+```sh
+dsh plugin --profile web add @agentops/dsh-bundle
+```
+
+可选的浏览器层单独安装：
+
+```sh
+dsh plugin --profile web add @agentops/dsh-browser
+```
+
+本组合包面向 DeepSeek Harness `0.2.2-rc.3`，`engines.dsh` 声明为 `>=0.2.2-rc.3 <0.3.0`。安装需要 Node.js `24.9.0` 或更高版本以及 pnpm。
+
+## 配置与安全
+
+- 在 profile 的 `cordis.patch.yml` 中停用或覆盖单个行。
+- 知识库数据库路径按 `@agentops/dsh-knowledge` 行的 `dbPath`、`AGENTOPS_KNOWLEDGE_DB`、`$DSH_HOME/agentops/knowledge.db` 顺序解析；如果覆盖 `dbPath`，请给 `agentops-bootstrap` 设置相同的 `knowledgeDbPath`。
+- 频道网关路由位于 `/agentops/channels`，依赖平台签名校验。只应通过 HTTPS 与可信反向代理暴露。
+- 本插件可以执行命令和 SSH 操作、访问数据库与文件，并调用配置的外部服务。它属于实验性软件，尚未经过安全审计；授权前请审查工具、审批、工作流和部署实例。
+
+详见仓库 [README](https://github.com/LetheChen/AgentOps-DSH-plugins/blob/main/README.zh.md) 与 [SECURITY.md](https://github.com/LetheChen/AgentOps-DSH-plugins/blob/main/SECURITY.md)。

@@ -1,0 +1,147 @@
+# AgentOps distribution bundle.
+#
+# Mounted on top of dsh-base + dsh-web-app. Every AgentOps capability is a
+# separate plugin row here; removing a row disables that capability without
+# touching the DSH core packages.
+#
+# It is intended for the shipped `web` profile (dsh-base + dsh-web-app).
+#
+# Root rows only: `tools` is an Agent-scoped service, so anything that
+# registers model tools lives in presets/agentops-tools.patch.yml and is
+# mounted by a preset. A root row with `inject: ['tools']` would never apply.
+#
+# Knowledge DB path resolution (in order): the row's `dbPath`, then
+# AGENTOPS_KNOWLEDGE_DB, then $DSH_HOME/agentops/knowledge.db. If a profile
+# overrides `dbPath`, set the same `knowledgeDbPath` on agentops-bootstrap.
+# The configured grants keep access closed by default; every shared runtime
+# domain joins an enabled grant set so dashboard-created domains are
+# immediately searchable.
+
+- insert:
+    # Seed packaged defaults into $DSH_HOME/agentops before capabilities use them.
+    - id: agentops-bootstrap
+      name: '@agentops/dsh-bundle/bootstrap'
+
+    # M1 — deployment and system status (read-only service).
+    #
+    # The three directory configs are required: `packages/host/src/dsh.ts`
+    # registers `/agents`, `/schedules` and `/archive` only when the matching
+    # config is non-empty, so an unset row leaves the panels without an API.
+    # Values resolve under DSH_HOME through the boot-provided `dshHomePath`.
+    - id: agentops-system
+      name: '@agentops/dsh-host'
+      inject: [agentOpsBootstrap]
+      config:
+        agentDir: !!js dshHomePath('agentops', 'agents')
+        schedulesFile: !!js dshHomePath('agentops', 'schedules.yaml')
+        workflowDir: !!js dshHomePath('agentops', 'workflows')
+        skillManagedDir: !!js dshHomePath('agentops', 'skills')
+        skillsDisabledFile: !!js dshHomePath('agentops', 'skills-disabled.json')
+        archiveDir: !!js dshHomePath('agentops', 'outputs')
+        toolMapFile: !!js dshHomePath('agentops', 'mappings', 'tool-map.yaml')
+        domainDir: !!js dshHomePath('agentops', 'domains')
+        actorDir: !!js dshHomePath('agentops', 'actors')
+
+    # M2 — independent knowledge base: spaces, versions, chunks, retrieval.
+    # Profile patches may adjust the visibility policy; the bundle enables all
+    # shared domains so dashboard-created domains are immediately searchable.
+    - id: agentops-knowledge
+      name: '@agentops/dsh-knowledge'
+      inject: [agentOpsBootstrap]
+      config:
+        readableSpaces: [finance, hr, ops, office_docs, project_analysis, technical_docs, learning, smart_query, content_creation, review]
+        allowedImportRoots: []
+
+    # M3 — DAG engine: validate legacy YAML and run it with one subagent per node.
+    #
+    # `workflowDir` is required for the same reason as the host directories above:
+    # without it `/api/agentops/workflows` and `/api/agentops/workflow-run-hint`
+    # are never registered.
+    - id: agentops-dag
+      name: '@agentops/dsh-dag'
+      inject: [agentOpsBootstrap]
+      config:
+        provider: spawn
+        concurrency: 4
+        workflowDir: !!js dshHomePath('agentops', 'workflows')
+
+    # M4 — task domain: 14-state lifecycle, gated transitions, event history.
+    - id: agentops-task
+      name: '@agentops/dsh-task'
+      inject: [agentOpsBootstrap]
+      config:
+        schemaMode: v1
+        agentDir: !!js dshHomePath('agentops', 'agents')
+
+    - id: agentops-evaluation
+      name: '@agentops/dsh-evaluation'
+      inject: [agentOpsBootstrap]
+      config:
+        dbPath: !!js dshHomePath('agentops', 'evaluation.db')
+        runDbPath: !!js dshHomePath('agentops', 'runs.db')
+        standardsDir: !!js dshHomePath('agentops', 'evaluation', 'standards')
+
+
+    # M8 — security domain: users, roles, sessions, usage and audit in a new DB.
+    - id: agentops-vault
+      name: '@agentops/dsh-vault'
+
+    - id: agentops-capability
+      name: '@agentops/dsh-capability'
+      inject: [agentOpsBootstrap]
+
+    # Inbound IM bot callbacks and durable Agent reply delivery. Public routes
+    # live below /agentops/channels/:instanceId/{feishu|wecom}; platform
+    # signatures authenticate each request independently of Web GUI sessions.
+    - id: agentops-channel-gateway
+      name: '@agentops/dsh-channel-gateway'
+      config:
+        basePath: /agentops/channels
+        maxBodyBytes: 1048576
+        outboxIntervalMs: 2000
+        outboxMaxAttempts: 5
+        outboxLeaseMs: 60000
+
+    - id: agentops-log-collection
+      name: '@agentops/dsh-log-collection'
+    - id: agentops-deployment
+      name: '@agentops/dsh-deployment'
+    - id: agentops-ui-capability
+      name: '@agentops/dsh-ui-capability'
+    - id: agentops-db
+      name: '@agentops/dsh-db'
+
+    - id: agentops-security
+      name: '@agentops/dsh-security'
+
+    # Workflow definition catalogue: the data source the workflow page reads.
+    - id: agentops-workflow-catalog
+      name: '@agentops/dsh-workflow-catalog'
+      inject: [agentOpsBootstrap]
+      config:
+        directory: !!js dshHomePath('agentops', 'workflows')
+
+    # Client half: registers the AgentOps panel and sidebar entry in the Web GUI.
+    - id: agentops-client
+      name: '@agentops/dsh-client'
+
+    # Manager is the user-facing dispatch entry; internal AgentOps presets stay
+    # resolvable for workflows and subagents but are omitted from mode pickers.
+
+# web-app already inserts the preset registry with `standard`. Override that row
+# instead of inserting a second registry with the same id.
+- id: agent-preset-registry
+  name: '@deepseek-ai/dsh-agent-preset-registry'
+  inject: [agentOpsBootstrap]
+  config:
+    default: manager
+
+# The bundle bootstrap copies package skills into this runtime directory. Presets
+# mount their own skill provider, so their generated rows repeat the same root
+# and disabled list rather than inheriting this row.
+- id: skill-filesystem
+  inject: [agentOpsBootstrap]
+  config:
+    customSkillDirs:
+      - !!js dshHomePath('agentops', 'skills')
+    disabledSkillsFile: !!js dshHomePath('agentops', 'skills-disabled.json')

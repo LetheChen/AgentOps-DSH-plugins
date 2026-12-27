@@ -1,0 +1,49 @@
+## AgentOps workspace
+
+AgentOps turns a DeepSeek Harness `web` profile into a multi-agent operations workspace. A Manager preset discovers and dispatches work to specialized Agents, while shared services provide knowledge search, DAG workflows, tasks, evaluation, credentials, deployment control, and operational panels.
+
+## Included capabilities
+
+- **Knowledge base** — versioned Markdown spaces, BM25 search, Wiki drafts and publishing, document revisions, and a memory-nebula view.
+- **DAG workflows** — workflow catalogue, validation, compilation, execution, reruns, run history, and scheduled runs.
+- **Tasks and evaluation** — durable task state, review gates, event history, evaluation standards, and evidence-backed scoring.
+- **Capabilities and credentials** — connector instances, Agent-preset bindings, encrypted local credentials, and audit views.
+- **Deployment control** — local artifact builds, SSH-backed releases, image backups, health checks, rollback journals, and remote log collection.
+- **Channel gateway** — signed Feishu and WeCom callbacks routed into Agent Sessions with durable replies.
+- **Web panels** — sidebar entry and panels for Agents, workflows, run history, schedules, vault, security, knowledge, tasks, evaluation, deployment, and capabilities.
+
+## First load
+
+The bundle mounts a bootstrap row before capability plugins. It copies packaged defaults into `$DSH_HOME/agentops/` without overwriting local files, then synchronizes `$DSH_HOME/agentops/knowledge-base/` into `$DSH_HOME/agentops/knowledge.db`. Existing knowledge documents and local edits are preserved; changed documents receive a new version.
+
+Default runtime data stays under `$DSH_HOME/agentops/`:
+
+- `agents/`, `workflows/`, `domains/`, `actors/`, `mappings/`, `skills/`, and `evaluation/` hold seeded assets.
+- `knowledge-base/` is the editable Markdown corpus.
+- `knowledge.db`, `evaluation.db`, `runs.db`, and `deployment.db` hold durable state.
+- `outputs/` is the archive root.
+
+## Installation
+
+Use the DSH Web profile:
+
+```sh
+dsh plugin --profile web add @agentops/dsh-bundle
+```
+
+The optional browser layer is separate:
+
+```sh
+dsh plugin --profile web add @agentops/dsh-browser
+```
+
+The bundle targets DeepSeek Harness `0.2.2-rc.3` and declares `engines.dsh` as `>=0.2.2-rc.3 <0.3.0`. Node.js `24.9.0` or newer and pnpm are required for installation.
+
+## Configuration and safety
+
+- Disable or override individual rows in the profile's `cordis.patch.yml`.
+- The knowledge database path follows the `@agentops/dsh-knowledge` row's `dbPath`, then `AGENTOPS_KNOWLEDGE_DB`, then `$DSH_HOME/agentops/knowledge.db`. If overriding `dbPath`, set the same `knowledgeDbPath` on `agentops-bootstrap`.
+- Channel gateway routes live under `/agentops/channels` and rely on platform signature verification. Expose them only through HTTPS and a trusted reverse proxy.
+- The plugin can run commands and SSH operations, access databases and files, and call configured external services. It is experimental and not security-audited. Review tools, approvals, workflows, and deployment instances before granting access.
+
+See the repository [README](https://github.com/LetheChen/AgentOps-DSH-plugins#readme) and [SECURITY.md](https://github.com/LetheChen/AgentOps-DSH-plugins/blob/main/SECURITY.md) for details.

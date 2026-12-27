@@ -1,0 +1,152 @@
+{
+  "name": "@agentops/dsh-bundle",
+  "version": "0.1.0",
+  "author": "LetheChen",
+  "description": "AgentOps community plugin bundle for DeepSeek Harness: knowledge spaces, DAG workflows, tasks, evaluation, deployment, channel gateways, and operational panels.",
+  "private": false,
+  "type": "module",
+  "main": "lib/types/bootstrap.js",
+  "types": "lib/types/bootstrap.d.ts",
+  "icon": "./icon.svg",
+  "packageManager": "pnpm@11.28.5",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LetheChen/AgentOps-DSH-plugins.git"
+  },
+  "homepage": "https://github.com/LetheChen/AgentOps-DSH-plugins#readme",
+  "bugs": {
+    "url": "https://github.com/LetheChen/AgentOps-DSH-plugins/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "agentops",
+    "multi-agent",
+    "workflow",
+    "knowledge-base"
+  ],
+  "exports": {
+    ".": {
+      "types": "./lib/types/bootstrap.d.ts",
+      "default": "./lib/types/bootstrap.js"
+    },
+    "./bootstrap": {
+      "types": "./lib/types/bootstrap.d.ts",
+      "default": "./lib/types/bootstrap.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/**/*.js",
+    "lib/**/*.d.ts",
+    "src",
+    "cordis.patch.yml",
+    "presets",
+    "assets",
+    "locale",
+    "docs",
+    "icon.svg",
+    "icon.png",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": ">=0.2.2-rc.3 <0.3.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "pnpm --filter \"./packages/*\" --if-present run build && tsc -p tsconfig.bootstrap.json",
+    "typecheck": "pnpm run build && pnpm --filter \"./packages/*\" --if-present run typecheck && tsc -p tsconfig.bootstrap.json --noEmit",
+    "test:node": "pnpm --filter \"./packages/*\" --if-present run test && node --import tsx --test tests/*.test.ts",
+    "test:spec": "vitest run --config vitest.config.ts",
+    "test": "pnpm run test:node && pnpm run test:spec",
+    "check": "pnpm run typecheck && pnpm run test",
+    "publish:npm:dry": "node scripts/publish-workspace.mjs --dry-run",
+    "publish:npm": "pnpm run check && node scripts/publish-workspace.mjs"
+  },
+  "dependencies": {
+    "@agentops/dsh-capability": "workspace:*",
+    "@agentops/dsh-channel-gateway": "workspace:*",
+    "@agentops/dsh-client": "workspace:*",
+    "@agentops/dsh-contracts": "workspace:*",
+    "@agentops/dsh-dag": "workspace:*",
+    "@agentops/dsh-db": "workspace:*",
+    "@agentops/dsh-deployment": "workspace:*",
+    "@agentops/dsh-evaluation": "workspace:*",
+    "@agentops/dsh-host": "workspace:*",
+    "@agentops/dsh-knowledge": "workspace:*",
+    "@agentops/dsh-log-collection": "workspace:*",
+    "@agentops/dsh-security": "workspace:*",
+    "@agentops/dsh-task": "workspace:*",
+    "@agentops/dsh-ui-capability": "workspace:*",
+    "@agentops/dsh-vault": "workspace:*",
+    "@agentops/dsh-workflow-catalog": "workspace:*",
+    "@agentops/dsh-workflow-compiler": "workspace:*",
+    "@agentops/dsh-workspace-layout": "workspace:*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "4.1.0",
+    "@deepseek-ai/dsh-home-paths": "0.2.2-rc.3"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.1.0",
+    "@deepseek-ai/dsh-home-paths": "0.2.2-rc.3",
+    "@deepseek-ai/dsh-util-code-language": "0.2.2-rc.3",
+    "@deepseek-ai/dsh-util-workspace-path": "0.2.2-rc.3",
+    "@shikijs/langs": "^4.8.2",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^24.0.0",
+    "anser": "^2.4.0",
+    "clsx": "^2.1.1",
+    "diff": "^9.0.0",
+    "immer": "^10.2.0",
+    "js-yaml": "^4.3.2",
+    "jsdom": "29.1.1",
+    "katex": "^0.18.10",
+    "lightningcss": "^1.33.0",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-gfm": "^3.1.0",
+    "mdast-util-math": "^3.0.0",
+    "micromark-core-commonmark": "^2.0.4",
+    "micromark-extension-gfm": "^3.0.0",
+    "micromark-extension-math": "^3.1.0",
+    "micromark-factory-space": "^2.1.0",
+    "micromark-util-character": "^2.1.1",
+    "micromark-util-classify-character": "^2.0.1",
+    "micromark-util-decode-string": "^2.0.1",
+    "micromark-util-sanitize-uri": "^2.0.1",
+    "micromark-util-symbol": "^2.0.1",
+    "micromark-util-types": "^2.0.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "shiki": "^4.8.2",
+    "simple-icons": "16.31.0",
+    "tsdown": "^0.22.14",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.2",
+    "vitest": "^4.1.11",
+    "zustand": "~4.5.7"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": [
+        "./cordis.patch.yml",
+        "./presets/agentops-tools.patch.yml",
+        "./presets/agents.generated.patch.yml"
+      ]
+    }
+  }
+}

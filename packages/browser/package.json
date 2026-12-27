@@ -1,0 +1,60 @@
+{
+  "name": "@agentops/dsh-browser",
+  "description": "Optional AgentOps profile bundle that mounts DSH native browser-use with the Chrome DevTools MCP provider.",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "main": "lib/types/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/types/index.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/**/*.js",
+    "lib/**/*.d.ts",
+    "src",
+    "README.md",
+    "README.zh.md",
+    "README.i18n.yaml",
+    "cordis.patch.yml"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@deepseek-ai/dsh-browser-use": "0.2.2-rc.3",
+    "@deepseek-ai/dsh-experimental-browser-use-chrome-devtools-mcp": "0.2.2-rc.3"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": [
+        "./cordis.patch.yml"
+      ],
+      "listedByDefault": false
+    }
+  },
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": ">=0.2.2-rc.3 <0.3.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LetheChen/AgentOps-DSH-plugins.git",
+    "directory": "packages/browser"
+  },
+  "homepage": "https://github.com/LetheChen/AgentOps-DSH-plugins#readme",
+  "bugs": {
+    "url": "https://github.com/LetheChen/AgentOps-DSH-plugins/issues"
+  }
+}
