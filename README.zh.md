@@ -20,6 +20,14 @@ AgentOps 是面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-ha
 - **Web 控制面板** — Agent 目录、工作流编辑器、运行历史、计划任务、凭据库、安全、知识库、任务、评估、部署和能力面板。
 - **可选浏览器组合包** — 可单独安装 `@agentops/dsh-browser`，挂载 DSH browser-use 与 Chrome DevTools MCP provider。
 
+## 界面截图
+
+| 分层侧边栏与分组概览 | 工作流管理 |
+|---|---|
+| ![AgentOps 分层侧边栏](docs/screenshots/01-agent-management.png) | ![工作流管理](docs/screenshots/02-workflow-management.png) |
+| **能力中心** | **知识库管理** |
+| ![能力中心](docs/screenshots/03-capability-center.png) | ![知识库管理](docs/screenshots/04-knowledge-base.png) |
+
 ## 环境要求
 
 - DeepSeek Harness `0.2.2-rc.3`（`engines.dsh` 声明为 `>=0.2.2-rc.3 <0.3.0`；当前验证版本为 `0.2.2-rc.3`）。

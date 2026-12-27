@@ -57,7 +57,8 @@
     "README.zh.md",
     "LICENSE",
     "NOTICE",
-    "THIRD_PARTY_NOTICES.md"
+    "THIRD_PARTY_NOTICES.md",
+    "screenshots.json"
   ],
   "engines": {
     "node": ">=24.9.0",

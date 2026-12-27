@@ -63,11 +63,16 @@ export type AgentOpsTheme = 'dark' | 'light' | 'auto'
 
 /**
  * The palette a value resolves to right now (`auto` follows the host).
+ *
+ * The host publishes the preference (`light`, `dark`, or `system`) on
+ * `html[data-ds-theme-source]` and the resolved scheme on
+ * `body[data-ds-dark-theme]`. Under `system` only the resolved scheme tells
+ * which palette is showing, so read the body attribute rather than the
+ * preference.
  * @returns the active palette name.
  */
 export function resolveTheme(): 'dark' | 'light' {
-  const host = document.documentElement.dataset.dsThemeSource
-  return host === 'light' ? 'light' : 'dark'
+  return document.body.hasAttribute('data-ds-dark-theme') ? 'dark' : 'light'
 }
 
 /**
@@ -95,7 +100,12 @@ if (typeof document !== 'undefined') {
   applyAgentOpsTheme('auto')
   // Panels mount on demand, so watch for new roots instead of polling.
   new MutationObserver(() => { applyAgentOpsTheme() }).observe(document.body, { childList: true, subtree: true })
-  // The host switches theme by flipping `data-ds-theme-source` on <html>.
+  // The host resolves dark / light / system onto body[data-ds-dark-theme]; the
+  // source attribute on <html> also changes when the preference itself changes.
+  new MutationObserver(() => { applyAgentOpsTheme('auto') }).observe(document.body, {
+    attributes: true,
+    attributeFilter: ['data-ds-dark-theme'],
+  })
   new MutationObserver(() => { applyAgentOpsTheme('auto') }).observe(document.documentElement, {
     attributes: true,
     attributeFilter: ['data-ds-theme-source'],

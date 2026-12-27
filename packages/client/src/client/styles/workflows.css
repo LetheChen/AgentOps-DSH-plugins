@@ -1714,15 +1714,35 @@
   overflow-wrap: anywhere;
 }
 
+/* The page is a size container so the catalog columns follow the panel width,
+ * not the browser window: the DSH sidebar leaves a 1440px window with roughly
+ * 1060px for panels, where four columns leave no room for a card's footer. */
+.wfx-page {
+  container-type: inline-size;
+  container-name: wfx-page;
+}
+
 .wfx-results {
   min-width: 0;
 }
 
 .wfx-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   min-width: 0;
+}
+
+@container wfx-page (min-width: 600px) {
+  .wfx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container wfx-page (min-width: 920px) {
+  .wfx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container wfx-page (min-width: 1240px) {
+  .wfx-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 .wfx-card {
@@ -1943,6 +1963,7 @@
 
 .wfx-card-actions {
   min-width: 0;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px;
   margin-top: auto;
@@ -1951,6 +1972,7 @@
 }
 
 .wfx-card-tools {
+  flex: 0 0 auto;
   min-width: 0;
   gap: 2px;
 }
@@ -2285,12 +2307,7 @@
   white-space: nowrap;
 }
 
-@media (max-width: 1400px) {
-  .wfx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
 @media (max-width: 1080px) {
-  .wfx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wfx-toolbar { grid-template-columns: minmax(200px, 1fr) auto auto; }
   .wfx-count { grid-column: 1 / -1; text-align: left; }
 }
@@ -2299,7 +2316,6 @@
   .wfx-toolbar { grid-template-columns: minmax(0, 1fr) auto; }
   .wfx-search { grid-column: 1 / -1; }
   .wfx-count { grid-column: 1 / -1; }
-  .wfx-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 390px) {

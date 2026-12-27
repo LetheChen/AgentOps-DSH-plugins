@@ -12,6 +12,9 @@ Initial standalone AgentOps community plugin release for DeepSeek Harness.
 - English and Chinese package metadata, plugin detail documents, and community listing authorization.
 - Hierarchical sidebar navigation: top-level groups open an overview card grid and inject their child pages while active.
 - GitHub Release tarball builder (`pnpm run release:tarball`) that bundles internal workspace packages and runtime dependencies into `dist/agentops-dsh-bundle-0.1.0.tgz` for tarball installs.
+- Panel-width workflow card grid: 4 columns only when the panel is wide enough, 3 columns at a 1440px window with the DSH sidebar, and non-overflowing card footer actions at every width.
+- AgentOps surfaces follow the host resolved theme (`body[data-ds-dark-theme]`) under the `system` preference instead of assuming dark.
+- README screenshots and `screenshots.json` for community storefronts.
 - Tests for bootstrap seeding, knowledge synchronization, bundle manifests, generated Agent personas, client panels, and individual packages.
 
 ### Compatibility

@@ -110,7 +110,7 @@ for (const dir of ['assets', 'presets', 'locale', 'docs', 'lib', 'src']) {
 }
 for (const file of [
   'README.md', 'README.zh.md', 'LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md',
-  'SECURITY.md', 'CHANGELOG.md', 'cordis.patch.yml', 'icon.svg', 'icon.png',
+  'SECURITY.md', 'CHANGELOG.md', 'cordis.patch.yml', 'icon.svg', 'icon.png', 'screenshots.json',
 ]) {
   cpSync(join(root, file), join(stage, file))
 }

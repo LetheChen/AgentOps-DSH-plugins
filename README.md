@@ -20,6 +20,14 @@ This is an independent community project, not an official DeepSeek AI release. I
 - **Web control panels** — Agent catalogue, workflow editor, run history, schedules, vault, security, knowledge, task, evaluation, deployment, and capability panels.
 - **Optional browser bundle** — separately installable `@agentops/dsh-browser` mounts DSH browser-use with the Chrome DevTools MCP provider.
 
+## Screenshots
+
+| Hierarchical sidebar and group overview | Workflow management |
+|---|---|
+| ![AgentOps hierarchical sidebar](docs/screenshots/01-agent-management.png) | ![Workflow management](docs/screenshots/02-workflow-management.png) |
+| **Capability center** | **Knowledge base** |
+| ![Capability center](docs/screenshots/03-capability-center.png) | ![Knowledge base](docs/screenshots/04-knowledge-base.png) |
+
 ## Requirements
 
 - DeepSeek Harness `0.2.2-rc.3` (`engines.dsh` declares `>=0.2.2-rc.3 <0.3.0`; the package is verified against `0.2.2-rc.3`).
