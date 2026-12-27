@@ -29,19 +29,19 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "4.1.0",
-    "@deepseek-ai/dsh-client-connection": "0.2.2-rc.3",
-    "@deepseek-ai/dsh-session-query": "0.2.2-rc.3",
-    "@deepseek-ai/dsh-subagent": "0.2.2-rc.3"
+    "@deepseek-ai/cordis": "~4.2.1",
+    "@deepseek-ai/dsh-client-connection": "0.3.0-rc.5",
+    "@deepseek-ai/dsh-session-query": "0.3.0-rc.5",
+    "@deepseek-ai/dsh-subagent": "0.3.0-rc.5"
   },
   "devDependencies": {
     "@agentops/dsh-dag": "workspace:*",
     "@agentops/dsh-knowledge": "workspace:*",
-    "@deepseek-ai/cordis": "4.1.0",
-    "@deepseek-ai/dsh-client-connection": "0.2.2-rc.3",
-    "@deepseek-ai/dsh-session": "0.2.2-rc.3",
-    "@deepseek-ai/dsh-session-query": "0.2.2-rc.3",
-    "@deepseek-ai/dsh-subagent": "0.2.2-rc.3",
+    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/dsh-client-connection": "0.3.0-rc.5",
+    "@deepseek-ai/dsh-session": "0.3.0-rc.5",
+    "@deepseek-ai/dsh-session-query": "0.3.0-rc.5",
+    "@deepseek-ai/dsh-subagent": "0.3.0-rc.5",
     "tsx": "^4.20.6",
     "typescript": "^5.9.2"
   },

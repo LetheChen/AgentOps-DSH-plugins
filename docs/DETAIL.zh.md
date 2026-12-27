@@ -39,7 +39,7 @@ dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/r
 dsh plugin --profile web add @agentops/dsh-browser
 ```
 
-本组合包面向 DeepSeek Harness `0.2.2-rc.3`，`engines.dsh` 声明为 `>=0.2.2-rc.3 <0.3.0`。安装需要 Node.js `24.9.0` 或更高版本以及 pnpm。
+本组合包面向 DeepSeek Harness `0.3.0-rc.5`，`engines.dsh` 声明为 `>=0.3.0-rc.5 <0.4.0`。安装需要 Node.js `^24.22.3 || >=26.13.1` 以及 pnpm。
 
 ## 配置与安全
 

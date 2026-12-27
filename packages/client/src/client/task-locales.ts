@@ -1,6 +1,6 @@
 /** `agentopsTasks` dictionaries for the task management menu group. */
 
-import type {} from '@deepseek-ai/dsh-client-ui-slots'
+import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 
 /** Dictionary namespace owned by the task management group. */
 export const TASKS_NS = 'agentopsTasks'
@@ -21,7 +21,7 @@ export const zh = {
 /** Task-menu namespace key union. */
 export type TaskMenuKey = keyof typeof zh
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Task management menu copy. */
     agentopsTasks: TaskMenuKey

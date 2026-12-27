@@ -5,18 +5,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 
 import { Context } from '@deepseek-ai/cordis'
-import { BrowserAuth } from '@deepseek-ai/dsh-client-connection/src/browser-auth.ts'
-import { HostConnectionService } from '@deepseek-ai/dsh-client-connection'
-import { CredentialProvider } from '@deepseek-ai/dsh-credentials'
-import type {
-  CredentialInfo,
-  CredentialKey,
-  CredentialRecord,
-  CredentialRecordEntry,
-  CredentialRecordInfo,
-  CredentialRef,
-  ResolvedCredential,
-} from '@deepseek-ai/dsh-credentials'
+import { ConnectionAuthentication, HostConnectionService } from '@deepseek-ai/dsh-client-connection'
 import { WorkflowCatalogService } from '@agentops/dsh-workflow-catalog'
 
 import { apply } from '../src/dsh.ts'
@@ -106,55 +95,6 @@ interface RunDetailWire {
   }[]
 }
 
-class TestCredentials extends CredentialProvider {
-  record: CredentialRecord | undefined
-
-  override resolve(_ref: CredentialRef): Promise<ResolvedCredential | undefined> {
-    return Promise.resolve(undefined)
-  }
-
-  override describe(_ref: CredentialRef): Promise<CredentialInfo> {
-    return Promise.resolve({ configured: false, writable: true })
-  }
-
-  override set(_ref: CredentialRef, _value: string): Promise<void> {
-    return Promise.resolve()
-  }
-
-  override unset(_ref: CredentialRef): Promise<void> {
-    return Promise.resolve()
-  }
-
-  override readRecord(_key: CredentialKey): Promise<CredentialRecord | undefined> {
-    return Promise.resolve(this.record)
-  }
-
-  override describeRecord(_key: CredentialKey): Promise<CredentialRecordInfo> {
-    return Promise.resolve(this.record === undefined
-      ? { configured: false, writable: true }
-      : { configured: true, kind: this.record.kind, writable: true })
-  }
-
-  override listRecords(): Promise<readonly CredentialRecordEntry[]> {
-    return Promise.resolve([])
-  }
-
-  override async modifyRecord(
-    _key: CredentialKey,
-    mutate: (current: CredentialRecord | undefined) => Promise<CredentialRecord | undefined>,
-  ): Promise<CredentialRecord | undefined> {
-    const next = await mutate(this.record)
-    if (next !== undefined) this.record = next
-    return this.record
-  }
-
-  override deleteRecord(_key: CredentialKey): Promise<void> {
-    this.record = undefined
-    return Promise.resolve()
-  }
-
-}
-
 function state(
   runId: string,
   startedAt: string,
@@ -213,12 +153,10 @@ async function mountedEnvironment(dbPath: string): Promise<{
   dispose: () => Promise<void>
 }> {
   const root = new Context()
-  const credentialFiber = root.plugin((ctx) => { new TestCredentials(ctx) })
-  await credentialFiber.await()
-  const credentials = root.get('credentials')
-  if (credentials === undefined) throw new Error('credentials service missing')
-  const auth = await BrowserAuth.create(root, credentials, 30)
-  const connectionFiber = root.plugin((ctx) => { new HostConnectionService(ctx, [], auth) })
+  const connectionFiber = root.plugin((ctx) => {
+    new ConnectionAuthentication(ctx)
+    new HostConnectionService(ctx, [])
+  })
   await connectionFiber.await()
   const connection = root.get('connection')
   if (connection === undefined) throw new Error('connection service missing')
@@ -237,7 +175,6 @@ async function mountedEnvironment(dbPath: string): Promise<{
     dispose: async () => {
       await applicationFiber.dispose()
       await connectionFiber.dispose()
-      await credentialFiber.dispose()
     },
   }
 }

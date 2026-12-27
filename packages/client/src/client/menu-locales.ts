@@ -1,6 +1,6 @@
 /** `agentopsMenu` dictionaries for the AgentOps sidebar sections and entries. */
 
-import type {} from '@deepseek-ai/dsh-client-ui-slots'
+import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 
 /** Dictionary namespace owned by the AgentOps sidebar menu. */
 export const MENU_NS = 'agentopsMenu'
@@ -28,7 +28,7 @@ export const zh = {
 /** Menu namespace key union. */
 export type MenuKey = keyof typeof zh
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** AgentOps sidebar menu copy. */
     agentopsMenu: MenuKey

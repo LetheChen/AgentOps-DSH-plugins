@@ -17,10 +17,15 @@ Initial standalone AgentOps community plugin release for DeepSeek Harness.
 - README screenshots and `screenshots.json` for community storefronts.
 - Tests for bootstrap seeding, knowledge synchronization, bundle manifests, generated Agent personas, client panels, and individual packages.
 
+### Changed
+
+- Updated every `@deepseek-ai/*` dependency and peer to `0.3.0-rc.5`, Cordis to `~4.2.1`, and Schemastery to `~3.20.1`.
+- Adapted to DSH 0.3 tool executions (`toolStep`), session-projection prerequisites, `@deepseek-ai/dsh-tool-registry-native`, and the 0.3 client module loader: client imports use the `/client` subpaths of `dsh-client-ui-primitives` and `dsh-client-ui-slots`, externalized in the bundle, with source aliases for Vitest.
+
 ### Compatibility
 
-- Verified against DeepSeek Harness `0.2.2-rc.3`; `engines.dsh` declares `>=0.2.2-rc.3 <0.3.0`.
-- Requires Node.js `>=24.9.0` and pnpm for DSH plugin installation.
+- Verified against DeepSeek Harness `0.3.0-rc.5`; `engines.dsh` declares `>=0.3.0-rc.5 <0.4.0`.
+- Requires Node.js `^24.22.3 || >=26.13.1` and pnpm for DSH plugin installation.
 
 ### Notes
 

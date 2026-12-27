@@ -5,7 +5,7 @@
  */
 
 import { useEffect, useMemo, useRef, type ChangeEvent, type KeyboardEvent, type ReactElement } from 'react'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots'
+import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
 
 import type { WorkflowIssue } from './workflow-editor-api.js'
 import { insertSpaces, isSaveShortcut, sourceRangeForIssue } from './workflow-editor-logic.js'

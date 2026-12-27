@@ -30,8 +30,8 @@ AgentOps 是面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-ha
 
 ## 环境要求
 
-- DeepSeek Harness `0.2.2-rc.3`（`engines.dsh` 声明为 `>=0.2.2-rc.3 <0.3.0`；当前验证版本为 `0.2.2-rc.3`）。
-- Node.js `24.9.0` 或更高版本。
+- DeepSeek Harness `0.3.0-rc.5`（`engines.dsh` 声明为 `>=0.3.0-rc.5 <0.4.0`；当前验证版本为 `0.3.0-rc.5`）。
+- Node.js `^24.22.3` 或 `>=26.13.1`（与 DSH `0.3.0-rc.5` 的要求一致）。
 - `pnpm` 已加入 `PATH`，供 DSH 插件管理命令使用。
 - DSH 的 `web` profile（`@deepseek-ai/dsh-base` + `@deepseek-ai/dsh-web-app`），因为本组合包提供 Web 面板与 preset 行。
 

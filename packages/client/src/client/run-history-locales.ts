@@ -1,6 +1,6 @@
 /** `agentopsRuns` dictionaries for the read-only run history panel. */
 
-import type {} from '@deepseek-ai/dsh-client-ui-slots'
+import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 
 /** Dictionary namespace owned by the run history panel. */
 export const RUNS_NS = 'agentopsRuns'
@@ -68,7 +68,7 @@ export const zh = {
 /** Run-history namespace key union. */
 export type RunHistoryKey = keyof typeof zh
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Read-only run history copy. */
     agentopsRuns: RunHistoryKey

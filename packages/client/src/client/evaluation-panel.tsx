@@ -21,7 +21,7 @@ import {
   IconWarningTriangleOutlineRegular,
   Input,
   Tag,
-} from '@deepseek-ai/dsh-client-ui-primitives'
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useCallback, useEffect, useMemo, useState, type ReactElement } from 'react'
 
 import {

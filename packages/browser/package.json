@@ -29,8 +29,8 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-browser-use": "0.2.2-rc.3",
-    "@deepseek-ai/dsh-experimental-browser-use-chrome-devtools-mcp": "0.2.2-rc.3"
+    "@deepseek-ai/dsh-browser-use": "0.3.0-rc.5",
+    "@deepseek-ai/dsh-experimental-browser-use-chrome-devtools-mcp": "0.3.0-rc.5"
   },
   "dsh": {
     "manifestVersion": 1,
@@ -42,8 +42,8 @@
     }
   },
   "engines": {
-    "node": ">=24.9.0",
-    "dsh": ">=0.2.2-rc.3 <0.3.0"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": ">=0.3.0-rc.5 <0.4.0"
   },
   "publishConfig": {
     "access": "public"

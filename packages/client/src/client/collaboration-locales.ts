@@ -1,6 +1,6 @@
 /** `agentopsCollaboration` dictionaries for the persisted-run collaboration panel. */
 
-import type {} from '@deepseek-ai/dsh-client-ui-slots'
+import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 
 /** Dictionary namespace owned by the collaboration panel. */
 export const COLLAB_NS = 'agentopsCollaboration'
@@ -166,7 +166,7 @@ export const zh = {
 /** Collaboration namespace key union. */
 export type CollaborationKey = keyof typeof zh
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Persisted-run collaboration copy. */
     agentopsCollaboration: CollaborationKey

@@ -13,10 +13,11 @@ import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Group from '@deepseek-ai/cordis-plugin-group'
 import LlmRuntime from '@deepseek-ai/dsh-llm'
 import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
+import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
 import AgentRegistry from '@deepseek-ai/dsh-agent'
 import AgentLoop from '@deepseek-ai/dsh-agent-loop'
 import AgentPresets from '@deepseek-ai/dsh-agent-preset-registry'
@@ -32,10 +33,11 @@ async function build(): Promise<Context> {
   ctx.loader.builtins.group = Group
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(SessionStore)
+  await ctx.plugin(PersistedSessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt, { personaPrefix: '' })
   await ctx.plugin(ToolRuntime)
-  await ctx.plugin(NativeToolExecutor)
+  await ctx.plugin(NativeToolRegistry)
   await ctx.plugin(AgentRegistry)
   await ctx.plugin(AgentLoop, { agents: [] })
   await ctx.plugin(AgentPresets, { default: 'smoke' })
@@ -64,8 +66,8 @@ async function main(): Promise<void> {
 
   // ── K1：preset scope 的工具清单 ─────────────────────────────
   await using lease = await ctx.agentPresets.acquireScope('smoke')
-  const scoped = tools.schemas(lease.key).map(schema => schema.name).sort()
-  const global = tools.schemas(undefined).map(schema => schema.name).sort()
+  const scoped = tools.getAll(lease.key).map(definition => definition.name).sort()
+  const global = tools.getAll(undefined).map(definition => definition.name).sort()
   check('K1a 宿主平面可读 preset scope 的工具', scoped.join(',') === 'alpha,beta', `schemas(lease.key) = [${scoped.join(', ')}]`)
   check('K1b 租约 key 不含全局层', global.length === 0, `schemas(undefined) = [${global.join(', ')}]`)
   check('K1c 组合可枚举（不建 Agent 也有行）',

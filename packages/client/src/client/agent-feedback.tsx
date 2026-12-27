@@ -1,8 +1,8 @@
 /** Agent-operation feedback rendered in the application overlay. */
 import type { Context } from '@deepseek-ai/cordis'
 import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { IconWarningOutlineRegular, Toast } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { InjectFace } from '@deepseek-ai/dsh-client-ui-slots'
+import { IconWarningOutlineRegular, Toast } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { InjectFace } from '@deepseek-ai/dsh-client-ui-slots/client'
 
 /** Localized transient Agent-operation notice. */
 export interface AgentFeedbackNotice {

@@ -1,6 +1,6 @@
 /** `agentopsAgents` dictionaries for the Agent management surface. */
 
-import type {} from '@deepseek-ai/dsh-client-ui-slots'
+import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 
 import { de } from './de.js'
 import { en } from './en.js'
@@ -14,7 +14,7 @@ import { zh, type AgentKey } from './zh.js'
 /** Dictionary namespace owned by Agent management. */
 export const AGENTS_NS = 'agentopsAgents'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Agent catalogue and editor copy. */
     agentopsAgents: AgentKey

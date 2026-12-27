@@ -1,6 +1,6 @@
 /** `agentopsEvaluation` dictionaries for the evaluation panel. */
 
-import type {} from '@deepseek-ai/dsh-client-ui-slots'
+import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 
 import { de } from './de.js'
 import { en } from './en.js'
@@ -14,7 +14,7 @@ import { zh, type EvaluationKey } from './zh.js'
 /** Dictionary namespace owned by the evaluation panel. */
 export const EVALUATION_NS = 'agentopsEvaluation'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Evaluation dashboard copy. */
     agentopsEvaluation: EvaluationKey

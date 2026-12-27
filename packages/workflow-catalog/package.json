@@ -28,12 +28,12 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "4.1.0"
+    "@deepseek-ai/cordis": "~4.2.1"
   },
   "devDependencies": {
     "@agentops/dsh-contracts": "workspace:*",
     "@agentops/dsh-workflow-compiler": "workspace:*",
-    "@deepseek-ai/cordis": "4.1.0",
+    "@deepseek-ai/cordis": "4.2.1",
     "tsx": "^4.20.6",
     "typescript": "^5.9.2"
   },

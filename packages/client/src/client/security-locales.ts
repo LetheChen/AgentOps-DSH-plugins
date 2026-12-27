@@ -1,6 +1,6 @@
 /** `agentopsSecurity` dictionaries for the read-only security administration pages. */
 
-import type {} from '@deepseek-ai/dsh-client-ui-slots'
+import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 
 /** Dictionary namespace owned by the security administration pages. */
 export const SECURITY_NS = 'agentopsSecurity'
@@ -64,7 +64,7 @@ export const zh = {
 /** Security namespace key union. */
 export type SecurityKey = keyof typeof zh
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Read-only security administration copy. */
     agentopsSecurity: SecurityKey

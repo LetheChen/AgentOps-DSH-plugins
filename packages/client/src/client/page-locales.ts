@@ -3,7 +3,7 @@
  * generative-UI pages, plus the shared page shell copy they reuse.
  */
 
-import type {} from '@deepseek-ai/dsh-client-ui-slots'
+import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 
 /** Dictionary namespace owned by the credential, replay, and generative-UI pages. */
 export const PAGE_NS = 'agentopsPage'
@@ -131,7 +131,7 @@ export const zh = {
 /** Page namespace key union. */
 export type PageKey = keyof typeof zh
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Credential, session-replay, and generative-UI page copy. */
     agentopsPage: PageKey

@@ -127,7 +127,7 @@ async function callBrowser(
     }],
     signal: exec.signal,
     agent,
-    ...exec.toolSet === undefined ? {} : { toolSet: exec.toolSet },
+    ...exec.toolStep === undefined ? {} : { toolStep: exec.toolStep },
   })
   const result = batch.results[0]?.result
   if (result === undefined) throw new Error(`browser tool ${toolName} returned no result`)

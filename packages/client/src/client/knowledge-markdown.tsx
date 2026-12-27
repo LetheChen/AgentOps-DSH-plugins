@@ -5,7 +5,7 @@
 
 import type { ReactElement } from 'react'
 
-import { MarkdownText, type MarkdownLabels } from '@deepseek-ai/dsh-client-ui-primitives'
+import { MarkdownText, type MarkdownLabels } from '@deepseek-ai/dsh-client-ui-primitives/client'
 
 const LABELS = {
   code: {

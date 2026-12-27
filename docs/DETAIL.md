@@ -39,7 +39,7 @@ The optional browser layer is separate:
 dsh plugin --profile web add @agentops/dsh-browser
 ```
 
-The bundle targets DeepSeek Harness `0.2.2-rc.3` and declares `engines.dsh` as `>=0.2.2-rc.3 <0.3.0`. Node.js `24.9.0` or newer and pnpm are required for installation.
+The bundle targets DeepSeek Harness `0.3.0-rc.5` and declares `engines.dsh` as `>=0.3.0-rc.5 <0.4.0`. Node.js `^24.22.3 || >=26.13.1` and pnpm are required for installation.
 
 ## Configuration and safety
 

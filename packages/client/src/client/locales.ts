@@ -1,6 +1,6 @@
 /** `agentopsWorkflows` dictionaries for the workflow catalog and YAML editor. */
 
-import type {} from '@deepseek-ai/dsh-client-ui-slots'
+import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 
 /** Dictionary namespace owned by the workflow panel. */
 export const NS = 'agentopsWorkflows'
@@ -398,7 +398,7 @@ export const zh = {
 /** Workflow namespace key union. */
 export type WorkflowKey = keyof typeof zh
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Workflow catalog and YAML editor copy. */
     agentopsWorkflows: WorkflowKey

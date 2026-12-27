@@ -19,8 +19,8 @@ import {
   type ReactNode,
 } from 'react'
 import { flushSync } from 'react-dom'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots'
-import { Button, Menu, MenuItemButton, Modal, type MenuEntry } from '@deepseek-ai/dsh-client-ui-primitives'
+import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { Button, Menu, MenuItemButton, Modal, type MenuEntry } from '@deepseek-ai/dsh-client-ui-primitives/client'
 
 import {
   CollaborationRequestError,

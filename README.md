@@ -30,8 +30,8 @@ This is an independent community project, not an official DeepSeek AI release. I
 
 ## Requirements
 
-- DeepSeek Harness `0.2.2-rc.3` (`engines.dsh` declares `>=0.2.2-rc.3 <0.3.0`; the package is verified against `0.2.2-rc.3`).
-- Node.js `24.9.0` or newer.
+- DeepSeek Harness `0.3.0-rc.5` (`engines.dsh` declares `>=0.3.0-rc.5 <0.4.0`; the package is verified against `0.3.0-rc.5`).
+- Node.js `^24.22.3` or `>=26.13.1` (the range DSH `0.3.0-rc.5` supports).
 - `pnpm` available on `PATH` for DSH plugin operations.
 - The DSH `web` profile (`@deepseek-ai/dsh-base` + `@deepseek-ai/dsh-web-app`), because this bundle contributes Web panels and preset rows.
 
