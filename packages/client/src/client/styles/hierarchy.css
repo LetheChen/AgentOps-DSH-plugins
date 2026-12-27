@@ -1,0 +1,83 @@
+/*
+ * Hierarchical sidebar group overview pages.
+ *
+ * The DSH sidebar owns its row styling. This file only adds the landing grid
+ * shown when a top-level AgentOps group row is selected.
+ */
+
+.ao-group-page {
+  gap: 16px;
+}
+
+.ao-group-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.ao-group-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  width: 100%;
+  padding: 16px 18px;
+  border: 0.5px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+}
+
+.ao-group-card:hover {
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 6%, var(--color-bg-surface));
+  transform: translateY(-1px);
+}
+
+.ao-group-card:focus-visible {
+  outline: 2px solid var(--color-primary-soft);
+  outline-offset: 2px;
+}
+
+.ao-group-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--color-primary-tint);
+  color: var(--color-primary-soft);
+}
+
+.ao-group-card-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.ao-group-card-arrow {
+  flex: none;
+  color: var(--color-text-tertiary);
+  font-size: 16px;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ao-group-card {
+    transition: none;
+  }
+
+  .ao-group-card:hover {
+    transform: none;
+  }
+}

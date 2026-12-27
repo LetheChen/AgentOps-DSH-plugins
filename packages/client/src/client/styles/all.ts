@@ -24,6 +24,7 @@ import starmap from './starmap.css?inline'
 import taskCenter from './task-center.css?inline'
 import memoryNebula from './memory-nebula.css?inline'
 import pageShell from './page-shell.css?inline'
+import hierarchy from './hierarchy.css?inline'
 import pages from './pages.css?inline'
 import runLog from './run-log.css?inline'
 import evaluation from './evaluation.css?inline'
@@ -46,6 +47,7 @@ const SHEETS: Record<string, string> = {
   'agentops/task-center': taskCenter,
   'agentops/memory-nebula': memoryNebula,
   'agentops/page-shell': pageShell,
+  'agentops/hierarchy': hierarchy,
   'agentops/pages': pages,
   'agentops/run-log': runLog,
   'agentops/evaluation': evaluation,

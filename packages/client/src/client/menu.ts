@@ -285,3 +285,17 @@ export const AGENTOPS_MENU_ROWS: readonly AgentOpsMenuRow[] = [
     icon: 'schedules',
   },
 ]
+/** Prefix for the main-panel id that opens a section overview. */
+export const AGENTOPS_GROUP_PANEL_PREFIX = 'agentops-group-'
+
+/** Resolve the main-panel id for a section overview. */
+export function agentOpsGroupPanelId(sectionId: string): string {
+  return `${AGENTOPS_GROUP_PANEL_PREFIX}${sectionId}`
+}
+
+/** Rows of one section in their intended display order. */
+export function agentOpsRowsOfSection(sectionId: string): readonly AgentOpsMenuRow[] {
+  return AGENTOPS_MENU_ROWS
+    .filter(row => row.section === sectionId)
+    .sort((left, right) => left.order - right.order)
+}

@@ -3,6 +3,9 @@ import { describe, expect, it } from 'vitest'
 import {
   AGENTOPS_MENU_ROWS,
   AGENTOPS_MENU_SECTIONS,
+  AGENTOPS_GROUP_PANEL_PREFIX,
+  agentOpsGroupPanelId,
+  agentOpsRowsOfSection,
   type AgentOpsMenuRow,
 } from '../src/client/menu.js'
 
@@ -103,5 +106,48 @@ describe('AgentOps sidebar menu', () => {
       ...AGENTOPS_MENU_ROWS.filter(row => row.section === undefined).map(row => row.order),
     ].sort((a, b) => a - b)
     expect(topLevel).toEqual([50, 51, 52.5, 53, 56.5, 57.5, 59])
+  })
+})
+
+describe('AgentOps sidebar hierarchy', () => {
+  it('derives one distinct overview panel id per section', () => {
+    const panelIds = AGENTOPS_MENU_SECTIONS.map(section => agentOpsGroupPanelId(section.id))
+    expect(new Set(panelIds).size).toBe(panelIds.length)
+    for (const panelId of panelIds) {
+      expect(panelId.startsWith(AGENTOPS_GROUP_PANEL_PREFIX)).toBe(true)
+    }
+  })
+
+  it('never collides overview panel ids with page panel ids', () => {
+    const rowIds = new Set(AGENTOPS_MENU_ROWS.map(row => row.id))
+    for (const section of AGENTOPS_MENU_SECTIONS) {
+      expect(rowIds.has(agentOpsGroupPanelId(section.id))).toBe(false)
+    }
+  })
+
+  it('returns section rows in ascending order regardless of table position', () => {
+    expect(agentOpsRowsOfSection('capability-center').map(row => [row.id, row.order])).toEqual([
+      ['agentops-capability', 52.6],
+      ['agentops-skills', 52.62],
+      ['agentops-logs', 52.65],
+      ['agentops-deployments', 52.66],
+      ['agentops-schedules', 52.7],
+    ])
+    expect(agentOpsRowsOfSection('agent-management').map(row => [row.id, row.order])).toEqual([
+      ['agentops-collaboration', 52],
+      ['agentops-workflows', 53],
+      ['agentops-agents', 54],
+    ])
+  })
+
+  it('partitions the sectioned rows across the declared sections', () => {
+    const sectioned = AGENTOPS_MENU_ROWS.filter(row => row.section !== undefined)
+    const assigned = AGENTOPS_MENU_SECTIONS.flatMap(section => agentOpsRowsOfSection(section.id))
+    expect(assigned).toHaveLength(sectioned.length)
+    expect(new Set(assigned.map(row => row.id))).toEqual(new Set(sectioned.map(row => row.id)))
+  })
+
+  it('returns no rows for an unknown section', () => {
+    expect(agentOpsRowsOfSection('not-a-section')).toEqual([])
   })
 })

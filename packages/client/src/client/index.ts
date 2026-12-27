@@ -15,7 +15,7 @@ import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-slots'
 import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
-import type { ReactElement } from 'react'
+import { createElement, type ReactElement } from 'react'
 
 import { KnowledgeIcon, KnowledgePanel } from './knowledge-panel.tsx'
 import './styles/all.ts'
@@ -72,6 +72,7 @@ import { SchedulesIcon, SchedulesPanel } from './schedules-panel.tsx'
 import { SkillsIcon, SkillsPanel } from './skills-panel.tsx'
 import { WorkflowsIcon, WorkflowsPanel } from './workflows-panel.tsx'
 import { AgentOpsIcon, AgentOpsPanel } from './panel.tsx'
+import { AgentOpsGroupPanel, type AgentOpsGroupCard } from './group-panel.tsx'
 import { de, en, es, fr, ja, NS, pt, ru, zh } from './locales.js'
 import {
   AGENTS_NS,
@@ -142,6 +143,15 @@ import {
 } from './task-locales.js'
 import {
   AGENTOPS_MENU_ROWS,
+  AGENTOPS_MENU_SECTIONS,
+  AGENT_MANAGEMENT_SECTION_ID,
+  CAPABILITY_CENTER_SECTION_ID,
+  TASK_MANAGEMENT_SECTION_ID,
+  EVALUATION_CENTER_SECTION_ID,
+  OBSERVABILITY_SECTION_ID,
+  SECURITY_MANAGEMENT_SECTION_ID,
+  agentOpsGroupPanelId,
+  agentOpsRowsOfSection,
   type AgentOpsMenuIcon,
   type AgentOpsMenuLabel,
 } from './menu.js'
@@ -511,7 +521,48 @@ export function apply(ctx: Context): void {
       case 'agentopsEvaluation': return evaluationT(label.key)
     }
   }
-  for (const row of AGENTOPS_MENU_ROWS) {
+  const groupProjects = AGENTOPS_MENU_SECTIONS.map(section => ({
+    section,
+    panelId: agentOpsGroupPanelId(section.id),
+    rows: agentOpsRowsOfSection(section.id),
+  }))
+  const sectionByPanelId = new Map<string, string>()
+  for (const group of groupProjects) {
+    sectionByPanelId.set(group.panelId, group.section.id)
+    for (const row of group.rows) sectionByPanelId.set(row.id, group.section.id)
+  }
+
+  const groupIcons: Readonly<Record<string, PanelIcon>> = {
+    [AGENT_MANAGEMENT_SECTION_ID]: AgentsIcon,
+    [CAPABILITY_CENTER_SECTION_ID]: AgentOpsIcon,
+    [TASK_MANAGEMENT_SECTION_ID]: TaskListIcon,
+    [EVALUATION_CENTER_SECTION_ID]: EvaluationIcon,
+    [OBSERVABILITY_SECTION_ID]: MonitorIcon,
+    [SECURITY_MANAGEMENT_SECTION_ID]: SecurityIcon,
+  }
+  const childIcon = (Icon: PanelIcon): PanelIcon => function AgentOpsChildIcon({ size }) {
+    return createElement(Icon, { size: size === undefined ? 14 : Math.max(12, size - 2) })
+  }
+
+  for (const group of groupProjects) {
+    const groupPanelId = group.panelId as MainPanelId
+    ctx.slots.inject('main', () => ctx.slots.register({
+      name: 'main',
+      key: groupPanelId,
+      locale: MENU_NS,
+      inject: () => ({
+        title: () => resolveLabel(group.section.label),
+        cards: group.rows.map((row): AgentOpsGroupCard => ({
+          id: row.id,
+          label: () => resolveLabel(row.label),
+          icon: icons[row.icon],
+        })),
+        openPanel: (id: string) => { ctx.layout.selectPanel(id as MainPanelId) },
+      }),
+    }, AgentOpsGroupPanel))
+  }
+
+  for (const row of AGENTOPS_MENU_ROWS.filter(row => row.section === undefined)) {
     ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
       name: 'sidebar.panellist',
       id: row.id,
@@ -519,6 +570,51 @@ export function apply(ctx: Context): void {
       label: () => resolveLabel(row.label),
     }, icons[row.icon]))
   }
+
+  let expandedSectionId: string | null = null
+  const childDisposers = new Map<string, () => void>()
+  const clearChildren = (): void => {
+    for (const dispose of childDisposers.values()) dispose()
+    childDisposers.clear()
+  }
+  const syncExpandedSection = (): void => {
+    const activePanelId = ctx.layout.panelInfo.getSnapshot().activePanelId
+    const nextSectionId = activePanelId === null ? null : sectionByPanelId.get(activePanelId) ?? null
+    if (nextSectionId === expandedSectionId) return
+    clearChildren()
+    expandedSectionId = nextSectionId
+    if (nextSectionId === null) return
+    const group = groupProjects.find(candidate => candidate.section.id === nextSectionId)
+    if (group === undefined) return
+    for (const [index, row] of group.rows.entries()) {
+      const dispose = ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
+        name: 'sidebar.panellist',
+        id: row.id,
+        order: group.section.order + (index + 1) * 0.01,
+        label: () => `\u00a0\u00a0\u00a0\u00a0↳ ${resolveLabel(row.label)}`,
+      }, childIcon(icons[row.icon])))
+      childDisposers.set(row.id, dispose)
+    }
+  }
+
+  for (const group of groupProjects) {
+    const icon = groupIcons[group.section.id] ?? AgentOpsIcon
+    ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
+      name: 'sidebar.panellist',
+      id: group.panelId,
+      order: group.section.order,
+      label: () => `${expandedSectionId === group.section.id ? '▾' : '▸'} ${resolveLabel(group.section.label)}`,
+    }, icon))
+  }
+
+  ctx.effect(() => {
+    syncExpandedSection()
+    const unsubscribe = ctx.layout.panelInfo.subscribe(syncExpandedSection)
+    return () => {
+      unsubscribe()
+      clearChildren()
+    }
+  }, 'agentops-client: hierarchical sidebar')
 
   // Right-sidebar generative-UI screen: optional, so it is gated on its own
   // services rather than added to this plugin's `inject` (a missing sidebar must

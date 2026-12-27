@@ -7,6 +7,7 @@ export const MENU_NS = 'agentopsMenu'
 
 /** Simplified Chinese dictionary (the key-set source of truth). */
 export const zh = {
+  'group.description': '选择要打开的功能页面。',
   'section.systemSettings': '系统设置',
   'section.capabilityCenter': '能力中心',
   'section.observability': '运行监控',
@@ -36,6 +37,7 @@ declare module '@deepseek-ai/dsh-client-ui-slots' {
 
 /** English dictionary, checked complete against the Chinese key set. */
 export const en = {
+  'group.description': 'Choose a page to open.',
   'section.systemSettings': 'System settings',
   'section.capabilityCenter': 'Capabilities',
   'section.observability': 'Operations',
@@ -55,6 +57,7 @@ export const en = {
 
 /** Japanese dictionary, checked complete against the Chinese key set. */
 export const ja = {
+  'group.description': '開くページを選択してください。',
   'section.systemSettings': 'システム設定',
   'section.capabilityCenter': '機能センター',
   'section.observability': '実行監視',
@@ -74,6 +77,7 @@ export const ja = {
 
 /** Spanish dictionary, checked complete against the Chinese key set. */
 export const es = {
+  'group.description': 'Elija una página para abrir.',
   'section.systemSettings': 'Ajustes del sistema',
   'section.capabilityCenter': 'Centro de capacidades',
   'section.observability': 'Supervisión',
@@ -93,6 +97,7 @@ export const es = {
 
 /** French dictionary, checked complete against the Chinese key set. */
 export const fr = {
+  'group.description': 'Choisissez une page à ouvrir.',
   'section.systemSettings': 'Paramètres système',
   'section.capabilityCenter': 'Centre de capacités',
   'section.observability': 'Supervision',
@@ -112,6 +117,7 @@ export const fr = {
 
 /** German dictionary, checked complete against the Chinese key set. */
 export const de = {
+  'group.description': 'Wählen Sie eine Seite zum Öffnen.',
   'section.systemSettings': 'Systemeinstellungen',
   'section.capabilityCenter': 'Fähigkeitszentrum',
   'section.observability': 'Laufzeitüberwachung',
@@ -131,6 +137,7 @@ export const de = {
 
 /** Russian dictionary, checked complete against the Chinese key set. */
 export const ru = {
+  'group.description': 'Выберите страницу для открытия.',
   'section.systemSettings': 'Системные настройки',
   'section.capabilityCenter': 'Центр возможностей',
   'section.observability': 'Мониторинг',
@@ -150,6 +157,7 @@ export const ru = {
 
 /** Portuguese dictionary, checked complete against the Chinese key set. */
 export const pt = {
+  'group.description': 'Escolha uma página para abrir.',
   'section.systemSettings': 'Configurações do sistema',
   'section.capabilityCenter': 'Central de capacidades',
   'section.observability': 'Operações',
