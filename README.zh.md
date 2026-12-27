@@ -40,14 +40,16 @@ AgentOps 是面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-ha
 把 GitHub Release 的预构建压缩包安装到 DSH 的 Web profile：
 
 ```sh
-dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.1.0/agentops-dsh-bundle-0.1.0.tgz
+dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.2.0/agentops-dsh-bundle-0.2.0.tgz
 ```
 
 注册表版本发布后，也可以从 npm 安装同一个组合包：
 
 ```sh
-dsh plugin --profile web add @agentops-dsh/dsh-bundle
+dsh plugin --profile web add @agentops-dsh/dsh-bundle@0.2.0
 ```
+
+npm 上的组合包把组件包与运行时依赖一起打进发布产物，安装时无需批准依赖构建脚本。
 
 需要原生浏览器操作时，再安装可选的浏览器层：
 
@@ -160,7 +162,7 @@ node scripts/publish-workspace.mjs --dry-run
 node scripts/publish-workspace.mjs
 ```
 
-发布脚本会按依赖拓扑排序，发布所有 `@agentops-dsh/dsh-*` 组件，最后发布 `@agentops-dsh/dsh-bundle`。
+发布脚本会按依赖拓扑排序，发布所有 `@agentops-dsh/dsh-*` 组件，然后构建自包含的组合包 tarball，并以该 tarball 发布 `@agentops-dsh/dsh-bundle`，使注册表版本安装时无需批准依赖构建脚本。
 
 如果 npm 账号发布时需要一次性密码，可用 `--otp <code>` 传入。脚本会跳过 registry 中已存在的版本，因此因验证码过期而中断的运行会从下一个包继续：
 

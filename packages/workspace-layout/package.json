@@ -1,7 +1,7 @@
 {
   "name": "@agentops-dsh/dsh-workspace-layout",
   "description": "Canonical AgentOps workspace paths for agent and workflow artifacts.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": false,
   "type": "module",
   "main": "lib/index.js",

@@ -1,14 +1,5 @@
-#!/usr/bin/env node
-/**
- * Publish the AgentOps workspace packages in dependency order, then the root bundle.
- *
- * Pass --dry-run to validate packing and publish arguments without uploading.
- * Pass --otp <code> when the npm account requires a one-time password for
- * publishing. Live runs skip any package version already present in the
- * registry, so a run interrupted by an expired OTP resumes where it stopped.
- */
 import { spawnSync } from 'node:child_process'
-import { readdirSync, readFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '..')
@@ -36,6 +27,15 @@ function alreadyPublished(manifest) {
     ? spawnSync(process.env.ComSpec ?? 'cmd.exe', ['/d', '/s', '/c', `npm view ${spec} version`], { encoding: 'utf8' })
     : spawnSync('npm', ['view', spec, 'version'], { encoding: 'utf8' })
   return result.status === 0 && (result.stdout ?? '').trim() !== ''
+}
+
+function run(command, args, cwd) {
+  const result = spawnSync(command, args, { cwd, encoding: 'utf8', stdio: 'inherit' })
+  if (result.error !== undefined) throw result.error
+  if (result.status !== 0) {
+    console.error(`Command failed with exit code ${result.status}: ${command} ${args.join(' ')}`)
+    process.exit(result.status ?? 1)
+  }
 }
 
 const rootManifest = readJson(join(root, 'package.json'))
@@ -80,15 +80,16 @@ function visit(pkg) {
 
 for (const pkg of packages) visit(pkg)
 
-const target = [...order, { dir: root, manifest: rootManifest }]
+const components = order
 console.log(`Publish order (${dryRun ? 'dry run' : 'live'}):`)
-for (const [index, pkg] of target.entries()) {
+for (const [index, pkg] of components.entries()) {
   console.log(`  ${index + 1}. ${pkg.manifest.name}@${pkg.manifest.version}`)
 }
+console.log(`  ${components.length + 1}. ${rootManifest.name}@${rootManifest.version} (self-contained bundle)`)
 
 let published = 0
 let skipped = 0
-for (const pkg of target) {
+for (const pkg of components) {
   const spec = `${pkg.manifest.name}@${pkg.manifest.version}`
   if (!dryRun && alreadyPublished(pkg.manifest)) {
     console.log(`\n= ${spec} is already published; skipping`)
@@ -101,15 +102,28 @@ for (const pkg of target) {
   console.log(`\n> pnpm ${args.map(arg => arg === otp ? '<otp>' : arg).join(' ')}  (${pkg.dir})`)
   const command = process.platform === 'win32' ? (process.env.ComSpec ?? 'cmd.exe') : 'pnpm'
   const commandArgs = process.platform === 'win32' ? ['/d', '/s', '/c', `pnpm ${args.join(' ')}`] : args
-  const result = spawnSync(command, commandArgs, {
-    cwd: pkg.dir,
-    stdio: 'inherit',
-  })
-  if (result.error !== undefined) throw result.error
-  if (result.status !== 0) {
-    console.error(`Publish failed for ${spec} (exit ${result.status})`)
-    process.exit(result.status ?? 1)
-  }
+  run(command, commandArgs, pkg.dir)
+  published += 1
+}
+
+const bundleSpec = `${rootManifest.name}@${rootManifest.version}`
+if (!dryRun && alreadyPublished(rootManifest)) {
+  console.log(`\n= ${bundleSpec} is already published; skipping`)
+  skipped += 1
+} else if (dryRun) {
+  console.log('\n= dry run: would build the self-contained bundle tarball and publish it as ' + bundleSpec)
+} else {
+  const outDir = join(root, 'output', 'publish-bundle')
+  mkdirSync(outDir, { recursive: true })
+  console.log(`\n> node scripts/build-release-tarball.mjs --out ${outDir}`)
+  run(process.execPath, [join(root, 'scripts', 'build-release-tarball.mjs'), '--out', outDir], root)
+  const tarball = readdirSync(outDir).find(file => file.endsWith('.tgz'))
+  if (!tarball) throw new Error('The release builder produced no tarball')
+  const args = ['publish', join(outDir, tarball), '--access', 'public']
+  if (otp !== undefined) args.push('--otp', otp)
+  console.log(`\n> npm ${args.map(arg => arg === otp ? '<otp>' : arg).join(' ')}`)
+  run(process.platform === 'win32' ? (process.env.ComSpec ?? 'cmd.exe') : 'npm',
+    process.platform === 'win32' ? ['/d', '/s', '/c', `npm ${args.join(' ')}`] : args, root)
   published += 1
 }
 

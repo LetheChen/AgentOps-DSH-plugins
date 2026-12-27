@@ -40,14 +40,16 @@ This is an independent community project, not an official DeepSeek AI release. I
 Install the prebuilt release tarball into the DSH Web profile:
 
 ```sh
-dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.1.0/agentops-dsh-bundle-0.1.0.tgz
+dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.2.0/agentops-dsh-bundle-0.2.0.tgz
 ```
 
-Once the registry release is published, the same bundle installs from npm:
+The same bundle installs from npm:
 
 ```sh
-dsh plugin --profile web add @agentops-dsh/dsh-bundle
+dsh plugin --profile web add @agentops-dsh/dsh-bundle@0.2.0
 ```
+
+The npm bundle carries its component packages and runtime dependencies inside the published package, so the install needs no dependency build approval.
 
 Install the optional browser layer when native browser use is needed:
 
@@ -160,7 +162,7 @@ After authenticating with npm (`npm login`) in an account that can publish under
 node scripts/publish-workspace.mjs
 ```
 
-The publishing script sorts packages topologically, publishes every `@agentops-dsh/dsh-*` component, and then publishes `@agentops-dsh/dsh-bundle`.
+The publishing script sorts packages topologically and publishes every `@agentops-dsh/dsh-*` component. It then builds the self-contained bundle tarball and publishes that tarball as `@agentops-dsh/dsh-bundle`, so the registry release installs without dependency build approval.
 
 If the npm account requires a one-time password for publishing, pass it with `--otp <code>`. The script skips package versions that already exist in the registry, so a run interrupted by an expired code resumes from the next package:
 

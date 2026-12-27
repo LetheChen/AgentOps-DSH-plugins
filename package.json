@@ -1,6 +1,6 @@
 {
   "name": "@agentops-dsh/dsh-bundle",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "LetheChen",
   "description": "AgentOps community plugin bundle for DeepSeek Harness: knowledge spaces, DAG workflows, tasks, evaluation, deployment, channel gateways, and operational panels.",
   "private": false,

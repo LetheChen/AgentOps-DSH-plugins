@@ -1,7 +1,7 @@
 {
   "name": "@agentops-dsh/dsh-client",
   "description": "AgentOps client plugins: panels and status surfaces mounted into the DSH Web GUI.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": false,
   "type": "module",
   "main": "lib/index.js",

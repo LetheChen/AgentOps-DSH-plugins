@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.2.0
+
+First registry release of the standalone AgentOps community plugin for DeepSeek Harness.
+
+### Added
+
+- npm scope `@agentops-dsh` for every published package, with `@agentops-dsh/dsh-bundle` as the installable profile bundle.
+- Self-contained bundle publication: the published bundle carries its component packages and runtime dependencies inside the package, so `dsh plugin --profile web add @agentops-dsh/dsh-bundle@0.2.0` installs without dependency build approval.
+- Release tarball `v0.2.0` with the same self-contained layout for direct tarball installs.
+
+### Changed
+
+- The publishing script builds the self-contained bundle tarball and publishes that tarball as the root bundle, after the component packages.
+
+### Compatibility
+
+- Verified against DeepSeek Harness `0.3.0-rc.5`; `engines.dsh` declares `>=0.3.0-rc.5 <0.4.0`.
+- Requires Node.js `^24.22.3 || >=26.13.1` and pnpm for DSH plugin installation.
+
+
 ## 0.1.0
 
 Initial standalone AgentOps community plugin release for DeepSeek Harness.

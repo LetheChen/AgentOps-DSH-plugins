@@ -28,10 +28,10 @@ AgentOps 把 DeepSeek Harness 的 `web` profile 扩展为多智能体运维工�
 使用 GitHub Release 的预构建压缩包安装到 DSH Web profile：
 
 ```sh
-dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.1.0/agentops-dsh-bundle-0.1.0.tgz
+dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.2.0/agentops-dsh-bundle-0.2.0.tgz
 ```
 
-注册表版本发布后，也可以用 `dsh plugin --profile web add @agentops-dsh/dsh-bundle` 从 npm 安装。
+也可以用 `dsh plugin --profile web add @agentops-dsh/dsh-bundle@0.2.0` 从 npm 安装；发布产物已包含组件包与运行时依赖，安装时无需批准依赖构建脚本。
 
 可选的浏览器层单独安装：
 
