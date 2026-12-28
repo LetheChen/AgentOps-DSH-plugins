@@ -30,8 +30,8 @@ AgentOps 是面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-ha
 
 ## 环境要求
 
-- DeepSeek Harness `0.3.0-rc.5`（`engines.dsh` 声明为 `>=0.3.0-rc.5 <0.4.0`；当前验证版本为 `0.3.0-rc.5`）。
-- Node.js `^24.22.3` 或 `>=26.13.1`（与 DSH `0.3.0-rc.5` 的要求一致）。
+- DeepSeek Harness `0.4.0-rc.1`（`engines.dsh` 声明为 `>=0.4.0-rc.1 <0.5.0`；当前验证版本为 `0.4.0-rc.1`）。
+- Node.js `^24.22.3` 或 `>=26.13.1`（与 DSH `0.4.0-rc.1` 的要求一致）。
 - `pnpm` 已加入 `PATH`，供 DSH 插件管理命令使用。
 - DSH 的 `web` profile（`@deepseek-ai/dsh-base` + `@deepseek-ai/dsh-web-app`），因为本组合包提供 Web 面板与 preset 行。
 
@@ -40,13 +40,13 @@ AgentOps 是面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-ha
 把 GitHub Release 的预构建压缩包安装到 DSH 的 Web profile：
 
 ```sh
-dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.2.0/agentops-dsh-bundle-0.2.0.tgz
+dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.3.0/agentops-dsh-bundle-0.3.0.tgz
 ```
 
 注册表版本发布后，也可以从 npm 安装同一个组合包：
 
 ```sh
-dsh plugin --profile web add @agentops-dsh/dsh-bundle@0.2.0
+dsh plugin --profile web add @agentops-dsh/dsh-bundle@0.3.0
 ```
 
 npm 上的组合包把组件包与运行时依赖一起打进发布产物，安装时无需批准依赖构建脚本。

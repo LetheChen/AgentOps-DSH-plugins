@@ -30,8 +30,8 @@ This is an independent community project, not an official DeepSeek AI release. I
 
 ## Requirements
 
-- DeepSeek Harness `0.3.0-rc.5` (`engines.dsh` declares `>=0.3.0-rc.5 <0.4.0`; the package is verified against `0.3.0-rc.5`).
-- Node.js `^24.22.3` or `>=26.13.1` (the range DSH `0.3.0-rc.5` supports).
+- DeepSeek Harness `0.4.0-rc.1` (`engines.dsh` declares `>=0.4.0-rc.1 <0.5.0`; the package is verified against `0.4.0-rc.1`).
+- Node.js `^24.22.3` or `>=26.13.1` (the range DSH `0.4.0-rc.1` supports).
 - `pnpm` available on `PATH` for DSH plugin operations.
 - The DSH `web` profile (`@deepseek-ai/dsh-base` + `@deepseek-ai/dsh-web-app`), because this bundle contributes Web panels and preset rows.
 
@@ -40,13 +40,13 @@ This is an independent community project, not an official DeepSeek AI release. I
 Install the prebuilt release tarball into the DSH Web profile:
 
 ```sh
-dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.2.0/agentops-dsh-bundle-0.2.0.tgz
+dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.3.0/agentops-dsh-bundle-0.3.0.tgz
 ```
 
 The same bundle installs from npm:
 
 ```sh
-dsh plugin --profile web add @agentops-dsh/dsh-bundle@0.2.0
+dsh plugin --profile web add @agentops-dsh/dsh-bundle@0.3.0
 ```
 
 The npm bundle carries its component packages and runtime dependencies inside the published package, so the install needs no dependency build approval.

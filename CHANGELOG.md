@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.3.0
+
+Upgrade to DeepSeek Harness `0.4.0-rc.1`.
+
+### Changed
+
+- Every `@deepseek-ai/*` dependency and peer moved to `0.4.0-rc.1`, Cordis to `~4.3.0`, and Schemastery to `~3.21.0`.
+- `engines.dsh` is `>=0.4.0-rc.1 <0.5.0`.
+- Workflow agent nodes read the subagent's final assistant output: `structured_output` and `SubagentResult.structured` are gone in DSH 0.4, so node output is parsed from the final JSON reply and validated against the node's port schema.
+- Channel gateway Sessions take their starting directory from `workspaceRegistry.environments.mainDirectory(workspace.defaultEnvironmentId)`; `Workspace.path` no longer exists.
+
+### Compatibility
+
+- Verified against DeepSeek Harness `0.4.0-rc.1`; `engines.dsh` declares `>=0.4.0-rc.1 <0.5.0`.
+- Requires Node.js `^24.22.3 || >=26.13.1` and pnpm for DSH plugin installation.
+
+
 ## 0.2.0
 
 First registry release of the standalone AgentOps community plugin for DeepSeek Harness.

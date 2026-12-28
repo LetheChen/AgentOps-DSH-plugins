@@ -1,7 +1,7 @@
 {
   "name": "@agentops-dsh/dsh-browser",
   "description": "Optional AgentOps profile bundle that mounts DSH native browser-use with the Chrome DevTools MCP provider.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": false,
   "type": "module",
   "main": "lib/types/index.js",
@@ -29,8 +29,8 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-browser-use": "0.3.0-rc.5",
-    "@deepseek-ai/dsh-experimental-browser-use-chrome-devtools-mcp": "0.3.0-rc.5"
+    "@deepseek-ai/dsh-browser-use": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-experimental-browser-use-chrome-devtools-mcp": "0.4.0-rc.1"
   },
   "dsh": {
     "manifestVersion": 1,
@@ -43,7 +43,7 @@
   },
   "engines": {
     "node": "^24.22.3 || >=26.13.1",
-    "dsh": ">=0.3.0-rc.5 <0.4.0"
+    "dsh": ">=0.4.0-rc.1 <0.5.0"
   },
   "publishConfig": {
     "access": "public"

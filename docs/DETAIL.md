@@ -28,10 +28,10 @@ Default runtime data stays under `$DSH_HOME/agentops/`:
 Use the DSH Web profile with the prebuilt GitHub Release tarball:
 
 ```sh
-dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.2.0/agentops-dsh-bundle-0.2.0.tgz
+dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.3.0/agentops-dsh-bundle-0.3.0.tgz
 ```
 
-Install from npm with `dsh plugin --profile web add @agentops-dsh/dsh-bundle@0.2.0`; the published bundle carries its component packages and runtime dependencies, so the install needs no dependency build approval.
+Install from npm with `dsh plugin --profile web add @agentops-dsh/dsh-bundle@0.3.0`; the published bundle carries its component packages and runtime dependencies, so the install needs no dependency build approval.
 
 The optional browser layer is separate:
 
@@ -39,7 +39,7 @@ The optional browser layer is separate:
 dsh plugin --profile web add @agentops-dsh/dsh-browser
 ```
 
-The bundle targets DeepSeek Harness `0.3.0-rc.5` and declares `engines.dsh` as `>=0.3.0-rc.5 <0.4.0`. Node.js `^24.22.3 || >=26.13.1` and pnpm are required for installation.
+The bundle targets DeepSeek Harness `0.4.0-rc.1` and declares `engines.dsh` as `>=0.4.0-rc.1 <0.5.0`. Node.js `^24.22.3 || >=26.13.1` and pnpm are required for installation.
 
 ## Configuration and safety
 

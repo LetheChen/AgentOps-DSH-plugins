@@ -1,7 +1,7 @@
 {
   "name": "@agentops-dsh/dsh-workflow-catalog",
   "description": "Workflow definition catalogue for AgentOps: list, read, validate, compile, and compare-and-swap save.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": false,
   "type": "module",
   "main": "lib/types/index.js",
@@ -28,12 +28,12 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.2.1"
+    "@deepseek-ai/cordis": "~4.3.0"
   },
   "devDependencies": {
     "@agentops-dsh/dsh-contracts": "workspace:*",
     "@agentops-dsh/dsh-workflow-compiler": "workspace:*",
-    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/cordis": "4.3.0",
     "tsx": "^4.20.6",
     "typescript": "^5.9.2"
   },

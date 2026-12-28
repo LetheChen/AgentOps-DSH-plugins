@@ -1,7 +1,7 @@
 {
   "name": "@agentops-dsh/dsh-security",
   "description": "AgentOps security domain on DSH: users, roles, sessions, token usage and an audit trail in a fresh database.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": false,
   "type": "module",
   "main": "lib/types/index.js",
@@ -33,14 +33,14 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.2.1",
-    "@deepseek-ai/dsh-client-connection": "0.3.0-rc.5",
-    "@deepseek-ai/dsh-tools": "0.3.0-rc.5"
+    "@deepseek-ai/cordis": "~4.3.0",
+    "@deepseek-ai/dsh-client-connection": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-tools": "0.4.0-rc.1"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.2.1",
-    "@deepseek-ai/dsh-client-connection": "0.3.0-rc.5",
-    "@deepseek-ai/dsh-tools": "0.3.0-rc.5",
+    "@deepseek-ai/cordis": "4.3.0",
+    "@deepseek-ai/dsh-client-connection": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-tools": "0.4.0-rc.1",
     "tsx": "^4.20.6",
     "typescript": "^5.9.2"
   },

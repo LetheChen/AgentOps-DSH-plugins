@@ -146,7 +146,7 @@ export class ChannelSessionService extends Service {
     const workspace = await this.ctx.workspaceRegistry.create(input.workspacePath, input.title)
     const handle = await this.ctx.agents.create({
       sessionId,
-      meta: { cwd: workspace.path, agentPreset: preset.id },
+      meta: { cwd: this.ctx.workspaceRegistry.environments.mainDirectory(workspace.defaultEnvironmentId), agentPreset: preset.id },
       agentOptions,
       setup: async (agentCtx) => {
         await this.ctx.agentPresets.mount(agentCtx, preset.id)

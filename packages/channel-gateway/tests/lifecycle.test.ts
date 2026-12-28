@@ -117,8 +117,9 @@ void test('creates, mounts, attaches, titles, and permissions a new Session', as
   ctx.provide('workspaceRegistry', {
     archivedSessionIds: [],
     unarchiveSession: async () => undefined,
+    environments: { mainDirectory: () => 'C:/workspace/manager' },
     create: async () => ({
-      path: 'C:/workspace/manager',
+      defaultEnvironmentId: 'env-1',
       attachSession: async (id: string) => { attached.push(id) },
     }),
   } as never)

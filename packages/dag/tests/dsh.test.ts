@@ -54,7 +54,6 @@ nodes:
 /** Behaviour a fake subagent runtime reports for one activation. */
 type FakeBehaviour = (label: string, spec: SubagentActivationSpec) => {
   text?: string
-  structured?: unknown
   stop?: SubagentStopReason
   diagnostic?: string
 }
@@ -71,7 +70,7 @@ function fakeRuntime(
       labels.push(spec.label)
       prompts.push(spec.prompt.map(part => part.type === 'text' ? part.text : '').join('\n'))
       const outcome = behaviour(spec.label, spec)
-      const ports = spec.outputSchema?.required ?? []
+      const ports = promptPorts(prompts[prompts.length - 1] ?? '')
       const generatedText = JSON.stringify(Object.fromEntries(ports.map(port => [port, `done:${spec.label}`])))
       const text = outcome.text ?? generatedText
       return {
@@ -79,7 +78,6 @@ function fakeRuntime(
         result: Promise.resolve({
           output: text.length === 0 ? [] : [{ type: 'text', text }],
           stopReason: outcome.stop === undefined ? 'completed' : outcome.stop,
-          ...(outcome.structured === undefined ? {} : { structured: outcome.structured }),
           ...(outcome.diagnostic === undefined ? {} : { diagnostic: outcome.diagnostic }),
         }),
         dispose: async () => {},
@@ -87,6 +85,13 @@ function fakeRuntime(
     },
   })
   return { runtime, labels, prompts, specs }
+}
+
+/** Read the output port names the executor declares in the child prompt. */
+function promptPorts(prompt: string): string[] {
+  const match = /输出端口：([^。]+)。/.exec(prompt)
+  if (match === null || match[1] === '无') return []
+  return match[1].split(', ')
 }
 
 const parent = { session: { header: { id: 'session-test' } }, options: {} } as never
@@ -108,7 +113,7 @@ void test('nodePrompt 声明输出端口协议，并保留输入、上游 JSON �
   assert.match(text, /输出端口/)
   assert.match(text, /answer/)
   assert.match(text, /metadata/)
-  assert.match(text, /调用 structured_output 工具提交最终结果/)
+  assert.match(text, /最终回复必须是一个 JSON 对象/)
   assert.match(text, /运行输入/)
   assert.match(text, /迁移/)
   assert.match(text, /prev/)
@@ -149,19 +154,14 @@ void test('subagent 执行器：文本 JSON 形成端口对象，失败抛出诊
   }, { runId: 'r', inputs: {}, iteration: 1, upstream: {} })
   assert.deepEqual(outputs, { answer: 'done:a' })
   assert.deepEqual(ok.labels, ['a'])
-  assert.deepEqual(ok.specs[0]?.outputSchema, {
-    type: 'object',
-    properties: { answer: {} },
-    required: ['answer'],
-    additionalProperties: false,
-  })
+  assert.match(ok.prompts[0] ?? '', /输出端口：answer。/)
 
   const noPorts = await createSubagentExecutor(ok.runtime, {}, () => parent)(
     { id: 'empty', type: 'agent', agentRef: 'owner', after: [] },
     { runId: 'r', inputs: {}, iteration: 1, upstream: {} },
   )
   assert.deepEqual(noPorts, {})
-  assert.equal(ok.specs[1]?.outputSchema, undefined)
+  assert.match(ok.prompts[1] ?? '', /输出端口：无。/)
 
   const bad = fakeRuntime(() => ({ stop: 'error', diagnostic: '模型超时' }))
   const failing = createSubagentExecutor(bad.runtime, {}, () => parent)
@@ -171,11 +171,11 @@ void test('subagent 执行器：文本 JSON 形成端口对象，失败抛出诊
   )
 })
 
-void test('subagent 执行器：优先使用 structured，并拒绝缺端口、额外端口和非法 JSON', async () => {
-  const structured = fakeRuntime(() => ({ structured: { answer: 42 } }))
-  const structuredExecutor = createSubagentExecutor(structured.runtime, {}, () => parent)
-  assert.deepEqual(await structuredExecutor({
-    id: 'structured', type: 'agent', agentRef: 'owner', outputs: { answer: '' }, after: [],
+void test('subagent 执行器：拒绝缺端口、额外端口和非法 JSON', async () => {
+  const numeric = fakeRuntime(() => ({ text: '{"answer":42}' }))
+  const numericExecutor = createSubagentExecutor(numeric.runtime, {}, () => parent)
+  assert.deepEqual(await numericExecutor({
+    id: 'numeric', type: 'agent', agentRef: 'owner', outputs: { answer: '' }, after: [],
   }, { runId: 'r', inputs: {}, iteration: 1, upstream: {} }), { answer: 42 })
 
   const missing = fakeRuntime(() => ({ text: '{}' }))
@@ -203,7 +203,7 @@ void test('subagent 执行器：优先使用 structured，并拒绝缺端口、�
   )
 })
 
-void test('subagent 执行器：兼容未调用 structured_output 但文本端口合法的完成结果', async () => {
+void test('subagent 执行器：兼容 stopReason 为 error 但文本端口合法的结果', async () => {
   const fallback = fakeRuntime(() => ({ stop: 'error' }))
   const outputs = await createSubagentExecutor(fallback.runtime, {}, () => parent)({
     id: 'text-fallback', type: 'agent', agentRef: 'owner', outputs: { answer: '' }, after: [],

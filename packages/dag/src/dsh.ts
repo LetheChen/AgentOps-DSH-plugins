@@ -149,7 +149,7 @@ export function nodePrompt(
     ...(node.rolePrompt === undefined ? [] : [`节点职责：\n${node.rolePrompt}`]),
     ports.length === 0
       ? '输出端口：无。最终回复必须是一个 JSON 对象 `{}`。'
-      : `输出端口：${ports.join(', ')}。完成时调用 structured_output 工具提交最终结果；参数必须是一个 JSON 对象，键必须严格等于这些端口名，不得用 Markdown 代码块、解释文字或额外键替代工具提交。`,
+      : `输出端口：${ports.join(', ')}。最终回复必须是一个 JSON 对象，键必须严格等于这些端口名，不得用 Markdown 代码块、解释文字或额外键替代。`,
     `运行输入（JSON${embedded.inputsTruncated ? '，已截断' : ''}）：${embedded.inputs}`,
     `上游输出（JSON${embedded.upstreamTruncated ? '，已截断' : ''}）：${embedded.upstream}`,
   ].join('\n')
@@ -289,7 +289,6 @@ export function createSubagentExecutor(
         parent,
         agentPreset,
         ...(agentOptions === undefined ? {} : { agentOptions }),
-        ...(outputSchema === undefined ? {} : { outputSchema }),
         signal,
         delivery: 'caller',
       })
@@ -310,11 +309,10 @@ export function createSubagentExecutor(
         persistence = { durability: 'history_degraded', childSessionId: activation.childId, error: errorMessage(error) }
       }
       pushPhase(phases, phaseName, phaseStartedAt, phaseStartedMono)
-      // Some providers can finish with valid port JSON as text without calling
-      // structured_output; accept that completed contract when no provider-level
-      // diagnostic was reported, while preserving all other failure reasons.
+      // Providers can end a run as `error` after the child already emitted the
+      // port JSON as text; accept that payload when no provider-level diagnostic
+      // was reported, while preserving all other failure reasons.
       const acceptsTextFallback = outputSchema !== undefined
-        && result.structured === undefined
         && result.stopReason === 'error'
         && result.diagnostic === undefined
       if (result.stopReason !== 'completed' && !acceptsTextFallback) {
@@ -323,7 +321,7 @@ export function createSubagentExecutor(
       if (outputSchema === undefined) {
         output = {}
       } else {
-        const value = result.structured === undefined ? parseNodeJson(node, textOf(result)) : result.structured
+        const value = parseNodeJson(node, textOf(result))
         const violations = validateJsonSchemaValue(outputSchema, value, 'outputs')
         if (violations.length > 0) {
           throw new Error(`节点 ${node.id} 的输出不符合端口协议：${violations.join('; ')}`)
@@ -359,7 +357,7 @@ export function createSubagentExecutor(
             ...(persistence.persistenceRevision === undefined ? {} : { persistenceRevision: persistence.persistenceRevision }),
             durability: persistence.durability,
             phases,
-            ...(result === undefined ? {} : { outputDigest: digestValue({ structured: result.structured, output: result.output }) }),
+            ...(result === undefined ? {} : { outputDigest: digestValue({ output: result.output }) }),
             ...(settleError === undefined ? {} : { error: settleError }),
           })
         } catch {

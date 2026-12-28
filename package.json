@@ -1,6 +1,6 @@
 {
   "name": "@agentops-dsh/dsh-bundle",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": "LetheChen",
   "description": "AgentOps community plugin bundle for DeepSeek Harness: knowledge spaces, DAG workflows, tasks, evaluation, deployment, channel gateways, and operational panels.",
   "private": false,
@@ -62,7 +62,7 @@
   ],
   "engines": {
     "node": "^24.22.3 || >=26.13.1",
-    "dsh": ">=0.3.0-rc.5 <0.4.0"
+    "dsh": ">=0.4.0-rc.1 <0.5.0"
   },
   "publishConfig": {
     "access": "public"
@@ -99,14 +99,14 @@
     "@agentops-dsh/dsh-workspace-layout": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.2.1",
-    "@deepseek-ai/dsh-home-paths": "0.3.0-rc.5"
+    "@deepseek-ai/cordis": "~4.3.0",
+    "@deepseek-ai/dsh-home-paths": "0.4.0-rc.1"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.2.1",
-    "@deepseek-ai/dsh-home-paths": "0.3.0-rc.5",
-    "@deepseek-ai/dsh-util-code-language": "0.3.0-rc.5",
-    "@deepseek-ai/dsh-util-workspace-path": "0.3.0-rc.5",
+    "@deepseek-ai/cordis": "4.3.0",
+    "@deepseek-ai/dsh-home-paths": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-util-code-language": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-util-workspace-path": "0.4.0-rc.1",
     "@shikijs/langs": "^4.8.2",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^24.0.0",
