@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, readdirSync, readFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '..')
@@ -29,13 +29,17 @@ function alreadyPublished(manifest) {
   return result.status === 0 && (result.stdout ?? '').trim() !== ''
 }
 
-function run(command, args, cwd) {
-  const result = spawnSync(command, args, { cwd, encoding: 'utf8', stdio: 'inherit' })
+function run(command, args, cwd, tolerantAlreadyPublished = false) {
+  const result = spawnSync(command, args, { cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
   if (result.error !== undefined) throw result.error
-  if (result.status !== 0) {
-    console.error(`Command failed with exit code ${result.status}: ${command} ${args.join(' ')}`)
-    process.exit(result.status ?? 1)
+  const output = `${result.stdout ?? ''}${result.stderr ?? ''}`
+  process.stdout.write(output)
+  if (result.status === 0) return 'published'
+  if (tolerantAlreadyPublished && /E409|409 Conflict|Cannot publish over|already exists|previously published|previously staged/i.test(output)) {
+    return 'already-published'
   }
+  console.error(`Command failed with exit code ${result.status}: ${command} ${args.join(' ')}`)
+  process.exit(result.status ?? 1)
 }
 
 const rootManifest = readJson(join(root, 'package.json'))
@@ -102,8 +106,13 @@ for (const pkg of components) {
   console.log(`\n> pnpm ${args.map(arg => arg === otp ? '<otp>' : arg).join(' ')}  (${pkg.dir})`)
   const command = process.platform === 'win32' ? (process.env.ComSpec ?? 'cmd.exe') : 'pnpm'
   const commandArgs = process.platform === 'win32' ? ['/d', '/s', '/c', `pnpm ${args.join(' ')}`] : args
-  run(command, commandArgs, pkg.dir)
-  published += 1
+  const outcome = run(command, commandArgs, pkg.dir, true)
+  if (outcome === 'published') published += 1
+  else {
+    console.log(`
+= ${spec} is already published; skipping`)
+    skipped += 1
+  }
 }
 
 const bundleSpec = `${rootManifest.name}@${rootManifest.version}`
@@ -115,16 +124,22 @@ if (!dryRun && alreadyPublished(rootManifest)) {
 } else {
   const outDir = join(root, 'output', 'publish-bundle')
   mkdirSync(outDir, { recursive: true })
+  for (const stale of readdirSync(outDir).filter(file => file.endsWith('.tgz'))) rmSync(join(outDir, stale))
   console.log(`\n> node scripts/build-release-tarball.mjs --out ${outDir}`)
   run(process.execPath, [join(root, 'scripts', 'build-release-tarball.mjs'), '--out', outDir], root)
-  const tarball = readdirSync(outDir).find(file => file.endsWith('.tgz'))
-  if (!tarball) throw new Error('The release builder produced no tarball')
+  const tarball = readdirSync(outDir).find(file => file.endsWith('.tgz') && file.includes(rootManifest.version))
+  if (!tarball) throw new Error(`The release builder produced no tarball for ${rootManifest.version}`)
   const args = ['publish', join(outDir, tarball), '--access', 'public']
   if (otp !== undefined) args.push('--otp', otp)
   console.log(`\n> npm ${args.map(arg => arg === otp ? '<otp>' : arg).join(' ')}`)
-  run(process.platform === 'win32' ? (process.env.ComSpec ?? 'cmd.exe') : 'npm',
-    process.platform === 'win32' ? ['/d', '/s', '/c', `npm ${args.join(' ')}`] : args, root)
-  published += 1
+  const outcome = run(process.platform === 'win32' ? (process.env.ComSpec ?? 'cmd.exe') : 'npm',
+    process.platform === 'win32' ? ['/d', '/s', '/c', `npm ${args.join(' ')}`] : args, root, true)
+  if (outcome === 'published') published += 1
+  else {
+    console.log(`
+= ${bundleSpec} is already published; skipping`)
+    skipped += 1
+  }
 }
 
 console.log(`\nPublished ${published} packages, skipped ${skipped} already published${dryRun ? ' (dry run)' : ''}.`)
