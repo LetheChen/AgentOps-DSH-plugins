@@ -1,7 +1,7 @@
 {
   "name": "@agentops-dsh/dsh-security",
   "description": "AgentOps security domain on DSH: users, roles, sessions, token usage and an audit trail in a fresh database.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": false,
   "type": "module",
   "main": "lib/types/index.js",

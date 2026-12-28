@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.1
+
+Fix DSH `0.4.0-rc.1` API routing.
+
+### Fixed
+
+- Capability, log-collection, and task no longer call `connection.rpc.intercept('/api', ...)`. DSH 0.4's API gateway owns the shared `/api` RPC channel and rejects a second interceptor, which left every DSH `/api/*` call returning 404. These surfaces now register only their exact browser bridge routes (`/api/agentops/capability-rpc`, `/api/agentops/log-collection-rpc`, `/api/agentops/task-rpc`), the path their panels already use.
+- Direct `connection.rpc.call('/api', 'agentops/...')` calls to these three surfaces are no longer served; use the bridge routes instead.
+
+
 ## 0.3.0
 
 Upgrade to DeepSeek Harness `0.4.0-rc.1`.

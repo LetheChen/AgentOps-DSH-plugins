@@ -1,5 +1,8 @@
 /**
- * Mount the capability router on Connection's shared `/api` RPC channel.
+ * Mount the capability router behind the authenticated browser bridge.
+ *
+ * DSH 0.4 owns the shared `/api` RPC channel with its API gateway, so this
+ * surface only registers the exact bridge route below.
  *
  * The browser bridge is one exact `POST` route that forwards the logical
  * capability path, method, query and body to the same router used by tests.
@@ -9,7 +12,6 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import type {
-  ConnectionRpcHandler,
   ConnectionRpcHandlerResult,
 } from '@deepseek-ai/dsh-client-connection'
 
@@ -93,12 +95,6 @@ export async function handleCapabilityRpc(
  * @param api - router over the same store the resolver uses.
  */
 export function registerCapabilityRpc(ctx: Context, api: CapabilityHttpApi): void {
-  const handler: ConnectionRpcHandler = async (endpoint, payload, _signal, peer) =>
-    await handleCapabilityRpc(api, endpoint, payload, (peer.principal as { kind?: string }).kind === 'owner')
-  ctx.effect(
-    () => ctx.connection.rpc.intercept(RPC_CHANNEL, endpoint => decodeCapabilityEndpoint(endpoint) !== undefined, handler),
-    'agentops-capability: shared /api RPC surface',
-  )
   registerCapabilityRpcBridge(ctx, api)
 }
 

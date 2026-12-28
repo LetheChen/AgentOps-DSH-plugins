@@ -1,5 +1,8 @@
 /**
- * Mount the task HTTP surface on Connection's shared `/api` RPC channel.
+ * Mount the task HTTP surface behind the authenticated browser bridge.
+ *
+ * DSH 0.4 owns the shared `/api` RPC channel with its API gateway, so this
+ * surface only registers the exact bridge route below.
  *
  * `connection.fetch` only accepts exact paths and `GET`/`HEAD`/`POST`, while the
  * task contract has `{task_id}` segments and `PATCH`. This adapter keeps the
@@ -15,7 +18,6 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import type {
-  ConnectionRpcHandler,
   ConnectionRpcHandlerResult,
 } from '@deepseek-ai/dsh-client-connection'
 
@@ -110,12 +112,6 @@ export function handleTaskRpc(
  * @param api - task router over the same service the tools use.
  */
 export function registerTaskRpc(ctx: Context, api: TaskHttpApi): void {
-  const handler: ConnectionRpcHandler = (endpoint, payload, _signal, _peer) =>
-    Promise.resolve(handleTaskRpc(api, endpoint, payload, true))
-  ctx.effect(
-    () => ctx.connection.rpc.intercept(RPC_CHANNEL, endpoint => decodeTaskEndpoint(endpoint) !== undefined, handler),
-    'agentops-task: shared /api RPC surface',
-  )
   registerTaskRpcBridge(ctx, api)
 }
 

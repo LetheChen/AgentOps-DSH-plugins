@@ -1,7 +1,7 @@
 {
   "name": "@agentops-dsh/dsh-log-collection",
   "description": "AgentOps log collection domain: SSH-backed task registry, task ACL, safe local storage keys and revisioned lifecycle.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": false,
   "type": "module",
   "main": "lib/types/index.js",

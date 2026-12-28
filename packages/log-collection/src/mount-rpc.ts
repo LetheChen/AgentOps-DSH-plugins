@@ -1,5 +1,8 @@
 /**
- * Mount the log collection router on Connection's shared `/api` RPC channel.
+ * Mount the log collection router behind the authenticated browser bridge.
+ *
+ * DSH 0.4 owns the shared `/api` RPC channel with its API gateway, so this
+ * surface only registers the exact bridge route below.
  *
  * Matches the capability center: one exact browser bridge forwards the logical
  * path, method, query and body to the same router used by tests.
@@ -9,7 +12,6 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import type {
-  ConnectionRpcHandler,
   ConnectionRpcHandlerResult,
 } from '@deepseek-ai/dsh-client-connection'
 
@@ -93,12 +95,6 @@ export async function handleLogCollectionRpc(
  * @param api - router over the same store the tools read.
  */
 export function registerLogCollectionRpc(ctx: Context, api: LogCollectionHttpApi): void {
-  const handler: ConnectionRpcHandler = async (endpoint, payload, _signal, peer) =>
-    await handleLogCollectionRpc(api, endpoint, payload, (peer.principal as { kind?: string }).kind === 'owner')
-  ctx.effect(
-    () => ctx.connection.rpc.intercept(RPC_CHANNEL, endpoint => decodeLogCollectionEndpoint(endpoint) !== undefined, handler),
-    'agentops-log-collection: shared /api RPC surface',
-  )
   registerLogCollectionRpcBridge(ctx, api)
 }
 

@@ -36,14 +36,12 @@ void test('dbPath 解析：配置 > 环境变量 > DSH_HOME', () => {
   assert.equal(resolveTaskDbPath({}, { DSH_HOME: '/dsh' }, '/home/u'), join('/dsh', 'agentops', 'agentops.db'))
 })
 
-void test('挂载 v1：注册 RPC 拦截与浏览器桥', () => {
+void test('挂载 v1：只注册浏览器桥，不占用共享 /api RPC 通道', () => {
   const intercepted: { matches: (endpoint: string) => boolean }[] = []
   const routes: string[] = []
   const ctx = fakeContext(intercepted, routes)
   apply(ctx as never, { dbPath: ':memory:' })
-  assert.equal(intercepted.length, 1)
-  assert.equal(intercepted[0]!.matches('agentops/tasks'), true)
-  assert.equal(intercepted[0]!.matches('agentops/agents'), false)
+  assert.equal(intercepted.length, 0)
   assert.deepEqual(routes, ['/api/agentops/task-rpc', '/api/agentops/task-execute'])
 })
 

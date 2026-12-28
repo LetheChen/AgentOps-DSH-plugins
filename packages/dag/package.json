@@ -1,7 +1,7 @@
 {
   "name": "@agentops-dsh/dsh-dag",
   "description": "AgentOps DAG engine: validated topology, real gateway conditions, branch-safe aggregation and bounded loops.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": false,
   "type": "module",
   "main": "lib/types/index.js",

@@ -1,7 +1,7 @@
 {
   "name": "@agentops-dsh/dsh-browser",
   "description": "Optional AgentOps profile bundle that mounts DSH native browser-use with the Chrome DevTools MCP provider.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": false,
   "type": "module",
   "main": "lib/types/index.js",
