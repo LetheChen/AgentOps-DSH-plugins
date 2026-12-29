@@ -1,7 +1,7 @@
 {
   "name": "@agentops-dsh/dsh-evaluation",
   "description": "AgentOps conditional-path execution evaluation, scoring, and knowledge revision proposals.",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": false,
   "type": "module",
   "main": "lib/types/index.js",

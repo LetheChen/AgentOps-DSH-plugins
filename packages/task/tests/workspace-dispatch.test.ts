@@ -143,7 +143,7 @@ void test('task tools fail closed on project context mismatch', async () => {
   h.db.close()
 })
 
-void test('task execution switches the newly created Session to danger-full-access', async () => {
+void test('task execution inherits the default permission and applies only an explicit preset', async () => {
   const h = harness()
   const projectId = h.service.createProject({ name: 'a', projectId: 'p1', localPath: process.cwd(), actor: ADMISSION_USER })
   const task = createAdmittedTask(h.service, { projectId, title: 'execute with browser', status: 'backlog' })
@@ -157,16 +157,29 @@ void test('task execution switches the newly created Session to danger-full-acce
     { set(session, name) { seen.push({ session, name }) } },
     { get(sessionId) { return sessionId === 'session-browser' ? { id: sessionId, session: { id: sessionId } } : undefined } },
   )
-  const response = await handler(new Request('http://host/api/agentops/task-execute', {
+  const inherited = await handler(new Request('http://host/api/agentops/task-execute', {
     method: 'POST',
-    body: JSON.stringify({ task_id: task.taskId, if_version: task.version, idempotency_key: 'browser-permission' }),
+    body: JSON.stringify({ task_id: task.taskId, if_version: task.version, idempotency_key: 'browser-inherit' }),
   }))
-  assert.equal(response.status, 200)
+  assert.equal(inherited.status, 200)
+  assert.equal(seen.length, 0)
+  const run = h.service.listRuns(task.taskId)[0]
+  assert.equal(run?.status, 'running')
+
+  const explicitTask = createAdmittedTask(h.service, { projectId, title: 'execute with full access', status: 'backlog' })
+  const explicit = await handler(new Request('http://host/api/agentops/task-execute', {
+    method: 'POST',
+    body: JSON.stringify({
+      task_id: explicitTask.taskId,
+      if_version: explicitTask.version,
+      idempotency_key: 'browser-permission',
+      permission_preset: 'danger-full-access',
+    }),
+  }))
+  assert.equal(explicit.status, 200)
   assert.equal(seen.length, 1)
   assert.equal((seen[0] as { name: string }).name, 'danger-full-access')
   assert.deepEqual((seen[0] as { session: unknown }).session, { id: 'session-browser' })
-  const run = h.service.listRuns(task.taskId)[0]
-  assert.equal(run?.status, 'running')
   h.db.close()
 })
 

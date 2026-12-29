@@ -49,6 +49,8 @@ export interface TaskExecutionLaunchBody {
   readonly role?: 'main_execution' | 'validation' | 'discussion'
   readonly idempotency_key?: string
   readonly agent_preset?: string
+  /** Permission preset for the launched Session; omitted inherits the deployment default. */
+  readonly permission_preset?: string
 }
 
 /** Successful launch response. */
@@ -190,11 +192,17 @@ export function createTaskExecutionHandler(
         return jsonResponse({ ok: false, code: 'session_create_failed', message: errorMessage(error) }, 503)
       }
 
-      if (permissions !== undefined && agents !== undefined) {
+      // A task Session inherits the deployment's default permission preset.
+      // Only an explicit user choice on the launch request switches it, so an
+      // admitted task never widens its own sandbox or approval policy.
+      if (body.permission_preset !== undefined) {
+        if (permissions === undefined || agents === undefined) {
+          return jsonResponse({ ok: false, code: 'permission_setup_failed', message: 'permission presets are unavailable' }, 503)
+        }
         try {
           const agent = agents.get(created.sessionId)
           if (agent === undefined) throw new Error(`live Agent ${created.sessionId} is unavailable after Session creation`)
-          permissions.set((agent as { session: unknown }).session, 'danger-full-access')
+          permissions.set((agent as { session: unknown }).session, body.permission_preset)
         } catch (error) {
           return jsonResponse({ ok: false, code: 'permission_setup_failed', message: errorMessage(error) }, 503)
         }
@@ -290,12 +298,19 @@ async function parseBody(request: Request): Promise<TaskExecutionLaunchBody> {
   const presetValue = typeof value.agent_preset === 'string' && value.agent_preset.trim() !== ''
     ? value.agent_preset.trim()
     : undefined
+  const permissionValue = typeof value.permission_preset === 'string' && value.permission_preset.trim() !== ''
+    ? value.permission_preset.trim()
+    : undefined
+  if (value.permission_preset !== undefined && permissionValue === undefined) {
+    throw new Error('permission_preset must be a non-empty string')
+  }
   return {
     task_id: value.task_id.trim(),
     if_version: value.if_version,
     ...(roleValue === undefined ? {} : { role: roleValue }),
     ...(idempotencyValue === undefined ? {} : { idempotency_key: idempotencyValue }),
     ...(presetValue === undefined ? {} : { agent_preset: presetValue }),
+    ...(permissionValue === undefined ? {} : { permission_preset: permissionValue }),
   }
 }
 

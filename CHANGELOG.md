@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.2
+
+Task Sessions inherit the default permission instead of forcing full access.
+
+### Changed
+
+- Launching a task no longer switches its newly created Session to `danger-full-access`. The Session keeps the deployment's default permission preset.
+- `POST /api/agentops/task-execute` accepts an explicit `permission_preset`; the task panel adds an unchecked "完全访问（danger-full-access）" box that sends it only when the user ticks it.
+- `permission_preset` must be a non-empty string, and applying it without mounted permission presets returns `permission_setup_failed`.
+
+
 ## 0.3.1
 
 Fix DSH `0.4.0-rc.1` API routing.

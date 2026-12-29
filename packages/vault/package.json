@@ -1,7 +1,7 @@
 {
   "name": "@agentops-dsh/dsh-vault",
   "description": "AgentOps credential vault: connection metadata in SQLite, secrets sealed with AES-256-GCM.",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": false,
   "type": "module",
   "main": "lib/types/index.js",

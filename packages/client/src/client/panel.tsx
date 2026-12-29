@@ -195,6 +195,7 @@ export function TaskDetail({ id, onBack }: { id: string; onBack: () => void }): 
   const [editTitle, setEditTitle] = useState('')
   const [editDescription, setEditDescription] = useState('')
   const [draftReport, setDraftReport] = useState('')
+  const [fullAccess, setFullAccess] = useState(false)
 
   const load = useCallback(() => {
     let cancelled = false
@@ -311,6 +312,7 @@ export function TaskDetail({ id, onBack }: { id: string; onBack: () => void }): 
         if_version: version,
         role: 'main_execution',
         idempotency_key: `web-${id}-${Date.now().toString(36)}`,
+        ...(fullAccess ? { permission_preset: 'danger-full-access' } : {}),
       }),
     })
     const result = await response.json() as {
@@ -326,7 +328,7 @@ export function TaskDetail({ id, onBack }: { id: string; onBack: () => void }): 
     }
     setNotice(`执行已启动 · ${result.execution?.agentPreset ?? 'agent'} · ${result.execution?.workspaceId ?? 'workspace'} · session ${result.sessionId ?? ''}`)
     await loadDetail()
-  }, [id, freshVersion, loadDetail])
+  }, [id, freshVersion, loadDetail, fullAccess])
 
   const finishRun = useCallback(async (runId: string) => {
     const result = await client.finishRun(id, runId, { status: 'succeeded' })
@@ -589,9 +591,16 @@ export function TaskDetail({ id, onBack }: { id: string; onBack: () => void }): 
 
           <h2 style={{ fontSize: 13, fontWeight: 600, margin: '18px 0 8px' }}>执行记录</h2>
           {data.task.status === 'backlog' || data.task.status === 'in_progress' ? (
-            <div style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: 8 }}>
               <button type="button" className="btn-secondary btn-sm" onClick={() => { void claim() }}>认领任务</button>
               <button type="button" className="btn-primary btn-sm" onClick={() => { void startRun() }}>开始执行</button>
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, color: 'var(--color-text-secondary)' }}>
+                <input type="checkbox" checked={fullAccess} onChange={(event) => { setFullAccess(event.target.checked) }} />
+                完全访问（danger-full-access）
+              </label>
+              <span style={{ fontSize: 11, color: 'var(--color-text-tertiary)' }}>
+                默认继承新会话权限；仅勾选后该任务以完全访问启动
+              </span>
             </div>
           ) : null}
           {runs.length === 0

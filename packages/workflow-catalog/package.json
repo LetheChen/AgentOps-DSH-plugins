@@ -1,7 +1,7 @@
 {
   "name": "@agentops-dsh/dsh-workflow-catalog",
   "description": "Workflow definition catalogue for AgentOps: list, read, validate, compile, and compare-and-swap save.",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": false,
   "type": "module",
   "main": "lib/types/index.js",
