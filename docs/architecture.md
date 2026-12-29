@@ -43,6 +43,6 @@ The public repository contains generic operational guides, sanitized example dat
 
 ## Compatibility and verification
 
-The workspace targets DSH `0.4.0-rc.1` and declares `engines.dsh` as `>=0.4.0-rc.1 <0.5.0`. Package tests exercise each domain, client tests exercise the Web panels, and root tests verify bundle manifests, bootstrap seeding, knowledge synchronization, and generated Agent persona consistency.
+The workspace targets DSH `0.4.0-rc.2` and declares `engines.dsh` as `>=0.4.0-rc.2 <0.5.0`. Package tests exercise each domain, client tests exercise the Web panels, and root tests verify bundle manifests, bootstrap seeding, knowledge synchronization, and generated Agent persona consistency.
 
 Publishing order is computed from the workspace dependency graph by `scripts/publish-workspace.mjs`: component packages are published first, then `@agentops-dsh/dsh-bundle`.

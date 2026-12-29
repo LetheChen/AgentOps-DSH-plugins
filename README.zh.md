@@ -1,8 +1,8 @@
-# AgentOps DSH plugins
+# AgentOps-DSH · Personal SupAgent
 
 [English](README.md) | 中文
 
-AgentOps 是面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（`dsh`）的社区插件组合，提供一个多智能体运维工作台：知识空间、DAG 工作流、任务与评估域、凭据与能力控制、部署工具、频道网关以及 Web 面板。
+**AgentOps-DSH / Personal SupAgent** 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（`dsh`）的开源多智能体办公调度与治理工作台（multi-agent office orchestration & governance）。一个 Manager 入口调度，工作流编排、知识、问数、OA、运维、日志、任务、编码、内容与调研 Agent；支持企业微信、飞书 Bot；能力以插件装配，凭证加密存储，运行全程留痕。
 
 这是一个独立的社区项目，并非 DeepSeek AI 官方发布。它通过公开的 DSH 包进行集成，不修改 DSH 核心源码。
 
@@ -30,8 +30,8 @@ AgentOps 是面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-ha
 
 ## 环境要求
 
-- DeepSeek Harness `0.4.0-rc.1`（`engines.dsh` 声明为 `>=0.4.0-rc.1 <0.5.0`；当前验证版本为 `0.4.0-rc.1`）。
-- Node.js `^24.22.3` 或 `>=26.13.1`（与 DSH `0.4.0-rc.1` 的要求一致）。
+- DeepSeek Harness `0.4.0-rc.2`（`engines.dsh` 声明为 `>=0.4.0-rc.2 <0.5.0`；当前验证版本为 `0.4.0-rc.2`）。
+- Node.js `^24.22.3` 或 `>=26.13.1`（与 DSH `0.4.0-rc.2` 的要求一致）。
 - `pnpm` 已加入 `PATH`，供 DSH 插件管理命令使用。
 - DSH 的 `web` profile（`@deepseek-ai/dsh-base` + `@deepseek-ai/dsh-web-app`），因为本组合包提供 Web 面板与 preset 行。
 
@@ -40,13 +40,13 @@ AgentOps 是面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-ha
 把 GitHub Release 的预构建压缩包安装到 DSH 的 Web profile：
 
 ```sh
-dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.3.2/agentops-dsh-bundle-0.3.2.tgz
+dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.4.0/agentops-dsh-bundle-0.4.0.tgz
 ```
 
 注册表版本发布后，也可以从 npm 安装同一个组合包：
 
 ```sh
-dsh plugin --profile web add @agentops-dsh/dsh-bundle@0.3.2
+dsh plugin --profile web add @agentops-dsh/dsh-bundle@0.4.0
 ```
 
 npm 上的组合包把组件包与运行时依赖一起打进发布产物，安装时无需批准依赖构建脚本。

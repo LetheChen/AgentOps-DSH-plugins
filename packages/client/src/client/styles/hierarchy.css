@@ -1,46 +1,152 @@
 /*
  * Hierarchical sidebar group overview pages.
  *
- * The DSH sidebar owns its row styling. This file only adds the landing grid
- * shown when a top-level AgentOps group row is selected.
+ * The DSH sidebar owns its row styling. This file adds the branded landing
+ * surface shown when a top-level AgentOps group row is selected: a hero banner
+ * with the Personal SupAgent tagline and a grid of destination cards.
  */
 
 .ao-group-page {
-  gap: 16px;
+  gap: 18px;
 }
 
+/* ── Hero banner ── */
+.ao-group-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 28px;
+  border-radius: 18px;
+  color: #FFFFFF;
+  background:
+    radial-gradient(circle at 88% -40%, rgba(255, 255, 255, 0.35), transparent 52%),
+    radial-gradient(circle at 8% 130%, rgba(56, 189, 248, 0.45), transparent 48%),
+    linear-gradient(135deg, #2563EB 0%, #4F46E5 56%, #7C3AED 100%);
+  box-shadow: 0 14px 36px rgba(37, 99, 235, 0.28), 0 2px 6px rgba(15, 23, 42, 0.18);
+}
+
+.agentops-surface[data-theme="dark"] .ao-group-hero {
+  background:
+    radial-gradient(circle at 88% -40%, rgba(255, 255, 255, 0.22), transparent 52%),
+    radial-gradient(circle at 8% 130%, rgba(56, 189, 248, 0.30), transparent 48%),
+    linear-gradient(135deg, #1D4ED8 0%, #4338CA 56%, #6D28D9 100%);
+  box-shadow: 0 14px 36px rgba(30, 58, 138, 0.45), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.ao-group-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ao-group-eyebrow {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+
+.ao-group-title {
+  color: #FFFFFF !important;
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.ao-group-tagline {
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.ao-group-hero .ao-page-description {
+  max-width: 720px;
+  color: rgba(255, 255, 255, 0.78) !important;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.ao-group-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ao-group-chips > li {
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  backdrop-filter: blur(6px);
+}
+
+/* ── Destination cards ── */
 .ao-group-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 12px;
+  gap: 14px;
   width: 100%;
 }
 
 .ao-group-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 76px;
+  gap: 14px;
+  min-height: 82px;
   width: 100%;
-  padding: 16px 18px;
-  border: 0.5px solid var(--color-border-subtle);
-  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 16px;
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 14px rgba(15, 23, 42, 0.04);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.ao-group-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, #2563EB, #7C3AED);
+  opacity: 0;
+  transition: opacity 160ms ease;
 }
 
 .ao-group-card:hover {
-  border-color: var(--color-primary);
-  background: color-mix(in srgb, var(--color-primary) 6%, var(--color-bg-surface));
-  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--color-primary) 55%, transparent);
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.16), 0 2px 6px rgba(15, 23, 42, 0.06);
+  transform: translateY(-2px);
+}
+
+.ao-group-card:hover::before {
+  opacity: 1;
 }
 
 .ao-group-card:focus-visible {
-  outline: 2px solid var(--color-primary-soft);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
@@ -49,20 +155,40 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: var(--color-primary-tint);
-  color: var(--color-primary-soft);
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--color-primary) 16%, transparent),
+    color-mix(in srgb, #7C3AED 16%, transparent));
+  color: var(--color-primary);
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.ao-group-card:hover .ao-group-card-icon {
+  background: linear-gradient(135deg, #2563EB, #7C3AED);
+  color: #FFFFFF;
+}
+
+.ao-group-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
 .ao-group-card-title {
-  flex: 1;
-  min-width: 0;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 14.5px;
+  font-weight: 600;
   line-height: 1.35;
   overflow-wrap: anywhere;
+}
+
+.ao-group-card-hint {
+  color: var(--color-text-tertiary);
+  font-size: 11px;
+  line-height: 1.4;
 }
 
 .ao-group-card-arrow {
@@ -70,14 +196,27 @@
   color: var(--color-text-tertiary);
   font-size: 16px;
   line-height: 1;
+  transition: transform 160ms ease, color 160ms ease;
+}
+
+.ao-group-card:hover .ao-group-card-arrow {
+  color: var(--color-primary);
+  transform: translateX(3px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ao-group-card {
+  .ao-group-card,
+  .ao-group-card::before,
+  .ao-group-card-icon,
+  .ao-group-card-arrow {
     transition: none;
   }
 
   .ao-group-card:hover {
+    transform: none;
+  }
+
+  .ao-group-card:hover .ao-group-card-arrow {
     transform: none;
   }
 }

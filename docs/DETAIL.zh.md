@@ -1,6 +1,6 @@
-## AgentOps 工作台
+## AgentOps-DSH / Personal SupAgent
 
-AgentOps 把 DeepSeek Harness 的 `web` profile 扩展为多智能体运维工作台。Manager preset 负责发现并派发任务给专业 Agent，共享服务提供知识检索、DAG 工作流、任务、评估、凭据、部署控制与运维面板。
+**AgentOps-DSH / Personal SupAgent** 是基于 DeepSeek Harness（`dsh`）的开源多智能体办公调度与治理工作台（multi-agent office orchestration & governance）。一个 Manager 入口调度，工作流编排、知识、问数、OA、运维、日志、任务、编码、内容与调研 Agent；支持企业微信、飞书 Bot；能力以插件装配，凭证加密存储，运行全程留痕。
 
 ## 包含的能力
 
@@ -28,10 +28,10 @@ AgentOps 把 DeepSeek Harness 的 `web` profile 扩展为多智能体运维工�
 使用 GitHub Release 的预构建压缩包安装到 DSH Web profile：
 
 ```sh
-dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.3.2/agentops-dsh-bundle-0.3.2.tgz
+dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.4.0/agentops-dsh-bundle-0.4.0.tgz
 ```
 
-也可以用 `dsh plugin --profile web add @agentops-dsh/dsh-bundle@0.3.2` 从 npm 安装；发布产物已包含组件包与运行时依赖，安装时无需批准依赖构建脚本。
+也可以用 `dsh plugin --profile web add @agentops-dsh/dsh-bundle@0.4.0` 从 npm 安装；发布产物已包含组件包与运行时依赖，安装时无需批准依赖构建脚本。
 
 可选的浏览器层单独安装：
 
@@ -39,7 +39,7 @@ dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/r
 dsh plugin --profile web add @agentops-dsh/dsh-browser
 ```
 
-本组合包面向 DeepSeek Harness `0.4.0-rc.1`，`engines.dsh` 声明为 `>=0.4.0-rc.1 <0.5.0`。安装需要 Node.js `^24.22.3 || >=26.13.1` 以及 pnpm。
+本组合包面向 DeepSeek Harness `0.4.0-rc.2`，`engines.dsh` 声明为 `>=0.4.0-rc.2 <0.5.0`。安装需要 Node.js `^24.22.3 || >=26.13.1` 以及 pnpm。
 
 ## 配置与安全
 

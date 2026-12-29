@@ -1,6 +1,6 @@
-## AgentOps workspace
+## AgentOps-DSH / Personal SupAgent
 
-AgentOps turns a DeepSeek Harness `web` profile into a multi-agent operations workspace. A Manager preset discovers and dispatches work to specialized Agents, while shared services provide knowledge search, DAG workflows, tasks, evaluation, credentials, deployment control, and operational panels.
+**AgentOps-DSH / Personal SupAgent** is an open-source multi-agent office orchestration and governance workspace built on DeepSeek Harness (`dsh`). One Manager entry dispatches work across specialized workflow-orchestration, knowledge, data Q&A, OA, operations, log, task, coding, content, and research Agents. It supports WeCom and Feishu bots, assembles capabilities as plugins, encrypts credentials at rest, and records every run end to end.
 
 ## Included capabilities
 
@@ -28,10 +28,10 @@ Default runtime data stays under `$DSH_HOME/agentops/`:
 Use the DSH Web profile with the prebuilt GitHub Release tarball:
 
 ```sh
-dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.3.2/agentops-dsh-bundle-0.3.2.tgz
+dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.4.0/agentops-dsh-bundle-0.4.0.tgz
 ```
 
-Install from npm with `dsh plugin --profile web add @agentops-dsh/dsh-bundle@0.3.2`; the published bundle carries its component packages and runtime dependencies, so the install needs no dependency build approval.
+Install from npm with `dsh plugin --profile web add @agentops-dsh/dsh-bundle@0.4.0`; the published bundle carries its component packages and runtime dependencies, so the install needs no dependency build approval.
 
 The optional browser layer is separate:
 
@@ -39,7 +39,7 @@ The optional browser layer is separate:
 dsh plugin --profile web add @agentops-dsh/dsh-browser
 ```
 
-The bundle targets DeepSeek Harness `0.4.0-rc.1` and declares `engines.dsh` as `>=0.4.0-rc.1 <0.5.0`. Node.js `^24.22.3 || >=26.13.1` and pnpm are required for installation.
+The bundle targets DeepSeek Harness `0.4.0-rc.2` and declares `engines.dsh` as `>=0.4.0-rc.2 <0.5.0`. Node.js `^24.22.3 || >=26.13.1` and pnpm are required for installation.
 
 ## Configuration and safety
 

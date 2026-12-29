@@ -1,7 +1,7 @@
 {
   "name": "@agentops-dsh/dsh-workspace-layout",
   "description": "Canonical AgentOps workspace paths for agent and workflow artifacts.",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "private": false,
   "type": "module",
   "main": "lib/index.js",
@@ -29,13 +29,13 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "~4.3.0",
-    "@deepseek-ai/dsh-sandbox": "0.4.0-rc.1"
+    "@deepseek-ai/dsh-sandbox": "0.4.0-rc.2"
   },
   "devDependencies": {
     "@agentops-dsh/dsh-contracts": "workspace:*",
     "@deepseek-ai/cordis": "4.3.0",
-    "@deepseek-ai/dsh-sandbox": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-session": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-sandbox": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-session": "0.4.0-rc.2",
     "@types/node": "^24.5.2",
     "tsdown": "^0.20.0",
     "typescript": "^5.9.2"

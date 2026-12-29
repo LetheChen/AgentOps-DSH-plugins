@@ -1,7 +1,7 @@
 {
   "name": "@agentops-dsh/dsh-knowledge",
   "description": "AgentOps independent knowledge core: spaces, documents, versions, chunks, citations, lexical retrieval and SQLite persistence.",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "private": false,
   "type": "module",
   "main": "lib/types/index.js",
@@ -34,17 +34,17 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "~4.3.0",
-    "@deepseek-ai/dsh-client-connection": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-tools": "0.4.0-rc.1"
+    "@deepseek-ai/dsh-client-connection": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-tools": "0.4.0-rc.2"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "4.3.0",
-    "@deepseek-ai/dsh-client-connection": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-session-data-persisted": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-session-projection": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-system-prompt": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-tool-registry-native": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-tools": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-connection": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-session-data-persisted": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-session-projection": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-system-prompt": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-tool-registry-native": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-tools": "0.4.0-rc.2",
     "tsx": "^4.20.6",
     "typescript": "^5.9.2"
   },

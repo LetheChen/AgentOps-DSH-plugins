@@ -40,11 +40,20 @@ export interface AgentOpsGroupPanelProps {
 export function AgentOpsGroupPanel({ t, title, cards, openPanel }: AgentOpsGroupPanelProps): ReactElement {
   return (
     <div className="ao-page agentops-surface ao-group-page" data-agentops-group-panel>
-      <header className="ao-page-header">
-        <div className="ao-page-heading">
-          <h1 className="ao-page-title">{title()}</h1>
+      <header className="ao-group-hero">
+        <div className="ao-group-hero-copy">
+          <span className="ao-group-eyebrow">{t('group.eyebrow')}</span>
+          <h1 className="ao-page-title ao-group-title">{title()}</h1>
+          <p className="ao-group-tagline">{t('group.tagline')}</p>
           <p className="ao-page-description">{t('group.description')}</p>
         </div>
+        <ul className="ao-group-chips">
+          <li>{t('group.chip.manager')}</li>
+          <li>{t('group.chip.workflow')}</li>
+          <li>{t('group.chip.knowledge')}</li>
+          <li>{t('group.chip.channel')}</li>
+          <li>{t('group.chip.audit')}</li>
+        </ul>
       </header>
       <div className="ao-group-grid">
         {cards.map((card) => {
@@ -58,9 +67,12 @@ export function AgentOpsGroupPanel({ t, title, cards, openPanel }: AgentOpsGroup
               onClick={() => { openPanel(card.id) }}
             >
               <span className="ao-group-card-icon" aria-hidden="true">
-                <Icon size={20} />
+                <Icon size={22} />
               </span>
-              <span className="ao-group-card-title">{card.label()}</span>
+              <span className="ao-group-card-body">
+                <span className="ao-group-card-title">{card.label()}</span>
+                <span className="ao-group-card-hint">{t('group.card.open')}</span>
+              </span>
               <span className="ao-group-card-arrow" aria-hidden="true">→</span>
             </button>
           )

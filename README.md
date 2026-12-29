@@ -1,8 +1,8 @@
-# AgentOps DSH plugins
+# AgentOps-DSH · Personal SupAgent
 
 English | [中文](README.zh.md)
 
-AgentOps is a community plugin bundle for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) that adds a multi-agent operations workspace: knowledge spaces, DAG workflows, task and evaluation domains, credential and capability control, deployment tooling, channel gateways, and Web panels.
+**AgentOps-DSH / Personal SupAgent** is an open-source multi-agent office orchestration and governance workspace built on [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`). One Manager entry dispatches work across specialized workflow-orchestration, knowledge, data Q&A, OA, operations, log, task, coding, content, and research Agents. It supports WeCom and Feishu bots, assembles capabilities as plugins, encrypts credentials at rest, and records every run end to end.
 
 This is an independent community project, not an official DeepSeek AI release. It integrates with published DSH packages without modifying DSH core source.
 
@@ -30,8 +30,8 @@ This is an independent community project, not an official DeepSeek AI release. I
 
 ## Requirements
 
-- DeepSeek Harness `0.4.0-rc.1` (`engines.dsh` declares `>=0.4.0-rc.1 <0.5.0`; the package is verified against `0.4.0-rc.1`).
-- Node.js `^24.22.3` or `>=26.13.1` (the range DSH `0.4.0-rc.1` supports).
+- DeepSeek Harness `0.4.0-rc.2` (`engines.dsh` declares `>=0.4.0-rc.2 <0.5.0`; the package is verified against `0.4.0-rc.2`).
+- Node.js `^24.22.3` or `>=26.13.1` (the range DSH `0.4.0-rc.2` supports).
 - `pnpm` available on `PATH` for DSH plugin operations.
 - The DSH `web` profile (`@deepseek-ai/dsh-base` + `@deepseek-ai/dsh-web-app`), because this bundle contributes Web panels and preset rows.
 
@@ -40,13 +40,13 @@ This is an independent community project, not an official DeepSeek AI release. I
 Install the prebuilt release tarball into the DSH Web profile:
 
 ```sh
-dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.3.2/agentops-dsh-bundle-0.3.2.tgz
+dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.4.0/agentops-dsh-bundle-0.4.0.tgz
 ```
 
 The same bundle installs from npm:
 
 ```sh
-dsh plugin --profile web add @agentops-dsh/dsh-bundle@0.3.2
+dsh plugin --profile web add @agentops-dsh/dsh-bundle@0.4.0
 ```
 
 The npm bundle carries its component packages and runtime dependencies inside the published package, so the install needs no dependency build approval.

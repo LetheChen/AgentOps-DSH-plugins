@@ -1,7 +1,7 @@
 {
   "name": "@agentops-dsh/dsh-capability",
   "description": "AgentOps capability center: definitions, connector instances, sealed credentials, Agent bindings, policy and transactional audit.",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "private": false,
   "type": "module",
   "main": "lib/types/index.js",
@@ -51,17 +51,17 @@
   "peerDependencies": {
     "@agentops-dsh/dsh-vault": "workspace:*",
     "@deepseek-ai/cordis": "~4.3.0",
-    "@deepseek-ai/dsh-client-connection": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-home-paths": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-tools": "0.4.0-rc.1"
+    "@deepseek-ai/dsh-client-connection": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-home-paths": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-tools": "0.4.0-rc.2"
   },
   "devDependencies": {
     "@agentops-dsh/dsh-vault": "workspace:*",
     "@deepseek-ai/cordis": "4.3.0",
-    "@deepseek-ai/dsh-client-connection": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-home-paths": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-llm": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-tools": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-connection": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-home-paths": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-llm": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-tools": "0.4.0-rc.2",
     "@types/pg": "^8.23.1",
     "@types/ssh2": "^1.15.6",
     "tsx": "^4.20.6",

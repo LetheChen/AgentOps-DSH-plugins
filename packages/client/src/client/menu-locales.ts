@@ -8,6 +8,14 @@ export const MENU_NS = 'agentopsMenu'
 /** Simplified Chinese dictionary (the key-set source of truth). */
 export const zh = {
   'group.description': '选择要打开的功能页面。',
+  'group.eyebrow': 'AgentOps · Personal SupAgent',
+  'group.tagline': '多智能体办公调度与治理工作台',
+  'group.chip.manager': 'Manager 调度',
+  'group.chip.workflow': '工作流编排',
+  'group.chip.knowledge': '知识 · 问数',
+  'group.chip.channel': '企业微信 · 飞书 Bot',
+  'group.chip.audit': '凭证加密 · 全程留痕',
+  'group.card.open': '打开页面',
   'section.systemSettings': '系统设置',
   'section.capabilityCenter': '能力中心',
   'section.observability': '运行监控',
@@ -38,6 +46,14 @@ declare module '@deepseek-ai/dsh-client-ui-slots/client' {
 /** English dictionary, checked complete against the Chinese key set. */
 export const en = {
   'group.description': 'Choose a page to open.',
+  'group.eyebrow': 'AgentOps · Personal SupAgent',
+  'group.tagline': 'Multi-agent office orchestration & governance',
+  'group.chip.manager': 'Manager dispatch',
+  'group.chip.workflow': 'Workflow orchestration',
+  'group.chip.knowledge': 'Knowledge & data Q&A',
+  'group.chip.channel': 'WeCom · Feishu bots',
+  'group.chip.audit': 'Encrypted secrets · Audited runs',
+  'group.card.open': 'Open page',
   'section.systemSettings': 'System settings',
   'section.capabilityCenter': 'Capabilities',
   'section.observability': 'Operations',
@@ -58,6 +74,14 @@ export const en = {
 /** Japanese dictionary, checked complete against the Chinese key set. */
 export const ja = {
   'group.description': '開くページを選択してください。',
+  'group.eyebrow': 'AgentOps · Personal SupAgent',
+  'group.tagline': 'マルチエージェント業務オーケストレーション＆ガバナンス',
+  'group.chip.manager': 'マネージャー派遣',
+  'group.chip.workflow': 'ワークフロー編成',
+  'group.chip.knowledge': 'ナレッジ・データ質問',
+  'group.chip.channel': 'WeCom · Feishu Bot',
+  'group.chip.audit': '認証情報暗号化・全行程記録',
+  'group.card.open': 'ページを開く',
   'section.systemSettings': 'システム設定',
   'section.capabilityCenter': '機能センター',
   'section.observability': '実行監視',
@@ -78,6 +102,14 @@ export const ja = {
 /** Spanish dictionary, checked complete against the Chinese key set. */
 export const es = {
   'group.description': 'Elija una página para abrir.',
+  'group.eyebrow': 'AgentOps · Personal SupAgent',
+  'group.tagline': 'Orquestación y gobernanza de agentes para la oficina',
+  'group.chip.manager': 'Despacho del Manager',
+  'group.chip.workflow': 'Orquestación de flujos',
+  'group.chip.knowledge': 'Conocimiento y consultas',
+  'group.chip.channel': 'Bots WeCom · Feishu',
+  'group.chip.audit': 'Secretos cifrados · Auditoría',
+  'group.card.open': 'Abrir página',
   'section.systemSettings': 'Ajustes del sistema',
   'section.capabilityCenter': 'Centro de capacidades',
   'section.observability': 'Supervisión',
@@ -98,6 +130,14 @@ export const es = {
 /** French dictionary, checked complete against the Chinese key set. */
 export const fr = {
   'group.description': 'Choisissez une page à ouvrir.',
+  'group.eyebrow': 'AgentOps · Personal SupAgent',
+  'group.tagline': 'Orchestration et gouvernance multi-agents de bureau',
+  'group.chip.manager': 'Répartition Manager',
+  'group.chip.workflow': 'Orchestration de workflows',
+  'group.chip.knowledge': 'Connaissances et requêtes',
+  'group.chip.channel': 'Bots WeCom · Feishu',
+  'group.chip.audit': 'Secrets chiffrés · Journalisation',
+  'group.card.open': 'Ouvrir la page',
   'section.systemSettings': 'Paramètres système',
   'section.capabilityCenter': 'Centre de capacités',
   'section.observability': 'Supervision',
@@ -118,6 +158,14 @@ export const fr = {
 /** German dictionary, checked complete against the Chinese key set. */
 export const de = {
   'group.description': 'Wählen Sie eine Seite zum Öffnen.',
+  'group.eyebrow': 'AgentOps · Personal SupAgent',
+  'group.tagline': 'Multi-Agent-Büro-Orchestrierung & Governance',
+  'group.chip.manager': 'Manager-Disposition',
+  'group.chip.workflow': 'Workflow-Orchestrierung',
+  'group.chip.knowledge': 'Wissen & Datenabfragen',
+  'group.chip.channel': 'WeCom- · Feishu-Bots',
+  'group.chip.audit': 'Verschlüsselte Geheimnisse · Protokoll',
+  'group.card.open': 'Seite öffnen',
   'section.systemSettings': 'Systemeinstellungen',
   'section.capabilityCenter': 'Fähigkeitszentrum',
   'section.observability': 'Laufzeitüberwachung',
@@ -138,6 +186,14 @@ export const de = {
 /** Russian dictionary, checked complete against the Chinese key set. */
 export const ru = {
   'group.description': 'Выберите страницу для открытия.',
+  'group.eyebrow': 'AgentOps · Personal SupAgent',
+  'group.tagline': 'Оркестрация и управление многоагентным офисом',
+  'group.chip.manager': 'Диспетчер Manager',
+  'group.chip.workflow': 'Оркестрация процессов',
+  'group.chip.knowledge': 'Знания и запросы',
+  'group.chip.channel': 'Боты WeCom · Feishu',
+  'group.chip.audit': 'Шифрование секретов · Аудит',
+  'group.card.open': 'Открыть страницу',
   'section.systemSettings': 'Системные настройки',
   'section.capabilityCenter': 'Центр возможностей',
   'section.observability': 'Мониторинг',
@@ -158,6 +214,14 @@ export const ru = {
 /** Portuguese dictionary, checked complete against the Chinese key set. */
 export const pt = {
   'group.description': 'Escolha uma página para abrir.',
+  'group.eyebrow': 'AgentOps · Personal SupAgent',
+  'group.tagline': 'Orquestração e governança de agentes para escritório',
+  'group.chip.manager': 'Despacho do Manager',
+  'group.chip.workflow': 'Orquestração de fluxos',
+  'group.chip.knowledge': 'Conhecimento e consultas',
+  'group.chip.channel': 'Bots WeCom · Feishu',
+  'group.chip.audit': 'Segredos cifrados · Auditoria',
+  'group.card.open': 'Abrir página',
   'section.systemSettings': 'Configurações do sistema',
   'section.capabilityCenter': 'Central de capacidades',
   'section.observability': 'Operações',

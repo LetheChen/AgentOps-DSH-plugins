@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.4.0
+
+DeepSeek Harness `0.4.0-rc.2` compatibility plus the Personal SupAgent product identity and a refreshed interface.
+
+### Changed
+
+- Every `@deepseek-ai/*` dependency and peer moved to `0.4.0-rc.2`; `engines.dsh` is `>=0.4.0-rc.2 <0.5.0`.
+- Product identity is **AgentOps-DSH / Personal SupAgent** — an open-source multi-agent office orchestration and governance workspace for DeepSeek Harness. README, package description, plugin detail documents, and the community listings carry the new positioning.
+- Group overview pages now open with a Personal SupAgent hero banner (eyebrow, tagline, capability chips) and richer destination cards with gradient icon tiles, hover lift, and an explicit open hint.
+- Main page headers gain a brand gradient accent bar, a deeper title weight, and a lighter shadow; workflow cards gain a hover lift, gradient top accent, and a gradient icon tile.
+
+### Compatibility
+
+- Verified against DeepSeek Harness `0.4.0-rc.2`; `engines.dsh` declares `>=0.4.0-rc.2 <0.5.0`.
+- Requires Node.js `^24.22.3 || >=26.13.1` and pnpm for DSH plugin installation.
+
+
 ## 0.3.2
 
 Task Sessions inherit the default permission instead of forcing full access.

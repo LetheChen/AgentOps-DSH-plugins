@@ -43,6 +43,6 @@ bootstrap 行先于依赖种子文件的能力运行：
 
 ## 兼容与验证
 
-工作区面向 DSH `0.4.0-rc.1`，`engines.dsh` 声明为 `>=0.4.0-rc.1 <0.5.0`。各包测试覆盖自身领域，客户端测试覆盖 Web 面板，根测试验证组合包清单、bootstrap 种子、知识同步和生成 Agent 人设一致性。
+工作区面向 DSH `0.4.0-rc.2`，`engines.dsh` 声明为 `>=0.4.0-rc.2 <0.5.0`。各包测试覆盖自身领域，客户端测试覆盖 Web 面板，根测试验证组合包清单、bootstrap 种子、知识同步和生成 Agent 人设一致性。
 
 发布脚本 `scripts/publish-workspace.mjs` 按工作区依赖图计算顺序：先发布组件包，最后发布 `@agentops-dsh/dsh-bundle`。
