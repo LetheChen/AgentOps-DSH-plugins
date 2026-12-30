@@ -10,7 +10,7 @@
 - **Capabilities and credentials** — connector instances, Agent-preset bindings, encrypted local credentials, and audit views.
 - **Deployment control** — local artifact builds, SSH-backed releases, image backups, health checks, rollback journals, and remote log collection.
 - **Channel gateway** — signed Feishu and WeCom callbacks routed into Agent Sessions with durable replies.
-- **Web panels** — grouped hierarchical sidebar with an overview page per group, plus panels for Agents, workflows, run history, schedules, vault, security, knowledge, tasks, evaluation, deployment, and capabilities.
+- **Web panels** — grouped hierarchical sidebar with an overview page per group, plus panels for Agents, workflows, Session fleet and Session collaboration views, schedules, vault, security, knowledge, tasks, evaluation, deployment, and capabilities.
 
 ## First load
 

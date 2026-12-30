@@ -9,8 +9,8 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from 'react'
-import { IconRefreshOutlineRegular, IconCordisPluginOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
+import { IconRefreshOutlineRegular, IconCordisPluginOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import { createCapabilityApi, type CapabilityRpcResult } from './api.ts'
 import { zh as copy } from './locales.ts'
 import type { CapabilityAgentPresetReader } from './index.ts'
@@ -747,7 +747,7 @@ export function CapabilityPanel({ readPresets }: { readonly readPresets?: Capabi
   const enabledCount = instances.filter(item => item.status === 'enabled').length
 
   return (
-    <div className="ao-page ao-capability-page">
+    <div className="ao-page ao-capability-page agentops-theme-scope">
       <header className="ao-capability-hero">
         <div className="ao-capability-hero-copy">
           <div className="ao-capability-kicker">{t('page.kicker')}</div>

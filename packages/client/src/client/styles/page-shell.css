@@ -45,8 +45,10 @@
   position: relative;
   overflow: hidden;
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 16px;
   min-width: 0;
   padding: 22px 26px 22px 30px;
@@ -94,7 +96,7 @@
 
 .ao-page-actions {
   display: flex;
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;

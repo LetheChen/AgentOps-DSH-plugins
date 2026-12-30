@@ -17,7 +17,7 @@ This is an independent community project, not an official DeepSeek AI release. I
 - **Capability center and vault** — connector instances, Agent-preset bindings, encrypted secrets stored locally, and audit views.
 - **Deployment and log collection** — artifact manifests, SSH-backed releases, image backups, health checks, rollback journals, and remote log pulls.
 - **Channel gateway** — signed Feishu and WeCom callbacks routed to Agent Sessions with durable replies. The public route prefix is `/agentops/channels`.
-- **Web control panels** — Agent catalogue, workflow editor, run history, schedules, vault, security, knowledge, task, evaluation, deployment, and capability panels.
+- **Web control panels** — Agent catalogue, workflow editor, Session fleet and Session collaboration views, schedules, vault, security, knowledge, task, evaluation, deployment, and capability panels.
 - **Optional browser bundle** — separately installable `@agentops-dsh/dsh-browser` mounts DSH browser-use with the Chrome DevTools MCP provider.
 
 ## Screenshots

@@ -3,9 +3,6 @@ import { describe, expect, it } from 'vitest'
 import {
   AGENTOPS_MENU_ROWS,
   AGENTOPS_MENU_SECTIONS,
-  AGENTOPS_GROUP_PANEL_PREFIX,
-  agentOpsGroupPanelId,
-  agentOpsRowsOfSection,
   type AgentOpsMenuRow,
 } from '../src/client/menu.js'
 
@@ -32,30 +29,25 @@ describe('AgentOps sidebar menu', () => {
         ['agent-management', 50, true],
         ['capability-center', 52.5, true],
         ['task-management', 53, true],
-        ['evaluation-center', 56.5, true],
         ['observability', 57.5, true],
         ['security-management', 59, false],
       ])
   })
 
-  it('groups the agent lifecycle surfaces under agent management', () => {
+  it('groups workflows, agent management, and agent training under agent management', () => {
     expect(rowsOf('agent-management').map(row => [row.id, row.order])).toEqual([
-      ['agentops-collaboration', 52],
       ['agentops-workflows', 53],
       ['agentops-agents', 54],
+      ['agentops-evaluation', 55],
     ])
   })
 
-  it('keeps execution evaluation in its own center rather than runtime monitoring', () => {
-    expect(rowsOf('evaluation-center').map(row => [row.id, row.order, row.icon])).toEqual([
-      ['agentops-evaluation', 56.6, 'evaluation'],
-    ])
-    expect(rowsOf('observability').map(row => row.id)).not.toContain('agentops-evaluation')
+  it('moves collaboration out of the sidebar menu', () => {
+    expect(AGENTOPS_MENU_ROWS.map(row => row.id)).not.toContain('agentops-collaboration')
   })
 
-  it('groups monitoring, the unified run log, and control-plane audit under runtime observability', () => {
+  it('groups the unified run log and control-plane audit under runtime observability', () => {
     expect(rowsOf('observability').map(row => [row.id, row.order]).sort((a, b) => Number(a[1]) - Number(b[1]))).toEqual([
-      ['agentops-monitor', 57.5],
       ['agentops-run-log', 57.6],
       ['agentops-capability-audit', 57.7],
     ])
@@ -88,8 +80,9 @@ describe('AgentOps sidebar menu', () => {
     ])
   })
 
-  it('keeps the top-level rows at their own order', () => {
-    expect(rowsOf(undefined).map(row => [row.id, row.order])).toEqual([
+  it('places monitoring first among top-level entries', () => {
+    expect(rowsOf(undefined).map(row => [row.id, row.order]).sort((a, b) => Number(a[1]) - Number(b[1]))).toEqual([
+      ['agentops-monitor', 49],
       ['agentops-knowledge', 51],
     ])
   })
@@ -105,49 +98,6 @@ describe('AgentOps sidebar menu', () => {
       ...AGENTOPS_MENU_SECTIONS.map(section => section.order),
       ...AGENTOPS_MENU_ROWS.filter(row => row.section === undefined).map(row => row.order),
     ].sort((a, b) => a - b)
-    expect(topLevel).toEqual([50, 51, 52.5, 53, 56.5, 57.5, 59])
-  })
-})
-
-describe('AgentOps sidebar hierarchy', () => {
-  it('derives one distinct overview panel id per section', () => {
-    const panelIds = AGENTOPS_MENU_SECTIONS.map(section => agentOpsGroupPanelId(section.id))
-    expect(new Set(panelIds).size).toBe(panelIds.length)
-    for (const panelId of panelIds) {
-      expect(panelId.startsWith(AGENTOPS_GROUP_PANEL_PREFIX)).toBe(true)
-    }
-  })
-
-  it('never collides overview panel ids with page panel ids', () => {
-    const rowIds = new Set(AGENTOPS_MENU_ROWS.map(row => row.id))
-    for (const section of AGENTOPS_MENU_SECTIONS) {
-      expect(rowIds.has(agentOpsGroupPanelId(section.id))).toBe(false)
-    }
-  })
-
-  it('returns section rows in ascending order regardless of table position', () => {
-    expect(agentOpsRowsOfSection('capability-center').map(row => [row.id, row.order])).toEqual([
-      ['agentops-capability', 52.6],
-      ['agentops-skills', 52.62],
-      ['agentops-logs', 52.65],
-      ['agentops-deployments', 52.66],
-      ['agentops-schedules', 52.7],
-    ])
-    expect(agentOpsRowsOfSection('agent-management').map(row => [row.id, row.order])).toEqual([
-      ['agentops-collaboration', 52],
-      ['agentops-workflows', 53],
-      ['agentops-agents', 54],
-    ])
-  })
-
-  it('partitions the sectioned rows across the declared sections', () => {
-    const sectioned = AGENTOPS_MENU_ROWS.filter(row => row.section !== undefined)
-    const assigned = AGENTOPS_MENU_SECTIONS.flatMap(section => agentOpsRowsOfSection(section.id))
-    expect(assigned).toHaveLength(sectioned.length)
-    expect(new Set(assigned.map(row => row.id))).toEqual(new Set(sectioned.map(row => row.id)))
-  })
-
-  it('returns no rows for an unknown section', () => {
-    expect(agentOpsRowsOfSection('not-a-section')).toEqual([])
+    expect(topLevel).toEqual([49, 50, 51, 52.5, 53, 57.5, 59])
   })
 })

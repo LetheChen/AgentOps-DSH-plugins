@@ -17,7 +17,6 @@ import schedules from './schedules.css?inline'
 import a2ui from './a2ui.css?inline'
 import a2uiFix from './a2ui-fix.css?inline'
 import monitor from './monitor.css?inline'
-import runHistory from './run-history.css?inline'
 import collaboration from './collaboration.css?inline'
 import security from './security.css?inline'
 import starmap from './starmap.css?inline'
@@ -40,7 +39,6 @@ const SHEETS: Record<string, string> = {
   'agentops/a2ui': a2ui,
   'agentops/a2ui-fix': a2uiFix,
   'agentops/monitor': monitor,
-  'agentops/run-history': runHistory,
   'agentops/collaboration': collaboration,
   'agentops/security': security,
   'agentops/starmap': starmap,

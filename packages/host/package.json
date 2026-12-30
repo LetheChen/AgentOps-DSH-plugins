@@ -1,7 +1,7 @@
 {
   "name": "@agentops-dsh/dsh-host",
   "description": "AgentOps host capabilities on the DeepSeek Harness: deployment snapshot, knowledge, DAG and task domains.",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": false,
   "type": "module",
   "main": "lib/index.js",

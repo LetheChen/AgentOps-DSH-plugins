@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.5.0
+
+Sync the session fleet and collaboration surfaces from the AgentOps-DSH development repository.
+
+### Added
+
+- Session fleet: host `session-fleet` service and `model-pricing` helper, plus browser fleet API, model, cards, and panel.
+- Session collaboration: the Session-scoped Agent family view registered as a `conversation.view` entry, backed by the Session fleet cards.
+
+### Changed
+
+- Removed the old collaboration, run-history, and session-replay panels and their localization namespaces.
+- Menu: removed the collaboration entry; evaluation joins Agent management; monitor is a top-level entry; `runLog` replaces the old runs icon.
+- Refreshed run-log, page-shell, theme, and ui-capability styling; updated READMEs, tests, and the client package metadata (`@deepseek-ai/dsh-client-ui-conversation`).
+- DSH 0.4 compatibility is retained: `ConnectionAuthentication`, body resolved-theme attribute, `/client` subpath imports, and the plugin's hierarchical sidebar.
+
+### Compatibility
+
+- DeepSeek Harness `0.4.0-rc.2` (`engines.dsh`: `>=0.4.0-rc.2 <0.5.0`).
+- Node.js `^24.22.3 || >=26.13.1`.
+
+
 ## 0.4.0
 
 DeepSeek Harness `0.4.0-rc.2` compatibility plus the Personal SupAgent product identity and a refreshed interface.

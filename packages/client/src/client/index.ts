@@ -9,10 +9,10 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type { MainPanelId } from '@deepseek-ai/dsh-client-ui-layout/client'
 import type {} from '@deepseek-ai/dsh-client-locale/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { MainPanelId } from '@deepseek-ai/dsh-client-ui-layout/client'
 import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
 import { createElement, type ReactElement } from 'react'
@@ -20,11 +20,11 @@ import { createElement, type ReactElement } from 'react'
 import { KnowledgeIcon, KnowledgePanel } from './knowledge-panel.tsx'
 import './styles/all.ts'
 
-import { A2uiPanel, A2uiPanelIcon } from './a2ui-panel.tsx'
+import { A2uiPanel } from './a2ui-panel.tsx'
+import { A2uiPanelIcon } from './a2ui-icon.tsx'
 import { registerSurfaceScreen } from './surface-screen/register.ts'
 import { AgentsIcon, AgentsPanel } from './agents-panel.tsx'
 import { createAgentFeedback } from './agent-feedback.tsx'
-import { RunHistoryIcon, RunHistoryPanel } from './run-history-panel.tsx'
 import { RunLogPanel } from './run-log-panel.tsx'
 import {
   SecurityIcon,
@@ -33,8 +33,6 @@ import {
   SecurityTokensPanel,
   SecurityUsersPanel,
 } from './security-panel.tsx'
-import { CollaborationIcon, CollaborationPanel } from './collaboration-panel.tsx'
-import { createRerunFeedback } from './collaboration-feedback.tsx'
 import {
   COLLAB_NS,
   de as collabDe,
@@ -46,7 +44,6 @@ import {
   ru as collabRu,
   zh as collabZh,
 } from './collaboration-locales.js'
-import { requestCollaborationRun } from './collaboration-target.js'
 import { resolveClientConfig } from '../config.js'
 import {
   PAGE_NS,
@@ -60,7 +57,6 @@ import {
   zh as pageZh,
 } from './page-locales.js'
 import { VaultIcon, VaultPanel } from './vault-panel.tsx'
-import { SessionReplayIcon, SessionReplayPanel } from './session-replay-panel.tsx'
 import { MonitorIcon, MonitorPanel } from './monitor-panel.tsx'
 import { EvaluationIcon } from './evaluation-panel.tsx'
 import { TaskCenterIcon, TaskCenterPanel } from './task-center-panel.tsx'
@@ -73,6 +69,7 @@ import { SkillsIcon, SkillsPanel } from './skills-panel.tsx'
 import { WorkflowsIcon, WorkflowsPanel } from './workflows-panel.tsx'
 import { AgentOpsIcon, AgentOpsPanel } from './panel.tsx'
 import { AgentOpsGroupPanel, type AgentOpsGroupCard } from './group-panel.tsx'
+import { SessionCollaborationPanel } from './session-collaboration-panel.tsx'
 import { de, en, es, fr, ja, NS, pt, ru, zh } from './locales.js'
 import {
   AGENTS_NS,
@@ -85,17 +82,6 @@ import {
   ru as agentsRu,
   zh as agentsZh,
 } from './agent-locales/index.js'
-import {
-  RUNS_NS,
-  de as runsDe,
-  en as runsEn,
-  es as runsEs,
-  fr as runsFr,
-  ja as runsJa,
-  pt as runsPt,
-  ru as runsRu,
-  zh as runsZh,
-} from './run-history-locales.js'
 import {
   EVALUATION_NS,
   de as evaluationDe,
@@ -147,7 +133,6 @@ import {
   AGENT_MANAGEMENT_SECTION_ID,
   CAPABILITY_CENTER_SECTION_ID,
   TASK_MANAGEMENT_SECTION_ID,
-  EVALUATION_CENTER_SECTION_ID,
   OBSERVABILITY_SECTION_ID,
   SECURITY_MANAGEMENT_SECTION_ID,
   agentOpsGroupPanelId,
@@ -162,7 +147,6 @@ const WORKFLOWS_PANEL_ID = 'agentops-workflows'
 const AGENTS_PANEL_ID = 'agentops-agents'
 const SCHEDULES_PANEL_ID = 'agentops-schedules'
 const SKILLS_PANEL_ID = 'agentops-skills'
-const RUNS_PANEL_ID = 'agentops-runs'
 const EVALUATION_PANEL_ID = 'agentops-evaluation'
 const RUN_LOG_PANEL_ID = 'agentops-run-log'
 const SECURITY_USERS_PANEL_ID = 'agentops-security-users'
@@ -170,7 +154,6 @@ const SECURITY_ROLES_PANEL_ID = 'agentops-security-roles'
 const SECURITY_SESSIONS_PANEL_ID = 'agentops-security-sessions'
 const SECURITY_TOKENS_PANEL_ID = 'agentops-security-tokens'
 const MONITOR_PANEL_ID = 'agentops-monitor'
-const COLLAB_PANEL_ID = 'agentops-collaboration'
 const TASK_CENTER_PANEL_ID = 'agentops-task-center'
 const INBOX_PANEL_ID = 'agentops-inbox'
 const STARMAP_PANEL_ID = 'agentops-starmap'
@@ -179,11 +162,9 @@ const PROJECTS_PANEL_ID = 'agentops-projects'
 const LIST_PANEL_ID = 'agentops-list'
 const GANTT_PANEL_ID = 'agentops-gantt'
 const VAULT_PANEL_ID = 'agentops-vault'
-const REPLAY_PANEL_ID = 'agentops-replay'
 const A2UI_PANEL_ID = 'agentops-a2ui'
 
-/** The collaboration panel id in the shape the layout navigation expects. */
-const COLLAB_MAIN_PANEL_ID = COLLAB_PANEL_ID as MainPanelId
+const COLLABORATION_VIEW_ID = 'agentops-collaboration'
 
 /** Sidebar glyph component rendered for a menu entry. */
 type PanelIcon = (props: { readonly size?: number }) => ReactElement
@@ -194,19 +175,6 @@ export function apply(ctx: Context): void {
   ctx.effect(
     () => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }),
     'agentops-client: workflow dictionaries',
-  )
-  ctx.effect(
-    () => ctx.locale.register(RUNS_NS, {
-      zh: runsZh,
-      en: runsEn,
-      ja: runsJa,
-      es: runsEs,
-      fr: runsFr,
-      de: runsDe,
-      ru: runsRu,
-      pt: runsPt,
-    }),
-    'agentops-client: run history dictionaries',
   )
   ctx.effect(
     () => ctx.locale.register(EVALUATION_NS, {
@@ -300,15 +268,13 @@ export function apply(ctx: Context): void {
     'agentops-client: page dictionaries',
   )
   const workflowT = ctx.locale.bind(NS)
-  const runsT = ctx.locale.bind(RUNS_NS)
   const evaluationT = ctx.locale.bind(EVALUATION_NS)
   const collabT = ctx.locale.bind(COLLAB_NS)
   const agentsT = ctx.locale.bind(AGENTS_NS)
   const securityT = ctx.locale.bind(SECURITY_NS)
   const menuT = ctx.locale.bind(MENU_NS)
   const tasksT = ctx.locale.bind(TASKS_NS)
-  const rerunFeedback = createRerunFeedback()
-  rerunFeedback.register(ctx)
+  const pageT = ctx.locale.bind(PAGE_NS)
   const agentFeedback = createAgentFeedback()
   agentFeedback.register(ctx)
   const clientConfig = resolveClientConfig(
@@ -358,12 +324,7 @@ export function apply(ctx: Context): void {
   ctx.slots.inject('main', () => ctx.slots.register({
     name: 'main',
     key: RUN_LOG_PANEL_ID,
-    inject: () => ({
-      openCollaboration: (runId: string) => {
-        requestCollaborationRun(runId)
-        ctx.layout.selectPanel(COLLAB_MAIN_PANEL_ID)
-      },
-    }),
+    locale: PAGE_NS,
   }, RunLogPanel))
 
   ctx.slots.inject('main', () => ctx.slots.register({
@@ -371,20 +332,6 @@ export function apply(ctx: Context): void {
     key: EVALUATION_PANEL_ID,
     locale: EVALUATION_NS,
   }, EvaluationPanel))
-
-  ctx.slots.inject('main', () => ctx.slots.register({
-    name: 'main',
-    key: RUNS_PANEL_ID,
-    locale: RUNS_NS,
-    inject: () => ({
-      // The run history and the collaboration panel are two views of the same
-      // runs; the handoff parks the run id for the collaboration panel.
-      openCollaboration: (runId: string) => {
-        requestCollaborationRun(runId)
-        ctx.layout.selectPanel(COLLAB_MAIN_PANEL_ID)
-      },
-    }),
-  }, RunHistoryPanel))
 
   ctx.slots.inject('main', () => ctx.slots.register({
     name: 'main',
@@ -415,19 +362,16 @@ export function apply(ctx: Context): void {
     key: MONITOR_PANEL_ID,
   }, MonitorPanel))
 
-  ctx.slots.inject('main', () => ctx.slots.register({
-    name: 'main',
-    key: COLLAB_PANEL_ID,
+  ctx.slots.inject('conversation.view', () => ctx.slots.register({
+    name: 'conversation.view',
+    id: COLLABORATION_VIEW_ID,
+    order: 20,
     locale: COLLAB_NS,
-    inject: () => {
-      const initialRunId = new URLSearchParams(window.location.search).get('runId') ?? undefined
-      return {
-        pollIntervalMs: clientConfig.collaborationPollIntervalMs,
-        publishRerunNotice: rerunFeedback.publish,
-        ...(initialRunId === undefined ? {} : { initialRunId }),
-      }
-    },
-  }, CollaborationPanel))
+    label: () => collabT('sidebar.label'),
+    inject: () => ({
+      pollIntervalMs: clientConfig.collaborationPollIntervalMs,
+    }),
+  }, SessionCollaborationPanel))
 
   ctx.slots.inject('main', () => ctx.slots.register({
     name: 'main',
@@ -472,22 +416,15 @@ export function apply(ctx: Context): void {
 
   ctx.slots.inject('main', () => ctx.slots.register({
     name: 'main',
-    key: REPLAY_PANEL_ID,
-    locale: PAGE_NS,
-  }, SessionReplayPanel))
-
-  ctx.slots.inject('main', () => ctx.slots.register({
-    name: 'main',
     key: A2UI_PANEL_ID,
     locale: PAGE_NS,
   }, A2uiPanel))
 
   const icons: Record<AgentOpsMenuIcon, PanelIcon> = {
     knowledge: KnowledgeIcon,
-    collaboration: CollaborationIcon,
     workflows: WorkflowsIcon,
     agents: AgentsIcon,
-    runs: RunHistoryIcon,
+    runLog: A2uiPanelIcon,
     taskBoard: AgentOpsIcon,
     taskInbox: InboxIcon,
     starmap: StarMapIcon,
@@ -500,9 +437,8 @@ export function apply(ctx: Context): void {
     evaluation: EvaluationIcon,
     users: AgentsIcon,
     roles: SecurityIcon,
-    sessions: RunHistoryIcon,
+    sessions: SecurityIcon,
     tokens: VaultIcon,
-    sessionReplay: SessionReplayIcon,
     a2ui: A2uiPanelIcon,
     schedules: SchedulesIcon,
     skills: SkillsIcon,
@@ -515,8 +451,6 @@ export function apply(ctx: Context): void {
       case 'agentopsTasks': return tasksT(label.key)
       case 'agentopsAgents': return agentsT(label.key)
       case 'agentopsWorkflows': return workflowT(label.key)
-      case 'agentopsCollaboration': return collabT(label.key)
-      case 'agentopsRuns': return runsT(label.key)
       case 'agentopsSecurity': return securityT(label.key)
       case 'agentopsEvaluation': return evaluationT(label.key)
     }
@@ -536,7 +470,6 @@ export function apply(ctx: Context): void {
     [AGENT_MANAGEMENT_SECTION_ID]: AgentsIcon,
     [CAPABILITY_CENTER_SECTION_ID]: AgentOpsIcon,
     [TASK_MANAGEMENT_SECTION_ID]: TaskListIcon,
-    [EVALUATION_CENTER_SECTION_ID]: EvaluationIcon,
     [OBSERVABILITY_SECTION_ID]: MonitorIcon,
     [SECURITY_MANAGEMENT_SECTION_ID]: SecurityIcon,
   }
@@ -619,5 +552,5 @@ export function apply(ctx: Context): void {
   // Right-sidebar generative-UI screen: optional, so it is gated on its own
   // services rather than added to this plugin's `inject` (a missing sidebar must
   // not stop every panel from mounting).
-  ctx.inject(['sidebarRightTabs', 'sidebarRight'], () => { registerSurfaceScreen(ctx) })
+  ctx.inject(['sidebarRightTabs', 'sidebarRight'], () => { registerSurfaceScreen(ctx, pageT) })
 }

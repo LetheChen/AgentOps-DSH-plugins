@@ -17,7 +17,7 @@
 - **能力中心与凭据库** — 连接器实例、Agent preset 绑定、本地加密保存的凭据和审计视图。
 - **部署与日志采集** — artifact 清单、SSH 发布、镜像备份、健康检查、回滚日志和远端日志拉取。
 - **频道网关** — 经签名的飞书与企业微信回调路由到 Agent Session，并支持持久化回复；公开路由前缀为 `/agentops/channels`。
-- **Web 控制面板** — Agent 目录、工作流编辑器、运行历史、计划任务、凭据库、安全、知识库、任务、评估、部署和能力面板。
+- **Web 控制面板** — Agent 目录、工作流编辑器、Session 舰队与协作视图、计划任务、凭据库、安全、知识库、任务、评估、部署和能力面板。
 - **可选浏览器组合包** — 可单独安装 `@agentops-dsh/dsh-browser`，挂载 DSH browser-use 与 Chrome DevTools MCP provider。
 
 ## 界面截图
@@ -110,7 +110,7 @@ dsh plugin --profile web add /absolute/path/to/AgentOps-DSH-plugins
 | `@agentops-dsh/dsh-bundle` | 组合包根：补丁层、打包资产、bootstrap 与本地化元数据 |
 | `@agentops-dsh/dsh-contracts` | 共享的 Agent 与工作流定义解析、校验和序列化 |
 | `@agentops-dsh/dsh-workspace-layout` | 规范工作区路径与越界检查 |
-| `@agentops-dsh/dsh-host` | Agent 目录、计划任务、归档、surface、会话回放和工具目录 |
+| `@agentops-dsh/dsh-host` | Agent 目录、Session 舰队、模型价格、计划任务、归档、surface 和工具目录 |
 | `@agentops-dsh/dsh-dag` | 工作流目录、校验、编译、运行和运行历史 |
 | `@agentops-dsh/dsh-knowledge` | 知识空间、BM25 检索、Wiki 草稿、修订和模型工具 |
 | `@agentops-dsh/dsh-task` | 任务生命周期、评审门禁、事件历史和任务工具 |

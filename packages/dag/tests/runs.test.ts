@@ -6,6 +6,16 @@ import { test } from 'node:test'
 
 import { Context } from '@deepseek-ai/cordis'
 import { ConnectionAuthentication, HostConnectionService } from '@deepseek-ai/dsh-client-connection'
+import { CredentialProvider } from '@deepseek-ai/dsh-credentials'
+import type {
+  CredentialInfo,
+  CredentialKey,
+  CredentialRecord,
+  CredentialRecordEntry,
+  CredentialRecordInfo,
+  CredentialRef,
+  ResolvedCredential,
+} from '@deepseek-ai/dsh-credentials'
 import { WorkflowCatalogService } from '@agentops-dsh/dsh-workflow-catalog'
 
 import { apply } from '../src/dsh.ts'
@@ -95,6 +105,55 @@ interface RunDetailWire {
   }[]
 }
 
+class TestCredentials extends CredentialProvider {
+  record: CredentialRecord | undefined
+
+  override resolve(_ref: CredentialRef): Promise<ResolvedCredential | undefined> {
+    return Promise.resolve(undefined)
+  }
+
+  override describe(_ref: CredentialRef): Promise<CredentialInfo> {
+    return Promise.resolve({ configured: false, writable: true })
+  }
+
+  override set(_ref: CredentialRef, _value: string): Promise<void> {
+    return Promise.resolve()
+  }
+
+  override unset(_ref: CredentialRef): Promise<void> {
+    return Promise.resolve()
+  }
+
+  override readRecord(_key: CredentialKey): Promise<CredentialRecord | undefined> {
+    return Promise.resolve(this.record)
+  }
+
+  override describeRecord(_key: CredentialKey): Promise<CredentialRecordInfo> {
+    return Promise.resolve(this.record === undefined
+      ? { configured: false, writable: true }
+      : { configured: true, kind: this.record.kind, writable: true })
+  }
+
+  override listRecords(): Promise<readonly CredentialRecordEntry[]> {
+    return Promise.resolve([])
+  }
+
+  override async modifyRecord(
+    _key: CredentialKey,
+    mutate: (current: CredentialRecord | undefined) => Promise<CredentialRecord | undefined>,
+  ): Promise<CredentialRecord | undefined> {
+    const next = await mutate(this.record)
+    if (next !== undefined) this.record = next
+    return this.record
+  }
+
+  override deleteRecord(_key: CredentialKey): Promise<void> {
+    this.record = undefined
+    return Promise.resolve()
+  }
+
+}
+
 function state(
   runId: string,
   startedAt: string,
@@ -153,6 +212,8 @@ async function mountedEnvironment(dbPath: string): Promise<{
   dispose: () => Promise<void>
 }> {
   const root = new Context()
+  const credentialFiber = root.plugin((ctx) => { new TestCredentials(ctx) })
+  await credentialFiber.await()
   const connectionFiber = root.plugin((ctx) => {
     new ConnectionAuthentication(ctx)
     new HostConnectionService(ctx, [])
@@ -175,6 +236,7 @@ async function mountedEnvironment(dbPath: string): Promise<{
     dispose: async () => {
       await applicationFiber.dispose()
       await connectionFiber.dispose()
+      await credentialFiber.dispose()
     },
   }
 }
@@ -209,6 +271,56 @@ void test('运行列表：status 与 workflowId 共同筛选', async () => {
     const body = await listBody(response)
     assert.equal(body.total, 1)
     assert.equal(body.runs[0]!.runId, 'run-2')
+  })
+})
+
+void test('运行列表：sessionId 匹配根会话、尝试父会话与节点子会话', async () => {
+  await withStore(async (store) => {
+    store.save(state('root-run', '2026-10-25T00:00:00.000Z', 'completed'), 'logs', { sessionId: 'root-session' })
+    store.save(state('other-run', '2026-10-25T00:01:00.000Z', 'completed'), 'logs', { sessionId: 'other-session' })
+    const attempt = store.beginRun(
+      'child-run',
+      'logs',
+      '2026-10-25T00:02:00.000Z',
+      {},
+      { sessionId: 'root-session' },
+    )
+    const nodeAttempt = store.startNodeAttempt({
+      attemptId: attempt.attemptId,
+      nodeId: 'scan',
+      startedAt: '2026-10-25T00:02:01.000Z',
+    })
+    store.settleNodeAttempt({
+      nodeAttemptId: nodeAttempt.nodeAttemptId,
+      childSessionId: 'child-session',
+      status: 'completed',
+      finishedAt: '2026-10-25T00:02:02.000Z',
+      durability: 'durable',
+      phases: [],
+    })
+    store.save(
+      state('child-run', '2026-10-25T00:02:00.000Z', 'completed'),
+      'logs',
+      { sessionId: 'root-session' },
+      attempt.attemptId,
+    )
+
+    const list = createRunListHandler(store)
+    for (const [sessionId, expectedIds] of [
+      ['root-session', ['child-run', 'root-run']],
+      ['child-session', ['child-run']],
+    ] as const) {
+      const response = list(new Request(
+        `http://localhost/api/agentops/runs?sessionId=${encodeURIComponent(sessionId)}`,
+      ))
+      assert.equal(response.status, 200)
+      const page = await response.json() as RunListWire
+      assert.equal(page.total, expectedIds.length)
+      assert.deepEqual(page.runs.map(run => run.runId).sort(), expectedIds)
+    }
+    const missing = list(new Request('http://localhost/api/agentops/runs?sessionId=missing'))
+    assert.equal(missing.status, 200)
+    assert.equal((await missing.json() as RunListWire).total, 0)
   })
 })
 

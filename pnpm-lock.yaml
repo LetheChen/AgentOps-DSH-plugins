@@ -325,6 +325,9 @@ importers:
       '@deepseek-ai/dsh-client-test-runtime':
         specifier: 0.4.0-rc.2
         version: 0.4.0-rc.2(e53f7611389bc55ebb19560a4b2d3d65)
+      '@deepseek-ai/dsh-client-ui-conversation':
+        specifier: 0.4.0-rc.2
+        version: 0.4.0-rc.2(@deepseek-ai/cordis@4.3.0)
       '@deepseek-ai/dsh-client-ui-layout':
         specifier: 0.4.0-rc.2
         version: 0.4.0-rc.2(@deepseek-ai/cordis@4.3.0)
