@@ -1,6 +1,10 @@
 [
-  "docs/screenshots/01-agent-management.png",
+  "docs/screenshots/01-agent-collaboration.png",
   "docs/screenshots/02-workflow-management.png",
-  "docs/screenshots/03-capability-center.png",
-  "docs/screenshots/04-knowledge-base.png"
+  "docs/screenshots/03-workflow-editor.png",
+  "docs/screenshots/04-knowledge-memory.png",
+  "docs/screenshots/05-capability-center.png",
+  "docs/screenshots/06-task-center.png",
+  "docs/screenshots/07-monitor-center.png",
+  "docs/screenshots/08-generative-ui.png"
 ]

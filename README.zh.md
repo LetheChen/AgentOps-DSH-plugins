@@ -1,12 +1,18 @@
 # AgentOps-DSH · Personal SupAgent
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/lockup-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="brand/lockup-light.png">
+    <img src="brand/lockup-light.png" alt="AgentOps-DSH · Personal SupAgent" width="720">
+  </picture>
+</p>
+
 [English](README.md) | 中文
 
-**AgentOps-DSH / Personal SupAgent** 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（`dsh`）的开源多智能体办公调度与治理工作台（multi-agent office orchestration & governance）。一个 Manager 入口调度，工作流编排、知识、问数、OA、运维、日志、任务、编码、内容与调研 Agent；支持企业微信、飞书 Bot；能力以插件装配，凭证加密存储，运行全程留痕。
+**AgentOps-DSH / Personal SupAgent** 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（`dsh`）的开源多智能体办公调度与治理工作台（multi-agent office orchestration & governance）。一个 Manager 入口统一调度工作流编排、知识、问数、OA、运维、日志、任务、编码、内容与调研 Agent；支持企业微信、飞书 Bot；能力以插件装配，凭证加密存储，运行全程留痕。安装一个插件，即可获得一个完整、可扩展的办公平台：自由添加自己的 Agent，把已有 Skill 固化成可视化 DAG 工作流。
 
 这是一个独立的社区项目，并非 DeepSeek AI 官方发布。它通过公开的 DSH 包进行集成，不修改 DSH 核心源码。
-
-![AgentOps 图标](icon.png)
 
 ## 提供的能力
 
@@ -22,11 +28,17 @@
 
 ## 界面截图
 
-| 分层侧边栏与分组概览 | 工作流管理 |
+| Agent 协作可视化 | 工作流管理 |
 |---|---|
-| ![AgentOps 分层侧边栏](docs/screenshots/01-agent-management.png) | ![工作流管理](docs/screenshots/02-workflow-management.png) |
-| **能力中心** | **知识库管理** |
-| ![能力中心](docs/screenshots/03-capability-center.png) | ![知识库管理](docs/screenshots/04-knowledge-base.png) |
+| ![Agent 协作可视化](docs/screenshots/01-agent-collaboration.png) | ![工作流管理](docs/screenshots/02-workflow-management.png) |
+| **可视化工作流** | **知识记忆管理** |
+| ![可视化工作流](docs/screenshots/03-workflow-editor.png) | ![知识记忆管理](docs/screenshots/04-knowledge-memory.png) |
+| **能力与连接器** | **任务中心** |
+| ![能力与连接器](docs/screenshots/05-capability-center.png) | ![任务中心](docs/screenshots/06-task-center.png) |
+| **监控中心** | **生成式 UI 面板** |
+| ![监控中心](docs/screenshots/07-monitor-center.png) | ![生成式 UI 面板](docs/screenshots/08-generative-ui.png) |
+| **镜像容器部署托管** | |
+| ![镜像容器部署托管](docs/screenshots/09-deployment-hosting.png) | |
 
 ## 环境要求
 

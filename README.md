@@ -1,12 +1,18 @@
 # AgentOps-DSH · Personal SupAgent
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/lockup-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="brand/lockup-light.png">
+    <img src="brand/lockup-light.png" alt="AgentOps-DSH · Personal SupAgent" width="720">
+  </picture>
+</p>
+
 English | [中文](README.zh.md)
 
-**AgentOps-DSH / Personal SupAgent** is an open-source multi-agent office orchestration and governance workspace built on [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`). One Manager entry dispatches work across specialized workflow-orchestration, knowledge, data Q&A, OA, operations, log, task, coding, content, and research Agents. It supports WeCom and Feishu bots, assembles capabilities as plugins, encrypts credentials at rest, and records every run end to end.
+**AgentOps-DSH / Personal SupAgent** is an open-source multi-agent office orchestration and governance workspace built on [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`). A single Manager entry dispatches work across workflow-orchestration, knowledge, data Q&A, OA, operations, log, task, coding, content, and research Agents. It supports WeCom and Feishu bots, assembles capabilities as plugins, encrypts credentials at rest, and records every run end to end. Install one plugin for a complete, extensible office platform: add your own Agents and turn existing Skills into visual DAG workflows.
 
 This is an independent community project, not an official DeepSeek AI release. It integrates with published DSH packages without modifying DSH core source.
-
-![AgentOps icon](icon.png)
 
 ## What it adds
 
@@ -22,11 +28,17 @@ This is an independent community project, not an official DeepSeek AI release. I
 
 ## Screenshots
 
-| Hierarchical sidebar and group overview | Workflow management |
+| Agent collaboration | Workflow management |
 |---|---|
-| ![AgentOps hierarchical sidebar](docs/screenshots/01-agent-management.png) | ![Workflow management](docs/screenshots/02-workflow-management.png) |
-| **Capability center** | **Knowledge base** |
-| ![Capability center](docs/screenshots/03-capability-center.png) | ![Knowledge base](docs/screenshots/04-knowledge-base.png) |
+| ![Agent collaboration](docs/screenshots/01-agent-collaboration.png) | ![Workflow management](docs/screenshots/02-workflow-management.png) |
+| **Visual workflow editor** | **Knowledge and memory** |
+| ![Visual workflow editor](docs/screenshots/03-workflow-editor.png) | ![Knowledge and memory](docs/screenshots/04-knowledge-memory.png) |
+| **Capability and connectors** | **Task center** |
+| ![Capability and connectors](docs/screenshots/05-capability-center.png) | ![Task center](docs/screenshots/06-task-center.png) |
+| **Monitoring center** | **Generative UI panel** |
+| ![Monitoring center](docs/screenshots/07-monitor-center.png) | ![Generative UI panel](docs/screenshots/08-generative-ui.png) |
+| **Image and container deployment hosting** | |
+| ![Image and container deployment hosting](docs/screenshots/09-deployment-hosting.png) | |
 
 ## Requirements
 

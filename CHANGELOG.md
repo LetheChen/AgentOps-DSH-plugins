@@ -15,6 +15,8 @@ Sync the session fleet and collaboration surfaces from the AgentOps-DSH developm
 - Menu: removed the collaboration entry; evaluation joins Agent management; monitor is a top-level entry; `runLog` replaces the old runs icon.
 - Refreshed run-log, page-shell, theme, and ui-capability styling; updated READMEs, tests, and the client package metadata (`@deepseek-ai/dsh-client-ui-conversation`).
 - DSH 0.4 compatibility is retained: `ConnectionAuthentication`, body resolved-theme attribute, `/client` subpath imports, and the plugin's hierarchical sidebar.
+- Sidebar: removed the nested-row arrow glyph, moved nested icons inward to keep alignment, and matched the dark-theme group hero to the warm gold palette.
+- Docs: refreshed the README and DETAIL screenshots from the current interface and reworked the product description.
 
 ### Compatibility
 

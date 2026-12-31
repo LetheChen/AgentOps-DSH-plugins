@@ -1,6 +1,6 @@
 ## AgentOps-DSH / Personal SupAgent
 
-**AgentOps-DSH / Personal SupAgent** is an open-source multi-agent office orchestration and governance workspace built on DeepSeek Harness (`dsh`). One Manager entry dispatches work across specialized workflow-orchestration, knowledge, data Q&A, OA, operations, log, task, coding, content, and research Agents. It supports WeCom and Feishu bots, assembles capabilities as plugins, encrypts credentials at rest, and records every run end to end.
+**AgentOps-DSH / Personal SupAgent** is an open-source multi-agent office orchestration and governance workspace built on DeepSeek Harness (`dsh`). A single Manager entry dispatches work across workflow-orchestration, knowledge, data Q&A, OA, operations, log, task, coding, content, and research Agents. It supports WeCom and Feishu bots, assembles capabilities as plugins, encrypts credentials at rest, and records every run end to end. Install one plugin for a complete, extensible office platform: add your own Agents and turn existing Skills into visual DAG workflows.
 
 ## Included capabilities
 

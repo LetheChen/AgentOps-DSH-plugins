@@ -2,7 +2,7 @@
   "name": "@agentops-dsh/dsh-bundle",
   "version": "0.5.0",
   "author": "LetheChen",
-  "description": "AgentOps-DSH / Personal SupAgent: open-source multi-agent office orchestration and governance workspace for DeepSeek Harness — Manager-led dispatch; workflow, knowledge, data Q&A, OA, operations, log, task, coding, content, and research Agents; WeCom/Feishu bots; plugin-assembled capabilities, encrypted credentials, and audited runs.",
+  "description": "AgentOps-DSH / Personal SupAgent: open-source multi-agent office orchestration and governance workspace for DeepSeek Harness — one Manager entry dispatches workflow-orchestration, knowledge, data Q&A, OA, operations, log, task, coding, content, and research Agents; WeCom and Feishu bots; plugin-assembled capabilities, encrypted credentials, and audited runs; install one plugin for a complete, extensible office platform with custom Agents and visual DAG workflows built from existing Skills.",
   "private": false,
   "type": "module",
   "main": "lib/types/bootstrap.js",
@@ -25,7 +25,8 @@
     "agentops",
     "multi-agent",
     "workflow",
-    "knowledge-base"
+    "knowledge-base",
+    "supagent"
   ],
   "exports": {
     ".": {
