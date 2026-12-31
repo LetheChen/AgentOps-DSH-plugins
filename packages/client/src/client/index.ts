@@ -474,7 +474,10 @@ export function apply(ctx: Context): void {
     [SECURITY_MANAGEMENT_SECTION_ID]: SecurityIcon,
   }
   const childIcon = (Icon: PanelIcon): PanelIcon => function AgentOpsChildIcon({ size }) {
-    return createElement(Icon, { size: size === undefined ? 14 : Math.max(12, size - 2) })
+    // DSH 0.4 dropped the sidebar section API, so nested rows are simulated:
+    // indent the glyph and the label instead of relying on the host's nested row class.
+    return createElement('span', { style: { display: 'inline-flex', transform: 'translateX(10px)' } },
+      createElement(Icon, { size: size === undefined ? 14 : Math.max(12, size - 2) }))
   }
 
   for (const group of groupProjects) {

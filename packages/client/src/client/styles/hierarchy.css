@@ -28,11 +28,36 @@
 }
 
 .agentops-surface[data-theme="dark"] .ao-group-hero {
+  color: #F7EEDC;
   background:
-    radial-gradient(circle at 88% -40%, rgba(255, 255, 255, 0.22), transparent 52%),
-    radial-gradient(circle at 8% 130%, rgba(56, 189, 248, 0.30), transparent 48%),
-    linear-gradient(135deg, #1D4ED8 0%, #4338CA 56%, #6D28D9 100%);
-  box-shadow: 0 14px 36px rgba(30, 58, 138, 0.45), 0 2px 6px rgba(0, 0, 0, 0.35);
+    radial-gradient(circle at 88% -40%, rgba(233, 197, 125, 0.24), transparent 52%),
+    radial-gradient(circle at 8% 130%, rgba(217, 168, 79, 0.20), transparent 48%),
+    linear-gradient(135deg, #4C3718 0%, #362813 56%, #211A0D 100%);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(233, 197, 125, 0.16);
+}
+
+.agentops-surface[data-theme="dark"] .ao-group-title {
+  color: #FBF3E4 !important;
+}
+
+.agentops-surface[data-theme="dark"] .ao-group-tagline {
+  color: rgba(243, 235, 221, 0.94);
+}
+
+.agentops-surface[data-theme="dark"] .ao-group-hero .ao-page-description {
+  color: rgba(243, 235, 221, 0.70) !important;
+}
+
+.agentops-surface[data-theme="dark"] .ao-group-eyebrow {
+  border-color: rgba(233, 197, 125, 0.36);
+  background: rgba(233, 197, 125, 0.12);
+  color: #F0D9A6;
+}
+
+.agentops-surface[data-theme="dark"] .ao-group-chips > li {
+  border-color: rgba(233, 197, 125, 0.28);
+  background: rgba(233, 197, 125, 0.10);
+  color: #EBD7B0;
 }
 
 .ao-group-hero-copy {
@@ -202,6 +227,20 @@
 .ao-group-card:hover .ao-group-card-arrow {
   color: var(--color-primary);
   transform: translateX(3px);
+}
+
+/* Dark theme keeps the warm gold palette on the destination cards. */
+.agentops-surface[data-theme="dark"] .ao-group-card::before {
+  background: linear-gradient(180deg, #D9A84F, #B8862F);
+}
+
+.agentops-surface[data-theme="dark"] .ao-group-card:hover {
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.40), 0 0 0 1px rgba(233, 197, 125, 0.18);
+}
+
+.agentops-surface[data-theme="dark"] .ao-group-card:hover .ao-group-card-icon {
+  background: linear-gradient(135deg, #D9A84F, #B8862F);
+  color: #1B150C;
 }
 
 @media (prefers-reduced-motion: reduce) {
