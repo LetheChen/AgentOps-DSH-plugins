@@ -6,7 +6,7 @@
  * load so edits under `$DSH_HOME/agentops/knowledge-base` become searchable
  * without a separate repository script.
  *
- * @module @agentops-dsh/dsh-bundle/bootstrap
+ * @module agentops-dsh/bootstrap
  */
 
 import { copyFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs'

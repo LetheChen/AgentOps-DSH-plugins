@@ -20,7 +20,7 @@
 - insert:
     # Seed packaged defaults into $DSH_HOME/agentops before capabilities use them.
     - id: agentops-bootstrap
-      name: '@agentops-dsh/dsh-bundle/bootstrap'
+      name: 'agentops-dsh/bootstrap'
 
     # M1 — deployment and system status (read-only service).
     #

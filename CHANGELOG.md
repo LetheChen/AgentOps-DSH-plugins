@@ -16,6 +16,7 @@ Sync the session fleet and collaboration surfaces from the AgentOps-DSH developm
 - Refreshed run-log, page-shell, theme, and ui-capability styling; updated READMEs, tests, and the client package metadata (`@deepseek-ai/dsh-client-ui-conversation`).
 - DSH 0.4 compatibility is retained: `ConnectionAuthentication`, body resolved-theme attribute, `/client` subpath imports, and the plugin's hierarchical sidebar.
 - Sidebar: removed the nested-row arrow glyph, moved nested icons inward to keep alignment, and matched the dark-theme group hero to the warm gold palette.
+- Package: the npm install entry is now the unscoped `agentops-dsh` package (`dsh plugin --profile web add agentops-dsh`); component packages keep the `@agentops-dsh/*` scope. The GitHub Release asset is `agentops-dsh-0.5.0.tgz`.
 - Docs: refreshed the README and DETAIL screenshots from the current interface and reworked the product description.
 
 ### Compatibility

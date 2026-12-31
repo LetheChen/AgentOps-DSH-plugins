@@ -37,7 +37,7 @@ dsh:
       - '@deepseek-ai/dsh-base'
       - '@deepseek-ai/dsh-web-app'
       - '@agentops-dsh/dsh-browser'
-      - '@agentops-dsh/dsh-bundle'
+      - 'agentops-dsh'
 ```
 
 ### 你得到什么
@@ -58,7 +58,7 @@ dsh:
 
 浏览器 provider 需要 DSH 的 Agents、tools、system-prompt 与 working-directory 服务。它每个进程只注册一个 provider，并为每个活动 Agent 创建一个浏览器 MCP 连接。Session 所有权、工具发现、截图投递和清理仍由 DSH 负责。
 
-这个 bundle 故意与 `@agentops-dsh/dsh-bundle` 分开：纯 AgentOps 部署可以不装它，也可以替换 provider 而不改 AgentOps 能力代码。
+这个 bundle 故意与 `agentops-dsh` 分开：纯 AgentOps 部署可以不装它，也可以替换 provider 而不改 AgentOps 能力代码。
 
 </details>
 

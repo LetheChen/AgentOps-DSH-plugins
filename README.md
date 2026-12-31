@@ -52,13 +52,13 @@ This is an independent community project, not an official DeepSeek AI release. I
 Install the prebuilt release tarball into the DSH Web profile:
 
 ```sh
-dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.4.0/agentops-dsh-bundle-0.4.0.tgz
+dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.5.0/agentops-dsh-0.5.0.tgz
 ```
 
 The same bundle installs from npm:
 
 ```sh
-dsh plugin --profile web add @agentops-dsh/dsh-bundle@0.4.0
+dsh plugin --profile web add agentops-dsh@0.5.0
 ```
 
 The npm bundle carries its component packages and runtime dependencies inside the published package, so the install needs no dependency build approval.
@@ -92,7 +92,7 @@ The local checkout keeps its own workspace dependencies through pnpm linking. Pu
 
 ## First run and data
 
-The bundle's first row is `@agentops-dsh/dsh-bundle/bootstrap`. On each load it:
+The bundle's first row is `agentops-dsh/bootstrap`. On each load it:
 
 1. Copies packaged default agents, workflows, mappings, domains, actors, evaluation standards, skills, and knowledge-base files into `$DSH_HOME/agentops/` without overwriting existing files.
 2. Synchronizes `$DSH_HOME/agentops/knowledge-base/` into the knowledge SQLite database using content hashes, adding versions only for changed documents.
@@ -119,7 +119,7 @@ To disable an individual capability, override or disable its row in the profile'
 
 | Package | Role |
 |---|---|
-| `@agentops-dsh/dsh-bundle` | Bundle root: patch layers, packaged assets, bootstrap, and locale metadata |
+| `agentops-dsh` | Bundle root: patch layers, packaged assets, bootstrap, and locale metadata |
 | `@agentops-dsh/dsh-contracts` | Shared Agent and workflow definition parsing, validation, and serialization |
 | `@agentops-dsh/dsh-workspace-layout` | Canonical workspace paths and containment checks |
 | `@agentops-dsh/dsh-host` | Agent catalogue, schedules, archive, surfaces, replay, and tool catalogue |
@@ -174,7 +174,7 @@ After authenticating with npm (`npm login`) in an account that can publish under
 node scripts/publish-workspace.mjs
 ```
 
-The publishing script sorts packages topologically and publishes every `@agentops-dsh/dsh-*` component. It then builds the self-contained bundle tarball and publishes that tarball as `@agentops-dsh/dsh-bundle`, so the registry release installs without dependency build approval.
+The publishing script sorts packages topologically and publishes every `@agentops-dsh/dsh-*` component. It then builds the self-contained bundle tarball and publishes that tarball as `agentops-dsh`, so the registry release installs without dependency build approval.
 
 If the npm account requires a one-time password for publishing, pass it with `--otp <code>`. The script skips package versions that already exist in the registry, so a run interrupted by an expired code resumes from the next package:
 

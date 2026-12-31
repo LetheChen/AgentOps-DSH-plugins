@@ -1,6 +1,6 @@
 # Optional AgentOps profile layer for DSH native browser use.
 #
-# Keep this separate from @agentops-dsh/dsh-bundle so AgentOps plugins can be
+# Keep this separate from agentops-dsh so AgentOps plugins can be
 # distributed without depending on one concrete experimental browser provider.
 # The provider is process-wide and registers one MCP server per live Agent.
 

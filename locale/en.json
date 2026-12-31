@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "AgentOps workspace",
-    "description": "Adds a multi-agent workspace with knowledge bases, DAG workflows, tasks, evaluation, deployment control, and operational panels.",
+    "title": "AgentOps-DSH / Personal SupAgent",
+    "description": "AgentOps-DSH / Personal SupAgent is an open-source multi-agent office orchestration and governance workspace for DeepSeek Harness: one Manager entry dispatches workflow-orchestration, knowledge, data Q&A, OA, operations, log, task, coding, content, and research Agents; supports WeCom and Feishu bots; capabilities are assembled as plugins, credentials are encrypted at rest, and every run is audited. Install one plugin for a complete, extensible office platform: add your own Agents and turn existing Skills into visual DAG workflows.",
     "detail": "docs/DETAIL.md"
   }
 }

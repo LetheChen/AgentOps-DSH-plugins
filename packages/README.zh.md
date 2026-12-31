@@ -9,7 +9,7 @@ kind: "package-group"
 
 ## 概述
 
-AgentOps 的业务能力以普通插件的形式运行在 DSH 内。运行环境、模型供应商与模型凭据使用 DSH 原生能力，因此不再有重复的 AgentOps 运行时页面或 API；其余业务界面保留既有布局与交互。每个能力对应这里的一个包，由 `@agentops-dsh/dsh-bundle` 按 profile 装配。
+AgentOps 的业务能力以普通插件的形式运行在 DSH 内。运行环境、模型供应商与模型凭据使用 DSH 原生能力，因此不再有重复的 AgentOps 运行时页面或 API；其余业务界面保留既有布局与交互。每个能力对应这里的一个包，由 `agentops-dsh` 按 profile 装配。
 
 ## 目录
 
@@ -37,7 +37,7 @@ AgentOps 的业务能力以普通插件的形式运行在 DSH 内。运行环境
 | [`@agentops-dsh/dsh-channel-gateway`](channel-gateway/README.zh.md) | 带签名的飞书与企业微信机器人回调路由到一个 preset Agent Session，并持久投递回复 |
 | [`@agentops-dsh/dsh-client`](client/README.zh.md) | 上述能力的 Web GUI 面板 |
 | [`@agentops-dsh/dsh-browser`](browser/README.zh.md) | 挂载 DSH browser-use 与 Chrome DevTools MCP 的可选 profile bundle |
-| [`@agentops-dsh/dsh-bundle`](bundle/README.zh.md) | profile 挂载的补丁集 |
+| [`agentops-dsh`](../README.zh.md) | profile 挂载的补丁集 |
 | [`deploy/`](deploy/README.zh.md) | 容器构建、compose 文件与部署补丁 |
 
 <a id="related-documentation"></a>

@@ -28,10 +28,10 @@
 使用 GitHub Release 的预构建压缩包安装到 DSH Web profile：
 
 ```sh
-dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.4.0/agentops-dsh-bundle-0.4.0.tgz
+dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.5.0/agentops-dsh-0.5.0.tgz
 ```
 
-也可以用 `dsh plugin --profile web add @agentops-dsh/dsh-bundle@0.4.0` 从 npm 安装；发布产物已包含组件包与运行时依赖，安装时无需批准依赖构建脚本。
+也可以用 `dsh plugin --profile web add agentops-dsh@0.5.0` 从 npm 安装；发布产物已包含组件包与运行时依赖，安装时无需批准依赖构建脚本。
 
 可选的浏览器层单独安装：
 

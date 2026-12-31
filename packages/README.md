@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-AgentOps business capabilities run inside DSH as ordinary plugins. Runtime, model providers, and model credentials use DSH native features, so there is no duplicate AgentOps runtime page or API; the remaining business screens keep the legacy layout and interaction. Each capability is one package here, and `@agentops-dsh/dsh-bundle` assembles them for a profile.
+AgentOps business capabilities run inside DSH as ordinary plugins. Runtime, model providers, and model credentials use DSH native features, so there is no duplicate AgentOps runtime page or API; the remaining business screens keep the legacy layout and interaction. Each capability is one package here, and `agentops-dsh` assembles them for a profile.
 
 ## Table of Contents
 
@@ -37,7 +37,7 @@ AgentOps business capabilities run inside DSH as ordinary plugins. Runtime, mode
 | [`@agentops-dsh/dsh-channel-gateway`](channel-gateway/README.md) | Signed Feishu and WeCom bot callbacks routed to one preset Agent Session, with durable replies |
 | [`@agentops-dsh/dsh-client`](client/README.md) | The Web GUI panels for every capability above |
 | [`@agentops-dsh/dsh-browser`](browser/README.md) | Optional profile bundle that mounts DSH browser-use with Chrome DevTools MCP |
-| [`@agentops-dsh/dsh-bundle`](bundle/README.md) | The patch set a profile mounts |
+| [`agentops-dsh`](../README.md) | The patch set a profile mounts |
 | [`deploy/`](deploy/README.md) | Container build, compose file, and the deployment patch |
 
 <a id="related-documentation"></a>

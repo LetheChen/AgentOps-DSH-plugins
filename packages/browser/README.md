@@ -37,7 +37,7 @@ dsh:
       - '@deepseek-ai/dsh-base'
       - '@deepseek-ai/dsh-web-app'
       - '@agentops-dsh/dsh-browser'
-      - '@agentops-dsh/dsh-bundle'
+      - 'agentops-dsh'
 ```
 
 The reconcile step activates this layer only because `package.json` declares the patch. Without that declaration the profile resolves the package as a plain dependency and no browser provider is mounted.
@@ -60,7 +60,7 @@ The default provider launches an isolated headless Chromium for each live Agent.
 
 The browser provider requires the DSH Agents, tools, system-prompt, and working-directory services. It registers one provider for the process and creates one browser MCP connection for each live Agent. Session ownership, tool discovery, screenshot delivery, and cleanup remain owned by DSH.
 
-The bundle is intentionally separate from `@agentops-dsh/dsh-bundle`: an AgentOps-only deployment can omit it, and a different provider can replace it without changing AgentOps capability code.
+The bundle is intentionally separate from `agentops-dsh`: an AgentOps-only deployment can omit it, and a different provider can replace it without changing AgentOps capability code.
 
 </details>
 

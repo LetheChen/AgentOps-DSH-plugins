@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build the self-contained `@agentops-dsh/dsh-bundle` release tarball.
+ * Build the self-contained `agentops-dsh` release tarball.
  *
  * The workspace packages are published to npm individually when `publish-workspace.mjs`
  * runs. This builder produces the GitHub Release asset used when installing the

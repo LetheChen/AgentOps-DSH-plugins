@@ -2,9 +2,9 @@
 
 ## Composition
 
-`@agentops-dsh/dsh-bundle` is an out-of-tree DSH bundle for the `web` profile. Its `dsh.bundle.patch` list applies three layers in order:
+`agentops-dsh` is an out-of-tree DSH bundle for the `web` profile. Its `dsh.bundle.patch` list applies three layers in order:
 
-1. `cordis.patch.yml` inserts the AgentOps services, including `@agentops-dsh/dsh-bundle/bootstrap`.
+1. `cordis.patch.yml` inserts the AgentOps services, including `agentops-dsh/bootstrap`.
 2. `presets/agentops-tools.patch.yml` contributes the shared AgentOps Agent preset and model-visible tools.
 3. `presets/agents.generated.patch.yml` contributes one hidden Agent preset per packaged Agent definition, with `manager` as the user-facing default.
 
@@ -45,4 +45,4 @@ The public repository contains generic operational guides, sanitized example dat
 
 The workspace targets DSH `0.4.0-rc.2` and declares `engines.dsh` as `>=0.4.0-rc.2 <0.5.0`. Package tests exercise each domain, client tests exercise the Web panels, and root tests verify bundle manifests, bootstrap seeding, knowledge synchronization, and generated Agent persona consistency.
 
-Publishing order is computed from the workspace dependency graph by `scripts/publish-workspace.mjs`: component packages are published first, then `@agentops-dsh/dsh-bundle`.
+Publishing order is computed from the workspace dependency graph by `scripts/publish-workspace.mjs`: component packages are published first, then `agentops-dsh`.
