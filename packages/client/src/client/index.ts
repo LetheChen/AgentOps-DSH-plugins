@@ -524,7 +524,7 @@ export function apply(ctx: Context): void {
         name: 'sidebar.panellist',
         id: row.id,
         order: group.section.order + (index + 1) * 0.01,
-        label: () => `\u00a0\u00a0\u00a0\u00a0↳ ${resolveLabel(row.label)}`,
+        label: () => `\u00a0\u00a0\u00a0\u00a0${resolveLabel(row.label)}`,
       }, childIcon(icons[row.icon])))
       childDisposers.set(row.id, dispose)
     }
