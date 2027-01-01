@@ -52,13 +52,13 @@
 把 GitHub Release 的预构建压缩包安装到 DSH 的 Web profile：
 
 ```sh
-dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.5.0/agentops-dsh-0.5.0.tgz
+dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.5.1/agentops-dsh-0.5.1.tgz
 ```
 
 注册表版本发布后，也可以从 npm 安装同一个组合包：
 
 ```sh
-dsh plugin --profile web add agentops-dsh@0.5.0
+dsh plugin --profile web add agentops-dsh@0.5.1
 ```
 
 npm 上的组合包把组件包与运行时依赖一起打进发布产物，安装时无需批准依赖构建脚本。

@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.1
+
+Fix the Desktop post-install activation failure of the channel gateway.
+
+### Fixed
+
+- `@agentops-dsh/dsh-channel-gateway` no longer requires the host `workspaceRegistry` service to activate. On a Desktop profile where the service is unavailable during the activation check, the bundle no longer stays pending (`1 entry did not activate`) and the install succeeds. When the service is absent, new channel sessions use the configured `workspacePath` as their working directory.
+
+### Compatibility
+
+- DeepSeek Harness `0.4.0-rc.2` (`engines.dsh`: `>=0.4.0-rc.2 <0.5.0`).
+- Node.js `^24.22.3 || >=26.13.1`.
+
+
 ## 0.5.0
 
 Sync the session fleet and collaboration surfaces from the AgentOps-DSH development repository.

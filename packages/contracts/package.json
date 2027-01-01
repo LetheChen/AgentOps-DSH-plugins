@@ -1,7 +1,7 @@
 {
   "name": "@agentops-dsh/dsh-contracts",
   "description": "AgentOps migration contracts: Agent and workflow definitions, validation, and the single edge-derivation rule.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": false,
   "type": "module",
   "main": "lib/types/index.js",

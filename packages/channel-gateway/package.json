@@ -1,7 +1,7 @@
 {
   "name": "@agentops-dsh/dsh-channel-gateway",
   "description": "Host-side channel session bridge for inbound IM bots and DSH Agent sessions.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": false,
   "type": "module",
   "main": "lib/types/index.js",

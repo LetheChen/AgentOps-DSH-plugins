@@ -1,7 +1,7 @@
 {
   "name": "@agentops-dsh/dsh-db",
   "description": "AgentOps data querying: read-only SQL over whitelisted schemas, with datasource credentials resolved from DSH.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": false,
   "type": "module",
   "main": "lib/types/index.js",

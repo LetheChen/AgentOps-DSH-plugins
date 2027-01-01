@@ -1,7 +1,7 @@
 {
   "name": "@agentops-dsh/dsh-ui-capability",
   "description": "AgentOps capability-center panel for the DSH Web GUI.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": false,
   "type": "module",
   "main": "lib/index.js",
