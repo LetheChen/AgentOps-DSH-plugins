@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.2
+
+Unify the AgentOps page headers with the shared page shell.
+
+### Fixed
+
+- Capability Center, the Capability Center audit page, Business Deployment, and Log Collection now use the shared `ao-page-header` header like the other AgentOps panels. Log Collection gains the shared page padding and header layout; the old per-page hero classes (`ao-capability-hero`, `ao-deploy-hero`) are folded into the common header.
+
+### Compatibility
+
+- DeepSeek Harness `0.4.0-rc.2` (`engines.dsh`: `>=0.4.0-rc.2 <0.5.0`).
+- Node.js `^24.22.3 || >=26.13.1`.
+
+
 ## 0.5.1
 
 Fix the Desktop post-install activation failure of the channel gateway.

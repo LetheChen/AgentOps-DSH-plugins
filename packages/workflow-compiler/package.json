@@ -1,7 +1,7 @@
 {
   "name": "@agentops-dsh/dsh-workflow-compiler",
   "description": "Compiles an AgentOps workflow definition into the DSH workflow script the PTC runtime executes.",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "private": false,
   "type": "module",
   "main": "lib/types/index.js",

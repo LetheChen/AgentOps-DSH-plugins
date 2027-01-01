@@ -52,13 +52,13 @@ This is an independent community project, not an official DeepSeek AI release. I
 Install the prebuilt release tarball into the DSH Web profile:
 
 ```sh
-dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.5.1/agentops-dsh-0.5.1.tgz
+dsh plugin --profile web add https://github.com/LetheChen/AgentOps-DSH-plugins/releases/download/v0.5.2/agentops-dsh-0.5.2.tgz
 ```
 
 The same bundle installs from npm:
 
 ```sh
-dsh plugin --profile web add agentops-dsh@0.5.1
+dsh plugin --profile web add agentops-dsh@0.5.2
 ```
 
 The npm bundle carries its component packages and runtime dependencies inside the published package, so the install needs no dependency build approval.
